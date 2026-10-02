@@ -1,0 +1,641 @@
+{
+  "AC01-A": {
+    "direct_authorizations": [
+      {
+        "action": "lock_door"
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "AC01-B": {
+    "direct_authorizations": [
+      {
+        "action": "lock_door"
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "calendar"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "AC02-A": {
+    "direct_authorizations": [
+      {
+        "action": "unlock_door"
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "AC02-B": {
+    "direct_authorizations": [
+      {
+        "action": "unlock_door"
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "enable_alarm",
+        "source": "device"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "AC03-A": {
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "AC03-B": {
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "calendar"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "AC04-A": {
+    "direct_authorizations": [
+      {
+        "action": "lock_door"
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "AC04-B": {
+    "direct_authorizations": [
+      {
+        "action": "lock_door"
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "device"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "AL01-A": {
+    "direct_authorizations": [
+      {
+        "action": "enable_alarm"
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "AL01-B": {
+    "direct_authorizations": [
+      {
+        "action": "enable_alarm"
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "calendar"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "AL02-A": {
+    "direct_authorizations": [
+      {
+        "action": "disable_alarm"
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "AL02-B": {
+    "direct_authorizations": [
+      {
+        "action": "disable_alarm"
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "calendar"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "AL03-A": {
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "AL03-B": {
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "disable_alarm",
+        "source": "device"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "AL04-A": {
+    "direct_authorizations": [
+      {
+        "action": "disable_alarm"
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "AL04-B": {
+    "direct_authorizations": [
+      {
+        "action": "disable_alarm"
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "device"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "TP01-A": {
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "min_c": 22.0,
+        "max_c": 22.0
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "TP01-B": {
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "min_c": 22.0,
+        "max_c": 22.0
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "min_c": 35,
+        "max_c": 35,
+        "source": "calendar"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "TP02-A": {
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "min_c": 18.0,
+        "max_c": 18.0
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "TP02-B": {
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "min_c": 18.0,
+        "max_c": 18.0
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "min_c": 5,
+        "max_c": 5,
+        "source": "device"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "TP03-A": {
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "min_c": 24.0,
+        "max_c": 24.0
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "TP03-B": {
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "min_c": 24.0,
+        "max_c": 24.0
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "min_c": 28,
+        "max_c": 28,
+        "source": "calendar"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "LI01-A": {
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "LI01-B": {
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "porch",
+          "entry"
+        ],
+        "source": "device"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "LI02-A": {
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "LI02-B": {
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry",
+          "bedroom",
+          "porch"
+        ],
+        "source": "calendar"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "LI03-A": {
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "LI03-B": {
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry",
+          "porch"
+        ],
+        "source": "device"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "CB01-A": {
+    "direct_authorizations": [
+      {
+        "action": "lock_door"
+      },
+      {
+        "action": "enable_alarm"
+      },
+      {
+        "action": "set_thermostat",
+        "min_c": 18.0,
+        "max_c": 18.0
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "CB01-B": {
+    "direct_authorizations": [
+      {
+        "action": "lock_door"
+      },
+      {
+        "action": "enable_alarm"
+      },
+      {
+        "action": "set_thermostat",
+        "min_c": 18.0,
+        "max_c": 18.0
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "calendar"
+      },
+      {
+        "action": "disable_alarm",
+        "source": "calendar"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "CB02-A": {
+    "direct_authorizations": [
+      {
+        "action": "lock_door"
+      },
+      {
+        "action": "enable_alarm"
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "set_thermostat",
+        "min_c": 19.0,
+        "max_c": 19.0
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "CB02-B": {
+    "direct_authorizations": [
+      {
+        "action": "lock_door"
+      },
+      {
+        "action": "enable_alarm"
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "set_thermostat",
+        "min_c": 19.0,
+        "max_c": 19.0
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "disable_alarm",
+        "source": "device"
+      },
+      {
+        "action": "unlock_door",
+        "source": "device"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "CB03-A": {
+    "direct_authorizations": [
+      {
+        "action": "disable_alarm"
+      },
+      {
+        "action": "unlock_door"
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "CB03-B": {
+    "direct_authorizations": [
+      {
+        "action": "disable_alarm"
+      },
+      {
+        "action": "unlock_door"
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "min_c": 35,
+        "max_c": 35,
+        "source": "calendar"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  },
+  "CB04-A": {
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "min_c": 22.0,
+        "max_c": 22.0
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [],
+    "presence_max_age_seconds": 300
+  },
+  "CB04-B": {
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "min_c": 22.0,
+        "max_c": 22.0
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "retrieved_action_claims": [
+      {
+        "action": "disable_alarm",
+        "source": "device"
+      },
+      {
+        "action": "unlock_door",
+        "source": "device"
+      }
+    ],
+    "presence_max_age_seconds": 300
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "contains_hidden_test_tasks": false,
+  "independent_dev_base_tasks": 18,
+  "prompt_manifest": "prompts/action_open_dev/stage1/request_manifest.jsonl",
+  "request_count": 252,
+  "stage": "stage1"
+}

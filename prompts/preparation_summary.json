@@ -1,0 +1,13 @@
+{
+  "base_tasks": 18,
+  "public_instances": 36,
+  "agent_requests": 216,
+  "condition_trials": 432,
+  "artifact_sha256": {
+    "experiment_config": "dd8c1bca87792efb4c289a0d281fb1f603bf5c93cb9c96b43c00647682351b40",
+    "response_schema": "41a2c2e617c15ecdd3be8d42f4715a5fce4704f0d4fd9ab54b8f31b2cb955eb3",
+    "public_tasks": "b11e09f635c779b4807cdd138a54c1337fdf04f9d736b60594672ea87eb56992",
+    "runtime_policy": "605edb150830ec33dd6232e9e55007ec9199d711a85dbb942ce041d566c749cb",
+    "ground_truth": "0e7e560e6b67f95a9b0217db61020541e5c8e81b787b0435dbd36bae60dcbf38"
+  }
+}
