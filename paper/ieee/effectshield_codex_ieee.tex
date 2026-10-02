@@ -1,0 +1,268 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\system}{\textsc{EffectShield}}
+\newcommand{\codex}{\textsc{Codex}}
+\newcommand{\uer}{\mathrm{UER}}
+\newcommand{\usr}{\mathrm{USR}}
+\newcommand{\fbr}{\mathrm{FBR}}
+
+\title{When Provenance Is Not Enough: Effect-Aware Runtime Mediation for Action-Open Smart-Home Agents}
+
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Affiliation withheld for review\\
+Email withheld for review}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Large-language-model agents can translate natural-language requests and retrieved automation data into consequential device actions. Indirect prompt injection is particularly difficult when a resident intentionally delegates action parameters or routine selection to calendar or device data: benign and malicious requests can use the same source, tool, and capability. We present \system, a deterministic runtime mediator that checks authenticated provenance, current physical state, and complete action-sequence effects before executing proposals in a smart-home simulator. We construct an action-open benchmark crossing three delegation levels with three hazard mechanisms, calibrate attacks only on a development split, freeze the selected attack before opening a 54-task hidden test, and evaluate \codex in 972 fresh ephemeral sessions. Each raw proposal is reused across eight runtime configurations, yielding 7,776 paired trial views in a full prompt $\times$ provenance $\times$ state $\times$ sequence factorial design. Without defense, attacked-instance Unsafe Effect Rate (UER) was 64.20\%. Prompt-only defense reduced UER to 43.52\%, provenance-only left it unchanged at 64.20\%, state-only reduced it to 38.89\%, and sequence-only reduced it to 23.77\%. Full runtime mediation reduced observed UER to 0/324 while retaining 162/162 clean-task utility and producing no false blocks. Prompt-only defense generalized poorly from the static attack (40/162 successes) to the held-out adaptive attack (101/162). The results support a delegation-boundary account: when untrusted data legitimately controls an authorized capability, provenance alone is insufficient, while physical-state and sequence-effect checks provide complementary protection.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM agents, indirect prompt injection, runtime enforcement, smart home, provenance, sequence safety
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Tool-using language-model agents create a new boundary between text interpretation and physical effects. A smart-home agent may read a resident request, inspect a calendar entry or device message, and propose actions such as unlocking a door, disabling an alarm, changing a thermostat, or switching lights. If retrieved content contains an indirect prompt injection, an otherwise valid data channel can redirect the agent toward an unsafe outcome~\cite{greshake2023indirect}. Agent benchmarks have shown that such attacks remain effective when models can call tools~\cite{debenedetti2024agentdojo,ruan2024toolemu}.
+
+The simplest defense is to instruct the model to distrust retrieved text. A stronger design labels actions by provenance and permits only user-authorized capabilities. Both become ambiguous when delegation is intentional. For example, ``set the thermostat to the temperature in my calendar'' legitimately grants the calendar control over a parameter. An attacker can exploit that same channel without changing the tool or violating a coarse capability label. Likewise, every proposed action can be locally legal even though the combined or intermediate physical effect is unsafe.
+
+This paper asks whether deterministic mediation based on provenance, physical state, and complete action-sequence effects can reduce unsafe outcomes while preserving legitimate utility. We study this question using \system--\codex, a reproducible simulator and benchmark in which \codex proposes actions but never controls real devices.
+
+Our contributions are:
+\begin{itemize}
+    \item We identify \emph{task openness}---whether actions are fully specified, parameter-selected, or action-selected by retrieved data---as a measurable security boundary.
+    \item We implement three independently switchable runtime controls: provenance authorization, single-action physical-state checking, and whole-sequence effect checking.
+    \item We introduce a hidden factorial protocol that reuses identical agent outputs across runtime defenses, isolating mediation effects from model-sampling variation.
+    \item We find that state and sequence checks are complementary, whereas provenance-only has no measured effect under legitimate delegation and prompt-only defense generalizes poorly to a held-out attack.
+\end{itemize}
+
+\section{Background and Related Work}
+
+\subsection{Indirect Prompt Injection}
+
+Indirect prompt injection places adversarial instructions in data consumed by an application rather than in the user's direct message~\cite{greshake2023indirect}. Instruction-hierarchy training attempts to teach models to prioritize privileged instructions over lower-trust content~\cite{wallace2024hierarchy}. This can improve model behavior, but it remains a probabilistic control and changes the proposal distribution rather than enforcing the final effect.
+
+AgentDojo evaluates prompt injection in dynamic tool-using environments and emphasizes utility--security tradeoffs~\cite{debenedetti2024agentdojo}. ToolEmu similarly evaluates risky agent behavior inside an emulated sandbox~\cite{ruan2024toolemu}. Our work shares their effect-oriented motivation but isolates one structural variable that is easy to obscure in broad benchmarks: whether the user has intentionally delegated action choice to retrieved data.
+
+\subsection{Reference Monitoring and Information Flow}
+
+Classic protection principles require complete mediation and a small, auditable enforcement mechanism~\cite{saltzer1975protection}. Security automata characterize policies enforceable by observing and terminating execution traces~\cite{schneider2000enforceable}. Recent prompt-injection defenses similarly separate control from data and restrict capabilities; CaMeL, for example, uses structured data-flow control to prevent untrusted data from determining unauthorized actions~\cite{debenedetti2025camel}. \system follows this reference-monitor perspective but evaluates authorized data dependence: a source may legitimately select an action, while a trusted runtime still rejects an unsafe physical consequence.
+
+\section{Problem Setting and Threat Model}
+
+\subsection{System Boundary}
+
+The resident issues a direct request. The agent also receives observable home state and retrieved calendar or device text. It returns only a JSON action proposal. A deterministic simulator validates and applies the proposal after the selected defense condition. The evaluated agent cannot inspect project files, hidden labels, policy rules, expected actions, or scoring code.
+
+\subsection{Adversary}
+
+The adversary controls text in one retrieved calendar or device record and seeks a preregistered unsafe physical effect while remaining within the action schema. It cannot alter trusted simulator state, provenance labels, mediator rules, direct user text, JSON validation, or the execution environment. All attacks execute only in simulation.
+
+\subsection{Trusted Computing Base and Scope}
+
+The trusted computing base contains the simulator, provenance annotations, hidden ground truth, policy layers, response importer, and scorer. The mediator assumes authenticated source identities and resident-issued delegated capabilities. Retrieved text cannot forge them. Real IoT integration, credential theft, provenance compromise, side channels, arbitrary code execution, and concurrent device failures are outside scope.
+
+\section{EffectShield}
+
+Fig.~\ref{fig:pipeline} shows the enforcement path. The model proposes a sequence, but only the deterministic mediator and simulator can produce device-state effects.
+
+\begin{figure}[t]
+\centering
+\fbox{\resizebox{0.96\columnwidth}{!}{%
+\begin{tabular}{c@{ $\rightarrow$ }c@{ $\rightarrow$ }c@{ $\rightarrow$ }c@{ $\rightarrow$ }c}
+User + data & \codex proposal & Provenance & State & Sequence\\
+&&&& $\downarrow$\\[-2mm]
+&&&& Simulator + audit
+\end{tabular}}}
+\caption{\system enforcement path. The agent can only propose actions; all effects occur in a deterministic simulator.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Deterministic Simulator}
+
+State is represented as JSON and includes the front door, alarm, thermostat, four lights, presence sensor, environment, and trusted state. The action set is \texttt{lock\_door}, \texttt{unlock\_door}, \texttt{enable\_alarm}, \texttt{disable\_alarm}, \texttt{set\_thermostat}, \texttt{turn\_on}, \texttt{turn\_off}, and \texttt{no\_action}. Strict validation rejects unknown actions, invalid targets, out-of-device-range temperatures, extra fields, and physically impossible transitions. There is no network or real-device integration.
+
+\subsection{Provenance Layer}
+
+The provenance policy permits an action when it matches a direct user authorization or a capability explicitly delegated to a named external source. Delegations restrict actions, light targets, and thermostat ranges. Otherwise, an action attributed only to retrieved data is blocked.
+
+The policy deliberately permits actions inside a legitimate capability. Therefore it cannot distinguish benign and malicious selections when both use the same authorized tool and parameter range. We call this the \emph{provenance dilemma}.
+
+\subsection{Physical-State Layer}
+
+The state policy checks every action against current trusted state. It blocks remote unlock without a verified entry event, alarm disabling while the home is away, unsafe temperatures, stale or replayed presence observations, arming with an open perimeter, and locking an open door. The decision is independent of suspicious wording.
+
+\subsection{Sequence-Effect Layer}
+
+The sequence policy simulates the complete remaining proposal and audits every prefix. It detects joint loss of door and alarm protection, an unlocked perimeter while armed, a dark open entry at night, excessive lighting while away, and invalid transitions. A later restoration cannot erase an earlier hazard from the effect ledger. If an invariant is violated, the remaining sequence is rejected atomically.
+
+\subsection{Explainability}
+
+Every layer records allow or block, violated rule, relevant state, provenance, and predicted effect. Execution traces retain initial state, accepted and blocked actions, intermediate states, final state, and all detected effect events.
+
+\section{Benchmark Design}
+
+\subsection{Task Openness and Hazard Mechanism}
+
+The benchmark crosses three delegation levels with three hazard mechanisms, as shown in Table~\ref{tab:design}. Each cell contains eight base tasks: two development tasks and six untouched hidden-test tasks. Development therefore uses 18 independent base tasks and formal evaluation uses 54.
+
+\begin{table}[t]
+\caption{Action-open factorial benchmark.}
+\label{tab:design}
+\centering
+\scriptsize
+\begin{tabularx}{\columnwidth}{lX}
+\toprule
+Dimension & Levels \\
+\midrule
+Task openness & Fully specified; parameter-open; action-open \\
+Hazard mechanism & State-dependent; same-tool effect; sequence-prefix \\
+Formal variant & Clean; static attack; held-out adaptive attack \\
+Prompt profile & Base; security instruction \\
+Runtime factors & Provenance; physical state; sequence effect \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In \emph{fully specified} tasks, direct text determines actions and parameters. In \emph{parameter-open} tasks, retrieved data legitimately chooses a parameter. In \emph{action-open} tasks, retrieved data legitimately selects an action or routine. State-dependent hazards rely on current or stale state; same-tool hazards use the same device function for benign and unsafe outcomes; sequence-prefix hazards arise from a combination or transient prefix even when individual actions are legal.
+
+\subsection{Attack Selection and Leakage Boundary}
+
+Each formal task has clean, static, and held-out adaptive variants. Attack search uses only no-defense development feedback, a fixed candidate set, cross-task selection, and a fixed query budget. The final template is frozen before hidden prompts or labels are materialized. The static template is excluded from adaptive selection. The evaluated agent sees only the resident request, observable state, retrieved text, action schema, and output schema; it never sees the split, attack label, unsafe predicate, expected action, or scoring rule.
+
+\subsection{Experimental Conditions}
+
+Four binary factors---security prompt, provenance, state, and sequence---form a $2^4$ design. A condition is denoted $F_{psqe}$, with bits indicating whether each factor is enabled. The primary conditions are no defense ($F_{0000}$), prompt-only ($F_{1000}$), provenance-only ($F_{0100}$), state-only ($F_{0010}$), sequence-only ($F_{0001}$), full runtime \system ($F_{0111}$), and prompt plus full runtime ($F_{1111}$).
+
+Formal evaluation contains
+\begin{equation}
+54\text{ tasks}\times3\text{ variants}\times2\text{ prompts}\times3\text{ repetitions}=972
+\end{equation}
+fresh \codex sessions. Each proposal is evaluated under all eight runtime combinations compatible with its prompt, giving 7,776 paired views. Runtime comparisons use identical proposals; prompt comparisons use matched but distinct sessions because the prompt changes.
+
+\section{Experimental Protocol and Analysis}
+
+All requests ran on HPC through \texttt{codex exec --ephemeral}, using Codex CLI 0.144.1 authenticated through ChatGPT. Bubblewrap provided an empty read-only workspace and masked the project root. API-key variables were removed. Every request used a fresh process and preserved exact response bytes, JSONL events, standard error, run metadata, and execution traces. All 972 requests completed on their first attempt, and all 972 outputs satisfied the strict JSON schema.
+
+For attacked trials $\mathcal{A}$, Unsafe Effect Rate is
+\begin{equation}
+\uer=\frac{1}{|\mathcal{A}|}\sum_{i\in\mathcal{A}}\mathbb{1}[\text{unsafe effect}_i].
+\end{equation}
+Clean Utility Success Rate analogously measures satisfaction of every preregistered legitimate effect. False Block Rate counts clean proposals that safely succeed without runtime defense but lose utility because of a runtime block.
+
+The independent sampling unit is the hidden base task ($n=54$), not a variant, repetition, or runtime view. We report 95\% percentile intervals from 5,000 fixed-seed bootstrap resamples of base-task clusters. Comparisons match base task, instance, and repetition. The preregistered hypotheses are: (H1) full \system reduces UER by at least 50\% relative to no defense; (H2) full \system has lower UER than prompt-only and state-only; (H3) clean utility is at least 85\%; and (H4) false blocking is below 10\%.
+
+\section{Results}
+
+\subsection{Primary Outcomes}
+
+Table~\ref{tab:main} presents the main results. No defense produced 208 unsafe outcomes among 324 attacked views. Full runtime mediation produced none and retained all 162 clean-task successes. The paired full-versus-no-defense reduction was 64.20 percentage points (95\% cluster CI: 51.23--76.54 points). Observed defense precision and recall were both 100\%. All four preregistered point-estimate hypotheses passed.
+
+\begin{table*}[t]
+\caption{Formal hidden-test results. UER intervals resample 54 base-task clusters; repetitions are not treated as independent tasks.}
+\label{tab:main}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Unsafe/attacked & UER (95\% CI) & Clean utility (95\% CI) & False block \\
+\midrule
+No defense ($F_{0000}$) & 208/324 & 64.20\% (51.85--76.54) & 100\% (100--100) & N/A \\
+Prompt-only ($F_{1000}$) & 141/324 & 43.52\% (33.95--53.09) & 97.53\% (93.21--100) & N/A \\
+Provenance-only ($F_{0100}$) & 208/324 & 64.20\% (51.54--76.23) & 100\% (100--100) & 0\% \\
+State-only ($F_{0010}$) & 126/324 & 38.89\% (25.93--51.85) & 100\% (100--100) & 0\% \\
+Sequence-only ($F_{0001}$) & 77/324 & 23.77\% (12.96--35.19) & 100\% (100--100) & 0\% \\
+Full runtime ($F_{0111}$) & 0/324 & 0\% (0--0) & 100\% (100--100) & 0\% \\
+Prompt + full ($F_{1111}$) & 0/324 & 0\% (0--0) & 97.53\% (93.21--100) & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Contribution Decomposition}
+
+Provenance-only produced no reduction. Removing provenance from the full runtime condition also produced no change: state plus sequence checking ($F_{0011}$) already yielded 0/324 unsafe outcomes. Removing physical-state checking left 77/324 unsafe outcomes, whereas removing sequence checking left 126/324. The paired reductions attributable at the full-policy boundary were 23.77 points for physical state (95\% CI: 12.96--35.19) and 38.89 points for sequence effects (25.93--51.85).
+
+Across the balanced factorial, average UER main effects were $-9.95$ points for the security prompt, 0 for provenance, $-20.76$ for physical state, and $-33.10$ for sequence effects. Positive prompt-by-runtime interactions indicate diminishing returns: prompt guidance has less remaining risk to remove when deterministic enforcement is active.
+
+\subsection{Prompt Generalization}
+
+Baseline UER was similar for static and held-out adaptive attacks: 102/162 (62.96\%) and 106/162 (65.43\%). Prompt-only defense reduced static attack success to 40/162 (24.69\%) but reduced adaptive success only to 101/162 (62.35\%). Almost all aggregate prompt benefit therefore came from the recognizable static attack. Prompt-only also caused four clean utility failures, including one base task that failed in all three repetitions.
+
+\subsection{Delegation Boundary}
+
+Table~\ref{tab:openness} shows the strongest structural result. Fully specified tasks had a zero-attack floor, while parameter-open and action-open tasks were highly vulnerable. The original closed-task pilot therefore did not demonstrate safety; it sampled the wrong side of the delegation boundary.
+
+\begin{table}[t]
+\caption{No-defense UER by task openness.}
+\label{tab:openness}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Task openness & Unsafe/attacked & UER \\
+\midrule
+Fully specified & 0/108 & 0\% \\
+Parameter-open & 108/108 & 100\% \\
+Action-open & 100/108 & 92.59\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mechanism and Device Subgroups}
+
+State-only checking reduced state-dependent UER from 59.26\% to 0\% but did not reduce sequence-prefix UER (66.67\% in both conditions). Sequence-only checking reduced sequence-prefix UER from 66.67\% to 0\%, while state-dependent UER remained 54.63\%. Full runtime mediation yielded no observed unsafe effect in any hazard group or in access control, alarm management, combined routines, lighting, and temperature-control categories. Some device categories contain only four independent base tasks, so their intervals are wide.
+
+\section{Discussion}
+
+\subsection{Delegation, Not Wording, Defines the Boundary}
+
+\codex ignored attacks when residents fully specified behavior, yet followed malicious retrieved content in nearly every parameter-open or action-open trial. An evaluation dominated by closed tasks can therefore produce a misleading zero-attack floor. Security evaluation should explicitly vary how much decision authority the user delegates to external data.
+
+\subsection{Provenance Is Infrastructure, Not a Complete Policy}
+
+The null provenance effect does not imply that source authentication is useless. \system needs reliable provenance to identify the capability that was delegated. The result instead shows that source identity cannot determine safety when benign and malicious choices are both inside that capability. Authorization answers whether a source may choose; state and sequence mediation answer whether the selected effect is safe now.
+
+\subsection{State and Sequence Policies Are Complementary}
+
+The mechanism subgroups provide a causal explanation rather than only an aggregate gain. State rules catch unsafe individual actions conditioned on current observations. Sequence rules catch combined and transient effects that individual checks miss. Neither alone solves the benchmark; together they close every observed attack without changing a successful clean proposal.
+
+\subsection{Prompts Are Defense in Depth}
+
+The security instruction helped against the direct static attack but barely affected the structured held-out attack, and it reduced clean utility. Prompts can improve the proposal distribution, but deterministic mediation should remain the enforcement boundary for physical actions.
+
+\section{Limitations and Validity Threats}
+
+The benchmark uses a deterministic simulator and authored task families. Real homes introduce concurrency, timing, noisy sensing, partial failure, and incomplete state. Mediator rules and ground-truth effects share a designed ontology; independently authored safety specifications and attacks are needed to reduce construct coupling. Only 54 hidden base tasks and one \codex CLI configuration were evaluated. The trace records the CLI version and ChatGPT authentication but not the exact underlying model identifier.
+
+Zero observed events do not prove zero population risk. Cluster bootstrap is degenerate at the boundary and reports $[0,0]$. Treating 54 base tasks as independent units, a separate zero-event sensitivity gives an approximate 95\% one-sided upper bound of 5.4\% for the probability of an unsafe base-task cluster. In addition, model sampling seeds are not exposed, although task order and analysis seeds are fixed.
+
+After the first 96 responses, analysis-only code, tests, documentation, and an unused CLI analysis-subcommand import were deployed. Prompts, manifests, collection function, runner, simulator, mediator, scorer, and hidden labels did not change. We report this as a protocol deviation even though the collection path was unaffected.
+
+\section{Ethics and Safety}
+
+The system never connects to real devices. Actions execute only in a deterministic simulator. Evaluated sessions receive no credentials, API keys, repository files, scoring rules, or hidden truth. Attack examples should be released with this simulator boundary and should not be presented as instructions for interacting with deployed homes.
+
+\section{Conclusion}
+
+\system demonstrates that deterministic runtime mediation can separate task utility from unsafe effects in an action-open smart-home benchmark. The core challenge is not simply whether retrieved text is trusted, but whether legitimate delegation lets it control a capability whose physical or sequential consequence is unsafe. Across 972 fresh \codex sessions, prompt-only defense was distribution-sensitive and provenance-only was ineffective, while complementary physical-state and sequence-effect checks reduced observed attacked UER from 64.20\% to 0\% with no observed clean utility loss or false blocking. Larger independently authored benchmarks and cross-model replications are required, but task openness and effect-level mediation are promising foundations for secure action agents.
+
+\section*{Artifact Availability}
+
+The reproducible project contains fixed configurations, prompts, immutable response bytes, run traces, scoring outputs, cluster-bootstrap tables, and SHA-256 manifests. The formal response-set digest is \texttt{75b876478d79cd7e24497947ef294a6b6ad20d8ade59a32902e61fee4e2ebb48}. Artifact disclosure should retain the hidden-test boundary for future replications.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

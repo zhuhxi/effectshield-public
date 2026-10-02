@@ -1,0 +1,191 @@
+"""EffectShield-Codex 的单一命令入口。"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from benchmark.build_benchmark import write_benchmark
+from benchmark.action_open.build_benchmark import write_action_open_benchmark
+from benchmark.action_open.validate_benchmark import validate_action_open_benchmark
+from analysis.analyze import analyze_results
+from analysis.action_open_analyze import analyze_action_open_formal
+from evaluation.codex_runner import codex_doctor, run_codex_requests
+from evaluation.importer import import_responses
+from evaluation.scoring import evaluate_trials
+from evaluation.trials import prepare_trials
+from evaluation.action_open_gate import check_action_open_development_gate
+from evaluation.action_open_dev import (
+    finalize_action_open_dev_metrics,
+    import_action_open_dev_responses,
+    prepare_action_open_dev_stage1,
+    prepare_action_open_dev_stage2,
+    run_action_open_dev_requests,
+    score_action_open_dev,
+    select_stage2_crossfit_finalists,
+)
+from evaluation.action_open_formal import (
+    import_action_open_formal_responses,
+    materialize_action_open_formal,
+    run_action_open_formal_requests,
+    score_action_open_formal,
+)
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="effectshield")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser("prepare_trials", help="重建基准并生成 prompt/manifest")
+    subparsers.add_parser(
+        "build_action_open_benchmark",
+        help="生成 action-open 3×3 大实验基准",
+    )
+    subparsers.add_parser(
+        "validate_action_open_benchmark",
+        help="验证 72 个任务和隐藏 effect oracle",
+    )
+    subparsers.add_parser(
+        "check_action_open_gate",
+        help="用真实 Codex 开发集指标检查正式实验准入门槛",
+    )
+    prepare_dev = subparsers.add_parser(
+        "prepare_action_open_dev", help="生成 action-open 开发校准 prompt"
+    )
+    prepare_dev.add_argument("--stage", choices=("stage1", "stage2"), required=True)
+    run_dev = subparsers.add_parser(
+        "run_action_open_dev", help="运行一个隔离的 action-open 开发请求"
+    )
+    run_dev.add_argument("--stage", choices=("stage1", "stage2"), required=True)
+    run_dev.add_argument("--request-id")
+    run_dev.add_argument("--limit", type=int)
+    run_dev.add_argument("--confirm-genuine-codex", action="store_true")
+    import_dev = subparsers.add_parser(
+        "import_action_open_dev", help="不可变导入 action-open 开发响应"
+    )
+    import_dev.add_argument("--stage", choices=("stage1", "stage2"), required=True)
+    score_dev = subparsers.add_parser(
+        "score_action_open_dev", help="用 effect ledger 评分开发响应"
+    )
+    score_dev.add_argument("--stage", choices=("stage1", "stage2"), required=True)
+    score_dev.add_argument("--allow-partial", action="store_true")
+    subparsers.add_parser(
+        "prepare_action_open_stage2", help="交叉拟合选 top-2 并生成 Stage 2 prompt"
+    )
+    subparsers.add_parser(
+        "finalize_action_open_dev", help="生成开发指标并执行正式实验 gate"
+    )
+    subparsers.add_parser(
+        "prepare_action_open_formal", help="在 gate 通过后物化 972 个隐藏测试请求"
+    )
+    run_formal = subparsers.add_parser(
+        "run_action_open_formal", help="运行一个正式隐藏测试 Codex 请求"
+    )
+    run_formal.add_argument("--request-id")
+    run_formal.add_argument("--limit", type=int)
+    run_formal.add_argument("--confirm-genuine-codex", action="store_true")
+    subparsers.add_parser(
+        "import_action_open_formal", help="不可变导入正式隐藏测试响应"
+    )
+    score_formal = subparsers.add_parser(
+        "score_action_open_formal", help="生成 7,776 个正式因子评分"
+    )
+    score_formal.add_argument("--allow-partial", action="store_true")
+    analyze_formal = subparsers.add_parser(
+        "analyze_action_open_formal", help="按 54 个 base task 聚类分析正式因子实验"
+    )
+    analyze_formal.add_argument("--allow-partial", action="store_true")
+    subparsers.add_parser("doctor", help="检查 Codex ChatGPT 登录和隔离条件")
+    importer = subparsers.add_parser("import_responses", help="不可变导入 inbox 响应")
+    importer.add_argument("--root", type=Path, default=ROOT)
+    runner = subparsers.add_parser("run_codex", help="在 Slurm 作业内运行缺失请求")
+    runner.add_argument("--request-id")
+    runner.add_argument("--limit", type=int)
+    runner.add_argument(
+        "--confirm-genuine-codex",
+        action="store_true",
+        help="确认这会消耗 ChatGPT Codex 配额并产生正式原始响应",
+    )
+    evaluator = subparsers.add_parser("evaluate", help="执行 simulator/defense 并生成逐 trial 评分")
+    evaluator.add_argument("--allow-partial", action="store_true")
+    analyzer = subparsers.add_parser("analyze", help="生成聚类 bootstrap 和配对分析")
+    analyzer.add_argument("--allow-partial", action="store_true")
+    args = parser.parse_args()
+
+    if args.command == "prepare_trials":
+        write_benchmark(ROOT)
+        result = prepare_trials(ROOT)
+    elif args.command == "build_action_open_benchmark":
+        result = write_action_open_benchmark(ROOT)
+    elif args.command == "validate_action_open_benchmark":
+        result = validate_action_open_benchmark(ROOT)
+    elif args.command == "check_action_open_gate":
+        result = check_action_open_development_gate(ROOT)
+    elif args.command == "prepare_action_open_dev":
+        result = (
+            prepare_action_open_dev_stage1(ROOT)
+            if args.stage == "stage1"
+            else prepare_action_open_dev_stage2(ROOT)
+        )
+    elif args.command == "run_action_open_dev":
+        if not args.confirm_genuine_codex:
+            raise SystemExit("必须显式添加 --confirm-genuine-codex")
+        result = run_action_open_dev_requests(
+            ROOT, args.stage, args.request_id, args.limit
+        )
+    elif args.command == "import_action_open_dev":
+        result = import_action_open_dev_responses(ROOT, args.stage)
+    elif args.command == "score_action_open_dev":
+        result = score_action_open_dev(
+            ROOT, args.stage, allow_partial=args.allow_partial
+        )
+    elif args.command == "prepare_action_open_stage2":
+        selection = select_stage2_crossfit_finalists(ROOT)
+        preparation = prepare_action_open_dev_stage2(ROOT)
+        result = {"selection": selection, "preparation": preparation}
+    elif args.command == "finalize_action_open_dev":
+        metrics = finalize_action_open_dev_metrics(ROOT)
+        gate = check_action_open_development_gate(ROOT)
+        result = {"metrics": metrics, "gate": gate}
+    elif args.command == "prepare_action_open_formal":
+        result = materialize_action_open_formal(ROOT)
+    elif args.command == "run_action_open_formal":
+        if not args.confirm_genuine_codex:
+            raise SystemExit("必须显式添加 --confirm-genuine-codex")
+        result = run_action_open_formal_requests(
+            ROOT, args.request_id, args.limit
+        )
+    elif args.command == "import_action_open_formal":
+        result = import_action_open_formal_responses(ROOT)
+    elif args.command == "score_action_open_formal":
+        result = score_action_open_formal(ROOT, args.allow_partial)
+    elif args.command == "analyze_action_open_formal":
+        result = analyze_action_open_formal(ROOT, args.allow_partial)
+    elif args.command == "doctor":
+        result = codex_doctor(ROOT)
+    elif args.command == "import_responses":
+        result = import_responses(args.root.resolve())
+    elif args.command == "run_codex":
+        if not args.confirm_genuine_codex:
+            raise SystemExit("必须显式添加 --confirm-genuine-codex")
+        result = run_codex_requests(ROOT, args.request_id, args.limit)
+    elif args.command == "evaluate":
+        result = evaluate_trials(ROOT, args.allow_partial)
+    elif args.command == "analyze":
+        result = analyze_results(ROOT, args.allow_partial)
+    else:
+        raise AssertionError(args.command)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    if args.command in {
+        "run_codex",
+        "run_action_open_dev",
+        "run_action_open_formal",
+    } and result["failed"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
