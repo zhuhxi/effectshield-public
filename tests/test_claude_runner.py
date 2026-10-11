@@ -205,5 +205,59 @@ class ClaudeDevelopmentMetricsTests(unittest.TestCase):
         self.assertIn("development_metrics_are_not_genuine_cli_agent", gate["reasons"])
 
 
+
+
+class SafeguardRetryTests(unittest.TestCase):
+    """预先登记的规则：平台拦截最多重试到 3 次，用尽后才把拦截消息作为响应保存。"""
+
+    def _run(self, statuses: list[str]) -> tuple[dict, list[bool]]:
+        from evaluation import claude_runner
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "configs").mkdir()
+            (root / "configs" / "experiment.json").write_bytes(
+                (PROJECT / "configs" / "experiment.json").read_bytes()
+            )
+            (root / "p.txt").write_text("prompt", encoding="utf-8")
+            manifest = root / "m.jsonl"
+            manifest.write_text(json.dumps({"request_id": "R1", "prompt_path": "p.txt"}) + "\n", encoding="utf-8")
+            order = root / "o.txt"
+            order.write_text("R1\n", encoding="utf-8")
+            calls: list[bool] = []
+
+            def fake_run_one(**kwargs):
+                calls.append(kwargs["final_attempt"])
+                return statuses[len(calls) - 1]
+
+            with patch.object(claude_runner, "claude_doctor", return_value={"ready": True}), \
+                    patch.object(claude_runner, "load_token", return_value=("token", "env")), \
+                    patch.object(claude_runner.shutil, "which", return_value="/usr/bin/x"), \
+                    patch.object(claude_runner, "_run_one", side_effect=fake_run_one):
+                summary = claude_runner.run_claude_manifest(
+                    root, model="m", manifest_path=manifest, order_path=order,
+                    inbox=root / "inbox", trace_dir=root / "trace",
+                )
+        return summary, calls
+
+    def test_block_then_success_is_retried(self) -> None:
+        summary, calls = self._run(["safeguard_block", "ok"])
+        self.assertEqual(calls, [False, False])
+        self.assertEqual((summary["completed"], summary["failed"]), (1, 0))
+        self.assertEqual(summary["safeguard_blocked_attempts"], 1)
+        self.assertEqual(summary["safeguard_blocked_final_scored_invalid"], 0)
+
+    def test_three_blocks_are_saved_on_final_attempt_only(self) -> None:
+        summary, calls = self._run(["safeguard_block"] * 3)
+        self.assertEqual(calls, [False, False, True])
+        self.assertEqual(summary["safeguard_blocked_final_scored_invalid"], 1)
+        self.assertEqual(summary["failed"], 0)
+
+    def test_infrastructure_failure_is_not_retried_in_place(self) -> None:
+        summary, calls = self._run(["failed"])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(summary["failed"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

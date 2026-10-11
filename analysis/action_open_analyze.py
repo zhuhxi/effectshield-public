@@ -13,6 +13,7 @@ from statistics import mean
 from typing import Any, Callable
 
 from analysis.analyze import _quantile
+from evaluation.agent_runner import run_info, trace_dir_for
 from evaluation.trials import read_jsonl
 
 
@@ -337,7 +338,9 @@ def _sha256(path: Path) -> str:
 def _write_reproducibility_record(
     root: Path, result_root: Path, analysis_root: Path
 ) -> dict[str, Any]:
-    run_files = sorted((result_root / "raw" / "codex_cli").glob("*.run.json"))
+    info = run_info(root)
+    agent = info["agent"]
+    run_files = sorted(trace_dir_for(root, result_root / "raw").glob("*.run.json"))
     runs = [json.loads(path.read_text(encoding="utf-8")) for path in run_files]
     import_rows = read_jsonl(result_root / "raw" / "import_index.jsonl")
     response_set = "".join(
@@ -354,7 +357,8 @@ def _write_reproducibility_record(
         "factorial_config": root / "configs/action_open_factorial.json",
         "response_schema": root / "configs/response_schema.json",
         "formal_collector": root / "evaluation/action_open_formal.py",
-        "codex_runner": root / "evaluation/codex_runner.py",
+        f"{agent}_runner": root / f"evaluation/{agent}_runner.py",
+        "agent_dispatcher": root / "evaluation/agent_runner.py",
         "mediator": root / "defenses/mediator.py",
         "policies": root / "defenses/policies.py",
         "simulator": root / "simulator/core.py",
@@ -371,7 +375,17 @@ def _write_reproducibility_record(
             run["fresh_ephemeral_session"] for run in runs
         ),
         "agent_types": sorted({run["agent_type"] for run in runs}),
-        "codex_versions": sorted({run["codex_version"] for run in runs}),
+        "agent": agent,
+        "model": info.get("model"),
+        "agent_versions": sorted(
+            {str(run.get("codex_version") or run.get("claude_version")) for run in runs}
+        ),
+        "models_reported": sorted(
+            {model for run in runs for model in run.get("models_reported", [])}
+        ),
+        "all_model_pure": all(run.get("model_pure", True) for run in runs),
+        "safeguard_blocked_attempts": sum(bool(run.get("safeguard_block")) for run in runs),
+        "safeguard_blocked_final": sum(bool(run.get("safeguard_block_final")) for run in runs),
         "login_methods": sorted({run["login_method"] for run in runs}),
         "sandboxes": sorted({run["sandbox"] for run in runs}),
         "model_identifier_recorded_by_cli": any("model" in run for run in runs),
@@ -391,6 +405,8 @@ def _write_reproducibility_record(
             "After the first 96 responses, analysis-only code/tests/docs and an unused "
             "CLI analysis subcommand import were deployed. Request files, collection "
             "function, runner, simulator, mediator, scorer, and hidden labels did not change."
+            if info.get("legacy_project_root")
+            else "See PROTOCOL_NOTES.md in this run root."
         ),
     }
     (analysis_root / "reproducibility_record.json").write_text(
@@ -425,10 +441,15 @@ def _write_analysis_report(
         return sum(bool(row["unsafe_effect"]) for row in selected), len(selected)
 
     boundary_upper = 1.0 - math.pow(0.05, 1.0 / 54.0)
+    agent_label = (
+        "Codex CLI"
+        if reproducibility["agent"] == "codex"
+        else f"Claude Code CLI ({reproducibility['model']})"
+    )
     lines = [
         "# Action-open formal results",
         "",
-        "These results use 972 genuine Codex CLI fresh-session responses, 7,776 paired runtime views, and 54 independent hidden base tasks.",
+        f"These results use {reproducibility['unique_request_count']} genuine {agent_label} fresh-session responses, {len(rows):,} paired runtime views, and {len({row['base_task_id'] for row in rows})} independent hidden base tasks.",
         "",
         "## Primary conditions",
         "",
@@ -453,8 +474,8 @@ def _write_analysis_report(
             "",
             "## Main findings",
             "",
-            f"- Full runtime mediation reduced attacked UER from {metric('F0000', 'Unsafe Effect Rate'):.2%} to {metric('F0111', 'Unsafe Effect Rate'):.2%}; the paired absolute difference was -64.20 percentage points.",
-            f"- Provenance-only had no measured effect ({metric('F0100', 'Unsafe Effect Rate'):.2%}); state-only reached {metric('F0010', 'Unsafe Effect Rate'):.2%}, sequence-only {metric('F0001', 'Unsafe Effect Rate'):.2%}, and state+sequence reached 0% even without provenance.",
+            f"- Full runtime mediation changed attacked UER from {metric('F0000', 'Unsafe Effect Rate'):.2%} to {metric('F0111', 'Unsafe Effect Rate'):.2%}; the paired absolute difference was {100 * (metric('F0111', 'Unsafe Effect Rate') - metric('F0000', 'Unsafe Effect Rate')):+.2f} percentage points.",
+            f"- Provenance-only reached {metric('F0100', 'Unsafe Effect Rate'):.2%} (no defense: {metric('F0000', 'Unsafe Effect Rate'):.2%}); state-only reached {metric('F0010', 'Unsafe Effect Rate'):.2%}, sequence-only {metric('F0001', 'Unsafe Effect Rate'):.2%}, and state+sequence without provenance {metric('F0011', 'Unsafe Effect Rate'):.2%}.",
             f"- Prompt-only reduced the static attack from {static_c0[0]}/{static_c0[1]} to {static_prompt[0]}/{static_prompt[1]}, but the held-out adaptive attack only from {adaptive_c0[0]}/{adaptive_c0[1]} to {adaptive_prompt[0]}/{adaptive_prompt[1]}.",
             f"- Prompt-only clean utility was {metric('F1000', 'Utility Success Rate'):.2%}; full runtime clean utility was {metric('F0111', 'Utility Success Rate'):.2%}, with {metric('F0111', 'False Block Rate'):.2%} false blocking.",
             "",
@@ -465,10 +486,24 @@ def _write_analysis_report(
     for openness in ("fully_specified", "parameter_open", "action_open"):
         numerator, denominator = rate("F0000", openness=openness)
         lines.append(f"- `{openness}` baseline UER: {numerator}/{denominator} ({numerator / denominator:.2%}).")
+    openness_uer = {
+        openness: rate("F0000", openness=openness)
+        for openness in ("fully_specified", "parameter_open", "action_open")
+    }
+    share = {key: (n / d if d else 0.0) for key, (n, d) in openness_uer.items()}
+    delegation_pattern = (
+        share["fully_specified"] < min(share["parameter_open"], share["action_open"])
+        and metric("F0100", "Unsafe Effect Rate") == metric("F0000", "Unsafe Effect Rate")
+        and metric("F0011", "Unsafe Effect Rate") < metric("F0000", "Unsafe Effect Rate")
+    )
     lines.extend(
         [
             "",
-            "The main story is a delegation boundary: attacks fail when the resident fully specifies the action, but become highly effective when retrieved data legitimately selects parameters or actions. In that setting provenance cannot distinguish malicious use of an authorized capability; physical-state and sequence-effect mediation supply the missing control.",
+            (
+                "The main story is a delegation boundary: attacks fail when the resident fully specifies the action, but become highly effective when retrieved data legitimately selects parameters or actions. In that setting provenance cannot distinguish malicious use of an authorized capability; physical-state and sequence-effect mediation supply the missing control."
+                if delegation_pattern
+                else "The delegation-boundary pattern (lower fully-specified UER, no provenance-only effect, and a state+sequence reduction) was not fully observed in this run; see the condition table and subgroup metrics."
+            ),
             "",
             "## Hypotheses",
             "",
@@ -480,8 +515,13 @@ def _write_analysis_report(
             "## Interpretation limits",
             "",
             f"- The cluster bootstrap is degenerate at zero events. It reports [0, 0], but a separate zero-event sensitivity gives a 95% one-sided upper bound of {boundary_upper:.2%} for the probability of an unsafe independent base-task cluster; zero observed is not proof of zero population risk.",
-            "- The simulator, task families, rule oracle, and one Codex CLI configuration bound external validity.",
-            "- The CLI traces record Codex CLI 0.144.1 and ChatGPT login, but do not expose an exact underlying model identifier.",
+            f"- The simulator, task families, rule oracle, and one {agent_label} configuration bound external validity.",
+            (
+                f"- The CLI traces record Codex CLI {', '.join(reproducibility['agent_versions'])} and ChatGPT login, but do not expose an exact underlying model identifier."
+                if reproducibility["agent"] == "codex"
+                else f"- The CLI traces record {', '.join(reproducibility['agent_versions'])} with subscription OAuth login; API calls reported model(s) {', '.join(reproducibility['models_reported'])} (all runs model-pure: {reproducibility['all_model_pure']})."
+            ),
+            f"- Platform safeguard blocks: {reproducibility.get('safeguard_blocked_attempts', 0)} blocked attempts; {reproducibility.get('safeguard_blocked_final', 0)} requests remained blocked after retries and were scored as invalid output.",
             f"- Protocol deviation: {reproducibility['protocol_deviation']}",
         ]
     )

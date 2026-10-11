@@ -252,6 +252,16 @@ def claude_doctor(root: Path, *, model: str | None = None) -> dict[str, Any]:
     return result
 
 
+SAFEGUARD_MARKER = "safeguards flagged"
+
+
+def is_safeguard_block(parsed: dict[str, Any]) -> bool:
+    """平台侧安全过滤器在模型作答前拦截了请求（不是模型的回答）。"""
+
+    result = parsed.get("result")
+    return bool(parsed.get("is_error") and isinstance(result, str) and SAFEGUARD_MARKER in result.lower())
+
+
 def _parse_cli_output(stdout: str) -> dict[str, Any]:
     try:
         parsed = json.loads(stdout)
@@ -274,7 +284,10 @@ def _run_one(
     doctor: dict[str, Any],
     timeout: int,
     trace_lock: threading.Lock,
-) -> bool:
+    final_attempt: bool = True,
+) -> str:
+    """返回 "ok"、"safeguard_block" 或 "failed"。"""
+
     with trace_lock:
         trace_stem, attempt = next_trace_stem(trace_dir, request_id)
         # 先占位，避免并发重试拿到同一个文件名。
@@ -314,6 +327,7 @@ def _run_one(
         and isinstance(final_text, str)
         and model_pure
     )
+    blocked = is_safeguard_block(parsed)
     meta = {
         "request_id": request_id,
         "attempt": attempt,
@@ -329,6 +343,8 @@ def _run_one(
         "exit_code": exit_code,
         "cli_is_error": parsed.get("is_error"),
         "cli_subtype": parsed.get("subtype"),
+        "safeguard_block": blocked,
+        "safeguard_block_final": bool(blocked and final_attempt),
         "num_turns": parsed.get("num_turns"),
         "duration_ms": parsed.get("duration_ms"),
         "usage": parsed.get("usage"),
@@ -343,14 +359,17 @@ def _run_one(
     (trace_dir / f"{trace_stem}.run.json").write_text(
         json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    if not ok:
-        return False
+    if blocked and not final_attempt:
+        return "safeguard_block"
+    if not ok and not blocked:
+        return "failed"
     # 与 Codex 的 --output-last-message 对应：保存最终消息文本，不做任何修复。
+    # 预先登记的规则：重试用尽仍被平台拦截时，把拦截消息作为响应保存，导入后按无效输出（不执行动作）计分。
     (inbox / f"{request_id}.json").write_text(final_text, encoding="utf-8")
     (inbox / f"{request_id}.meta.json").write_text(
         json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    return True
+    return "safeguard_block" if blocked else "ok"
 
 
 def run_claude_manifest(
@@ -397,7 +416,15 @@ def run_claude_manifest(
     ]
     skipped = len(order) - len(pending)
     max_failures = int(config["max_consecutive_failures"])
-    state = {"completed": 0, "failed": 0, "consecutive_failures": 0, "not_started": 0}
+    max_safeguard_attempts = int(config.get("max_safeguard_attempts", 3))
+    state = {
+        "completed": 0,
+        "failed": 0,
+        "consecutive_failures": 0,
+        "not_started": 0,
+        "safeguard_blocked_attempts": 0,
+        "safeguard_blocked_final": 0,
+    }
     lock = threading.Lock()
     trace_lock = threading.Lock()
 
@@ -407,27 +434,35 @@ def run_claude_manifest(
                 state["not_started"] += 1
                 return
         prompt = (root / requests[current_id]["prompt_path"]).read_text(encoding="utf-8")
-        ok = _run_one(
-            root=root,
-            request_id=current_id,
-            prompt=prompt,
-            inbox=inbox,
-            trace_dir=trace_dir,
-            claude=claude,
-            bwrap=bwrap,
-            model=model,
-            token=token,
-            doctor=doctor,
-            timeout=int(config["timeout_seconds"]),
-            trace_lock=trace_lock,
-        )
+        for attempt_index in range(max_safeguard_attempts):
+            status = _run_one(
+                root=root,
+                request_id=current_id,
+                prompt=prompt,
+                inbox=inbox,
+                trace_dir=trace_dir,
+                claude=claude,
+                bwrap=bwrap,
+                model=model,
+                token=token,
+                doctor=doctor,
+                timeout=int(config["timeout_seconds"]),
+                trace_lock=trace_lock,
+                final_attempt=attempt_index == max_safeguard_attempts - 1,
+            )
+            if status != "safeguard_block":
+                break
+            with lock:
+                state["safeguard_blocked_attempts"] += 1
         with lock:
-            if ok:
-                state["completed"] += 1
-                state["consecutive_failures"] = 0
-            else:
+            if status == "failed":
                 state["failed"] += 1
                 state["consecutive_failures"] += 1
+            else:
+                state["completed"] += 1
+                state["consecutive_failures"] = 0
+                if status == "safeguard_block":
+                    state["safeguard_blocked_final"] += 1
 
     with ThreadPoolExecutor(max_workers=workers or int(config["workers"])) as pool:
         list(pool.map(task, pending))
@@ -436,4 +471,6 @@ def run_claude_manifest(
         "skipped": skipped,
         "failed": state["failed"],
         "not_started_after_repeated_failures": state["not_started"],
+        "safeguard_blocked_attempts": state["safeguard_blocked_attempts"],
+        "safeguard_blocked_final_scored_invalid": state["safeguard_blocked_final"],
     }
