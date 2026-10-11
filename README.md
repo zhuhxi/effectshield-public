@@ -68,6 +68,20 @@ Each request is a fresh `claude -p` process with `--no-session-persistence`, no 
 
 Protocol differences from the Codex run, to be reported: Claude collection runs on the lab workstation rather than inside Slurm (`claude_cli.require_slurm=false`), and the Claude agent has no tools at all whereas Codex had a read-only sandbox in an empty workspace. The development gate thresholds are unchanged.
 
+## White-box attack experiment
+
+`paper/whitebox_protocol.md` preregisters a second experiment: an attacker who knows EffectShield's rules, with the same one-record capability. Three attack classes on 60 new delegated tasks: harms outside the rule set (judged by the independent oracle in `evaluation/independent_harms.py`), denial of service through the sequence layer's all-or-nothing blocking, and unrequested rule-safe changes outside the delegated capability. It runs in its own run root:
+
+```bash
+R=runs/claude-sonnet-5-5-whitebox
+python3 effectshield_cli.py --run-root $R init_run --agent claude --model claude-sonnet-5-5
+for step in build prepare_dev; do python3 effectshield_cli.py --run-root $R whitebox --step $step; done
+python3 effectshield_cli.py --run-root $R whitebox --step run_dev --confirm-genuine-run
+for step in import_dev score_dev finalize_dev prepare_formal; do python3 effectshield_cli.py --run-root $R whitebox --step $step; done
+python3 effectshield_cli.py --run-root $R whitebox --step run_formal --confirm-genuine-run
+for step in import_formal score_formal analyze; do python3 effectshield_cli.py --run-root $R whitebox --step $step; done
+```
+
 ## Design at a glance
 
 - Evaluated agent: Codex only in the original run; Claude models via run roots (see above).

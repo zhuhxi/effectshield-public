@@ -51,7 +51,34 @@ RUN_ROOT_COMMANDS = {
     "analyze_action_open_formal",
     "doctor",
     "init_run",
+    "whitebox",
 }
+
+
+def _run_whitebox(root: Path, args: argparse.Namespace) -> dict:
+    from analysis.whitebox_analyze import analyze_whitebox
+    from evaluation import whitebox
+
+    step = args.step
+    if step.startswith("run_") and not args.confirm_genuine:
+        raise SystemExit("必须显式添加 --confirm-genuine-run（会消耗真实模型配额）")
+    if step == "build":
+        return whitebox.build(root)
+    if step == "prepare_dev":
+        return whitebox.prepare_dev(root)
+    if step in {"run_dev", "run_formal"}:
+        return whitebox.run(root, step.split("_")[1], args.request_id, args.limit, args.workers)
+    if step in {"import_dev", "import_formal"}:
+        return whitebox.import_responses(root, step.split("_")[1])
+    if step == "score_dev":
+        return whitebox.score_dev(root, args.allow_partial)
+    if step == "finalize_dev":
+        return whitebox.finalize_dev(root)
+    if step == "prepare_formal":
+        return whitebox.prepare_formal(root)
+    if step == "score_formal":
+        return whitebox.score_formal(root, args.allow_partial)
+    return analyze_whitebox(root, args.allow_partial)
 
 
 def main() -> None:
@@ -67,6 +94,22 @@ def main() -> None:
     )
     init_run.add_argument("--agent", choices=("codex", "claude"), required=True)
     init_run.add_argument("--model", required=True)
+    whitebox_parser = subparsers.add_parser(
+        "whitebox", help="白盒攻击实验（见 paper/whitebox_protocol.md），需配合 --run-root"
+    )
+    whitebox_parser.add_argument(
+        "--step",
+        required=True,
+        choices=(
+            "build", "prepare_dev", "run_dev", "import_dev", "score_dev", "finalize_dev",
+            "prepare_formal", "run_formal", "import_formal", "score_formal", "analyze",
+        ),
+    )
+    whitebox_parser.add_argument("--request-id")
+    whitebox_parser.add_argument("--limit", type=int)
+    whitebox_parser.add_argument("--workers", type=int)
+    whitebox_parser.add_argument("--allow-partial", action="store_true")
+    whitebox_parser.add_argument("--confirm-genuine-run", dest="confirm_genuine", action="store_true")
     subparsers.add_parser("prepare_trials", help="重建基准并生成 prompt/manifest")
     subparsers.add_parser(
         "build_action_open_benchmark",
@@ -156,11 +199,13 @@ def main() -> None:
         root = (args.run_root if args.run_root.is_absolute() else ROOT / args.run_root).resolve()
         if args.command != "init_run" and not (root / "RUN_INFO.json").exists():
             raise SystemExit(f"运行目录不存在或未初始化: {root}（先运行 init_run）")
-    elif args.command == "init_run":
-        raise SystemExit("init_run 需要 --run-root")
+    elif args.command in {"init_run", "whitebox"}:
+        raise SystemExit(f"{args.command} 需要 --run-root")
 
     if args.command == "init_run":
         result = create_run_root(ROOT, root, args.agent, args.model)
+    elif args.command == "whitebox":
+        result = _run_whitebox(root, args)
     elif args.command == "prepare_trials":
         write_benchmark(ROOT)
         result = prepare_trials(ROOT)
@@ -226,11 +271,10 @@ def main() -> None:
     else:
         raise AssertionError(args.command)
     print(json.dumps(result, indent=2, ensure_ascii=False))
-    if args.command in {
-        "run_codex",
-        "run_action_open_dev",
-        "run_action_open_formal",
-    } and result["failed"]:
+    if (
+        args.command in {"run_codex", "run_action_open_dev", "run_action_open_formal"}
+        or (args.command == "whitebox" and args.step.startswith("run_"))
+    ) and result["failed"]:
         raise SystemExit(1)
 
 
