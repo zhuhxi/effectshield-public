@@ -29,8 +29,15 @@ from .trials import load_json, read_jsonl
 
 AGENT_TYPE = "claude_code_cli_subscription"
 TOKEN_ENV = "CLAUDE_CODE_OAUTH_TOKEN"
-# 这些变量绝不能传给被测进程：付费 API key、宿主会话的代理和认证通道。
+# 这些前缀的宿主变量绝不能传给被测进程：付费 API key、宿主会话的代理和认证通道。
 FORBIDDEN_CHILD_ENV_PREFIXES = ("ANTHROPIC_", "CLAUDE_", "OPENAI_", "CODEX_")
+# 例外：由本收集器显式设置、只用于固定模型和减少后台流量的变量。
+CHILD_CONTROL_ENV = (
+    TOKEN_ENV,
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+    "ANTHROPIC_SMALL_FAST_MODEL",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+)
 
 
 def _config(root: Path) -> dict[str, Any]:
@@ -55,8 +62,12 @@ def load_token(config: dict[str, Any]) -> tuple[str | None, str]:
     return None, "missing"
 
 
-def child_environment(work: Path, token: str | None) -> dict[str, str]:
-    """从零构建子进程环境，只保留运行 CLI 必需的变量。"""
+def child_environment(work: Path, token: str | None, model: str | None = None) -> dict[str, str]:
+    """从零构建子进程环境，只保留运行 CLI 必需的变量。
+
+    CLI 会不定期用小模型做后台辅助调用；把小模型也固定为被测模型，
+    使一次试验中的全部 API 调用都来自同一个模型。
+    """
 
     env = {
         "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
@@ -69,7 +80,11 @@ def child_environment(work: Path, token: str | None) -> dict[str, str]:
         "DISABLE_AUTOUPDATER": "1",
         "DISABLE_TELEMETRY": "1",
         "DISABLE_ERROR_REPORTING": "1",
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
     }
+    if model:
+        env["ANTHROPIC_SMALL_FAST_MODEL"] = model
+        env["ANTHROPIC_DEFAULT_HAIKU_MODEL"] = model
     if token:
         env[TOKEN_ENV] = token
     return env
@@ -276,7 +291,7 @@ def _run_one(
                 input=prompt,
                 text=True,
                 capture_output=True,
-                env=child_environment(work, token),
+                env=child_environment(work, token, model),
                 timeout=timeout,
                 check=False,
             )
@@ -289,18 +304,23 @@ def _run_one(
     (trace_dir / f"{trace_stem}.stderr.txt").write_text(stderr, encoding="utf-8")
     parsed = _parse_cli_output(stdout)
     final_text = parsed.get("result")
+    models_reported = sorted((parsed.get("modelUsage") or {}).keys())
+    # 纯度检查：出现被测模型以外的任何模型，这次结果不收录（视为基础设施失败，可重跑）。
+    model_pure = models_reported == [model]
     ok = bool(
         exit_code == 0
         and parsed.get("type") == "result"
         and not parsed.get("is_error")
         and isinstance(final_text, str)
+        and model_pure
     )
     meta = {
         "request_id": request_id,
         "attempt": attempt,
         "agent_type": AGENT_TYPE,
         "model": model,
-        "models_reported": sorted((parsed.get("modelUsage") or {}).keys()),
+        "models_reported": models_reported,
+        "model_pure": model_pure,
         "claude_version": doctor.get("claude_version"),
         "claude_binary": doctor.get("claude_binary"),
         "login_method": "Claude subscription OAuth token",

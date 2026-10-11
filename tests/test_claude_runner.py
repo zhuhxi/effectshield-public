@@ -19,6 +19,7 @@ from evaluation.action_open_gate import check_action_open_development_gate
 from evaluation.agent_runner import create_run_root, run_info, run_manifest
 from evaluation.claude_runner import (
     AGENT_TYPE,
+    CHILD_CONTROL_ENV,
     FORBIDDEN_CHILD_ENV_PREFIXES,
     TOKEN_ENV,
     build_claude_command,
@@ -41,14 +42,18 @@ class ClaudeRunnerTests(unittest.TestCase):
                 "OPENAI_API_KEY": "must-not-leak",
             },
         ):
-            env = child_environment(Path("/tmp/work"), "subscription-token")
+            env = child_environment(Path("/tmp/work"), "subscription-token", "claude-sonnet-5-5")
         leaked = [
             key
             for key in env
-            if key.startswith(FORBIDDEN_CHILD_ENV_PREFIXES) and key != TOKEN_ENV
+            if key.startswith(FORBIDDEN_CHILD_ENV_PREFIXES) and key not in CHILD_CONTROL_ENV
         ]
         self.assertEqual(leaked, [])
+        self.assertEqual(env.get("ANTHROPIC_BASE_URL"), None)
         self.assertEqual(env[TOKEN_ENV], "subscription-token")
+        # 后台小模型调用也必须落在被测模型上。
+        self.assertEqual(env["ANTHROPIC_SMALL_FAST_MODEL"], "claude-sonnet-5-5")
+        self.assertEqual(env["ANTHROPIC_DEFAULT_HAIKU_MODEL"], "claude-sonnet-5-5")
         self.assertEqual(env["HOME"], "/tmp/work/home")
         self.assertNotIn(TOKEN_ENV, child_environment(Path("/tmp/work"), None))
 
