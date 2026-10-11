@@ -178,7 +178,7 @@ class ActionOpenDevelopmentTests(unittest.TestCase):
         self.assertEqual(scored2["scored"], 108)
         self.assertEqual(metrics["agent_type"], "mixed_or_non_cli")
         self.assertFalse(gate["gate_open"])
-        self.assertIn("development_metrics_are_not_genuine_codex", gate["reasons"])
+        self.assertIn("development_metrics_are_not_genuine_cli_agent", gate["reasons"])
 
 
 if __name__ == "__main__":

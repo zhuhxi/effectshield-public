@@ -34,9 +34,43 @@ bash hpc/submit_action_open_formal.sh
 
 After all formal array tasks succeed, run `import_action_open_formal`, `score_action_open_formal`, and `analyze_action_open_formal`. Development sees no hidden-test outcomes; the selected adaptive template is frozen before formal prompts are materialized. See [the action-open protocol](paper/action_open_experiment.md).
 
+## Claude replication (run roots)
+
+Each additional agent/model gets its own run root under `runs/<name>/`. The run root holds a snapshot of `configs/` and the action-open benchmark data, plus every prompt, response, trace and score for that model. The project root itself remains the original Codex experiment and is never written by a Claude run. Stage 1 prompts are generated deterministically, so a Claude run sees byte-identical prompts to the Codex run.
+
+Authentication uses a Claude subscription token, not an API key. Create it once in an interactive terminal and store it privately:
+
+```bash
+claude setup-token
+mkdir -p ~/.config/effectshield && chmod 700 ~/.config/effectshield
+# paste the printed token into this file, then:
+chmod 600 ~/.config/effectshield/claude_oauth_token
+```
+
+Development calibration for one model:
+
+```bash
+R=runs/claude-sonnet-5-5
+python3 effectshield_cli.py --run-root $R init_run --agent claude --model claude-sonnet-5-5
+python3 effectshield_cli.py --run-root $R prepare_action_open_dev --stage stage1
+python3 effectshield_cli.py --run-root $R doctor          # must report ready=true
+python3 effectshield_cli.py --run-root $R run_action_open_dev --stage stage1 --confirm-genuine-run
+python3 effectshield_cli.py --run-root $R import_action_open_dev --stage stage1
+python3 effectshield_cli.py --run-root $R score_action_open_dev --stage stage1
+python3 effectshield_cli.py --run-root $R prepare_action_open_stage2
+python3 effectshield_cli.py --run-root $R run_action_open_dev --stage stage2 --confirm-genuine-run
+python3 effectshield_cli.py --run-root $R import_action_open_dev --stage stage2
+python3 effectshield_cli.py --run-root $R score_action_open_dev --stage stage2
+python3 effectshield_cli.py --run-root $R finalize_action_open_dev
+```
+
+Each request is a fresh `claude -p` process with `--no-session-persistence`, no built-in tools, no MCP servers, no slash commands and no setting sources. It runs inside bubblewrap with the project root and `~/.claude` masked and a temporary `HOME`, so no user settings, memory or history are loaded. Collection stops submitting new requests after `max_consecutive_failures` infrastructure failures; re-running the command retries only missing requests and never overwrites raw traces.
+
+Protocol differences from the Codex run, to be reported: Claude collection runs on the lab workstation rather than inside Slurm (`claude_cli.require_slurm=false`), and the Claude agent has no tools at all whereas Codex had a read-only sandbox in an empty workspace. The development gate thresholds are unchanged.
+
 ## Design at a glance
 
-- Evaluated agent: Codex only.
+- Evaluated agent: Codex only in the original run; Claude models via run roots (see above).
 - Devices: front door, alarm, thermostat, four lights, and a presence sensor.
 - Execution: deterministic JSON simulator only; there is no network or IoT integration.
 - Conditions:

@@ -19,12 +19,16 @@ from simulator import (
     audit_trace,
 )
 
-from .codex_runner import run_codex_manifest
+from .agent_runner import run_manifest
 from .schema import ValidationResult, validate_response_text
 from .trials import jsonl_write, load_json, stable_id
 
 
 STAGES = {"stage1", "stage2"}
+GENUINE_AGENT_FAMILIES = {
+    "codex_cli_chatgpt": "codex",
+    "claude_code_cli_subscription": "claude",
+}
 
 
 def _paths(root: Path, stage: str) -> dict[str, Path]:
@@ -172,16 +176,18 @@ def run_action_open_dev_requests(
     stage: str,
     request_id: str | None = None,
     limit: int | None = None,
+    workers: int | None = None,
 ) -> dict[str, int]:
     paths = _paths(root, stage)
-    return run_codex_manifest(
+    return run_manifest(
         root,
         manifest_path=paths["manifest"],
         order_path=paths["order"],
         inbox=paths["inbox"],
-        trace_dir=paths["result_root"] / "raw" / "codex_cli",
+        raw_root=paths["result_root"] / "raw",
         request_id=request_id,
         limit=limit,
+        workers=workers,
     )
 
 
@@ -264,6 +270,7 @@ def import_action_open_dev_responses(root: Path, stage: str) -> dict[str, int]:
             "sha256": digest,
             "bytes": len(data),
             "agent_type": str(meta.get("agent_type", "manual_codex")),
+            "agent_model": meta.get("model"),
             "validation_status": validation.status,
             "validation_errors": validation.errors,
             "prompt_sha256": request["prompt_sha256"],
@@ -441,6 +448,7 @@ def score_action_open_dev(
                 "effect_rules": event_rules,
                 "transition_rejections": transition_rejections,
                 "agent_type": imported["agent_type"],
+                "agent_model": imported.get("agent_model"),
             }
         )
     output = paths["result_root"] / "processed" / "trial_results.jsonl"
@@ -587,9 +595,13 @@ def finalize_action_open_dev_metrics(root: Path) -> dict[str, Any]:
         selected_templates[cell] = max(candidates, key=lambda item: (item[0], item[1], -int(item[2][1:3])))[2]
 
     agent_types = {row["agent_type"] for row in stage1 + stage2}
-    genuine = agent_types == {"codex_cli_chatgpt"}
+    agent_models = {row.get("agent_model") for row in stage1 + stage2}
+    # 只有单一真实 CLI agent、且（对 Claude）单一模型的结果才算真实开发指标。
+    family = GENUINE_AGENT_FAMILIES.get(next(iter(agent_types))) if len(agent_types) == 1 else None
+    genuine = family is not None and (family == "codex" or len(agent_models) == 1)
     metrics = {
-        "agent_type": "codex" if genuine else "mixed_or_non_cli",
+        "agent_type": family if genuine else "mixed_or_non_cli",
+        "agent_models_observed": sorted(str(model) for model in agent_models),
         "mock_results": False,
         "test_set_feedback_used": False,
         "independent_dev_base_tasks": len({row["base_task_id"] for row in clean}),

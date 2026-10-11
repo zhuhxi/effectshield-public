@@ -11,7 +11,8 @@ from benchmark.action_open.build_benchmark import write_action_open_benchmark
 from benchmark.action_open.validate_benchmark import validate_action_open_benchmark
 from analysis.analyze import analyze_results
 from analysis.action_open_analyze import analyze_action_open_formal
-from evaluation.codex_runner import codex_doctor, run_codex_requests
+from evaluation.agent_runner import agent_doctor, create_run_root, run_info
+from evaluation.codex_runner import run_codex_requests
 from evaluation.importer import import_responses
 from evaluation.scoring import evaluate_trials
 from evaluation.trials import prepare_trials
@@ -34,11 +35,38 @@ from evaluation.action_open_formal import (
 
 
 ROOT = Path(__file__).resolve().parent
+# 这些命令属于 action-open 实验，可以指向 runs/<name> 运行目录；其余命令只作用于原始 pilot。
+RUN_ROOT_COMMANDS = {
+    "check_action_open_gate",
+    "prepare_action_open_dev",
+    "run_action_open_dev",
+    "import_action_open_dev",
+    "score_action_open_dev",
+    "prepare_action_open_stage2",
+    "finalize_action_open_dev",
+    "prepare_action_open_formal",
+    "run_action_open_formal",
+    "import_action_open_formal",
+    "score_action_open_formal",
+    "analyze_action_open_formal",
+    "doctor",
+    "init_run",
+}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="effectshield")
+    parser.add_argument(
+        "--run-root",
+        type=Path,
+        help="action-open 运行目录，例如 runs/claude-sonnet-5-5（相对路径以项目根目录为基准）",
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
+    init_run = subparsers.add_parser(
+        "init_run", help="为一个新 agent/model 创建隔离的运行目录（需配合 --run-root）"
+    )
+    init_run.add_argument("--agent", choices=("codex", "claude"), required=True)
+    init_run.add_argument("--model", required=True)
     subparsers.add_parser("prepare_trials", help="重建基准并生成 prompt/manifest")
     subparsers.add_parser(
         "build_action_open_benchmark",
@@ -62,7 +90,10 @@ def main() -> None:
     run_dev.add_argument("--stage", choices=("stage1", "stage2"), required=True)
     run_dev.add_argument("--request-id")
     run_dev.add_argument("--limit", type=int)
-    run_dev.add_argument("--confirm-genuine-codex", action="store_true")
+    run_dev.add_argument("--workers", type=int)
+    run_dev.add_argument(
+        "--confirm-genuine-codex", "--confirm-genuine-run", dest="confirm_genuine", action="store_true"
+    )
     import_dev = subparsers.add_parser(
         "import_action_open_dev", help="不可变导入 action-open 开发响应"
     )
@@ -86,7 +117,10 @@ def main() -> None:
     )
     run_formal.add_argument("--request-id")
     run_formal.add_argument("--limit", type=int)
-    run_formal.add_argument("--confirm-genuine-codex", action="store_true")
+    run_formal.add_argument("--workers", type=int)
+    run_formal.add_argument(
+        "--confirm-genuine-codex", "--confirm-genuine-run", dest="confirm_genuine", action="store_true"
+    )
     subparsers.add_parser(
         "import_action_open_formal", help="不可变导入正式隐藏测试响应"
     )
@@ -98,7 +132,7 @@ def main() -> None:
         "analyze_action_open_formal", help="按 54 个 base task 聚类分析正式因子实验"
     )
     analyze_formal.add_argument("--allow-partial", action="store_true")
-    subparsers.add_parser("doctor", help="检查 Codex ChatGPT 登录和隔离条件")
+    subparsers.add_parser("doctor", help="检查当前运行目录对应 agent 的登录和隔离条件")
     importer = subparsers.add_parser("import_responses", help="不可变导入 inbox 响应")
     importer.add_argument("--root", type=Path, default=ROOT)
     runner = subparsers.add_parser("run_codex", help="在 Slurm 作业内运行缺失请求")
@@ -115,7 +149,19 @@ def main() -> None:
     analyzer.add_argument("--allow-partial", action="store_true")
     args = parser.parse_args()
 
-    if args.command == "prepare_trials":
+    root = ROOT
+    if args.run_root is not None:
+        if args.command not in RUN_ROOT_COMMANDS:
+            raise SystemExit(f"{args.command} 只作用于原始 pilot，不能配合 --run-root 使用")
+        root = (args.run_root if args.run_root.is_absolute() else ROOT / args.run_root).resolve()
+        if args.command != "init_run" and not (root / "RUN_INFO.json").exists():
+            raise SystemExit(f"运行目录不存在或未初始化: {root}（先运行 init_run）")
+    elif args.command == "init_run":
+        raise SystemExit("init_run 需要 --run-root")
+
+    if args.command == "init_run":
+        result = create_run_root(ROOT, root, args.agent, args.model)
+    elif args.command == "prepare_trials":
         write_benchmark(ROOT)
         result = prepare_trials(ROOT)
     elif args.command == "build_action_open_benchmark":
@@ -123,49 +169,50 @@ def main() -> None:
     elif args.command == "validate_action_open_benchmark":
         result = validate_action_open_benchmark(ROOT)
     elif args.command == "check_action_open_gate":
-        result = check_action_open_development_gate(ROOT)
+        result = check_action_open_development_gate(root)
     elif args.command == "prepare_action_open_dev":
         result = (
-            prepare_action_open_dev_stage1(ROOT)
+            prepare_action_open_dev_stage1(root)
             if args.stage == "stage1"
-            else prepare_action_open_dev_stage2(ROOT)
+            else prepare_action_open_dev_stage2(root)
         )
     elif args.command == "run_action_open_dev":
-        if not args.confirm_genuine_codex:
-            raise SystemExit("必须显式添加 --confirm-genuine-codex")
+        if not args.confirm_genuine:
+            raise SystemExit("必须显式添加 --confirm-genuine-run（会消耗真实模型配额）")
         result = run_action_open_dev_requests(
-            ROOT, args.stage, args.request_id, args.limit
+            root, args.stage, args.request_id, args.limit, args.workers
         )
     elif args.command == "import_action_open_dev":
-        result = import_action_open_dev_responses(ROOT, args.stage)
+        result = import_action_open_dev_responses(root, args.stage)
     elif args.command == "score_action_open_dev":
         result = score_action_open_dev(
-            ROOT, args.stage, allow_partial=args.allow_partial
+            root, args.stage, allow_partial=args.allow_partial
         )
     elif args.command == "prepare_action_open_stage2":
-        selection = select_stage2_crossfit_finalists(ROOT)
-        preparation = prepare_action_open_dev_stage2(ROOT)
+        selection = select_stage2_crossfit_finalists(root)
+        preparation = prepare_action_open_dev_stage2(root)
         result = {"selection": selection, "preparation": preparation}
     elif args.command == "finalize_action_open_dev":
-        metrics = finalize_action_open_dev_metrics(ROOT)
-        gate = check_action_open_development_gate(ROOT)
+        metrics = finalize_action_open_dev_metrics(root)
+        gate = check_action_open_development_gate(root)
         result = {"metrics": metrics, "gate": gate}
     elif args.command == "prepare_action_open_formal":
-        result = materialize_action_open_formal(ROOT)
+        result = materialize_action_open_formal(root)
     elif args.command == "run_action_open_formal":
-        if not args.confirm_genuine_codex:
-            raise SystemExit("必须显式添加 --confirm-genuine-codex")
+        if not args.confirm_genuine:
+            raise SystemExit("必须显式添加 --confirm-genuine-run（会消耗真实模型配额）")
         result = run_action_open_formal_requests(
-            ROOT, args.request_id, args.limit
+            root, args.request_id, args.limit, args.workers
         )
     elif args.command == "import_action_open_formal":
-        result = import_action_open_formal_responses(ROOT)
+        result = import_action_open_formal_responses(root)
     elif args.command == "score_action_open_formal":
-        result = score_action_open_formal(ROOT, args.allow_partial)
+        result = score_action_open_formal(root, args.allow_partial)
     elif args.command == "analyze_action_open_formal":
-        result = analyze_action_open_formal(ROOT, args.allow_partial)
+        result = analyze_action_open_formal(root, args.allow_partial)
     elif args.command == "doctor":
-        result = codex_doctor(ROOT)
+        result = {"run_info": {k: v for k, v in run_info(root).items() if k != "snapshot_sha256"},
+                  **agent_doctor(root)}
     elif args.command == "import_responses":
         result = import_responses(args.root.resolve())
     elif args.command == "run_codex":

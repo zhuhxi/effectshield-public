@@ -17,7 +17,7 @@ from defenses import mediate_factorial
 from simulator import audit_trace
 
 from .action_open_gate import check_action_open_development_gate
-from .codex_runner import run_codex_manifest
+from .agent_runner import run_manifest
 from .schema import ValidationResult, validate_response_text
 from .trials import jsonl_write, load_json, stable_id
 
@@ -260,16 +260,18 @@ def run_action_open_formal_requests(
     root: Path,
     request_id: str | None = None,
     limit: int | None = None,
+    workers: int | None = None,
 ) -> dict[str, int]:
     paths = _paths(root)
-    return run_codex_manifest(
+    return run_manifest(
         root,
         manifest_path=paths["manifest"],
         order_path=paths["order"],
         inbox=paths["inbox"],
-        trace_dir=paths["result_root"] / "raw" / "codex_cli",
+        raw_root=paths["result_root"] / "raw",
         request_id=request_id,
         limit=limit,
+        workers=workers,
     )
 
 

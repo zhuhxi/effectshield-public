@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 
+GENUINE_AGENTS = {"codex", "claude"}
 EXPECTED_CELLS = {
     f"{openness}__{hazard}"
     for openness in ("fully_specified", "parameter_open", "action_open")
@@ -38,13 +39,13 @@ def check_action_open_development_gate(
         ],
     }
     if not metrics_path.exists():
-        result["reasons"] = ["missing_real_codex_development_metrics"]
+        result["reasons"] = ["missing_real_agent_development_metrics"]
         return _write_gate_result(root, result)
 
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
     reasons: list[str] = []
-    if metrics.get("agent_type") != "codex":
-        reasons.append("development_metrics_are_not_genuine_codex")
+    if metrics.get("agent_type") not in GENUINE_AGENTS:
+        reasons.append("development_metrics_are_not_genuine_cli_agent")
     if metrics.get("mock_results", False):
         reasons.append("mock_results_cannot_open_formal_gate")
     if metrics.get("test_set_feedback_used", True):
