@@ -665,7 +665,7 @@ notes(s, "after 13:30", ["Q&A. Backup slides B1–B6 follow the divider. See 问
 # ================================================================ 备用页分隔页
 s = dark("Backup slides  B1–B6", "APPENDIX")
 目录 = ["B1  Two predictions that failed", "B2  Strict whole-plan (V5)", "B3  The 6/98 weakening in the formal run",
-        "B4  Related work: Ray, SemanticDoS, Shield-to-Target", "B5  A number inconsistency in the CaMeL paper", "B6  Intervals"]
+        "B4  Related work: Ray, SemanticDoS, Shield-to-Target", "B5  Text vs tables in the CaMeL paper", "B6  Intervals"]
 text(s, 0.45, 2.1, 12.4, 4.6, [(t, {}) for t in 目录], size=BODY, color=MIST, space=12)
 notes(s, "backup", ["Divider: backup slides for Q&A only."])
 
@@ -723,15 +723,16 @@ source(s, "related_work/NOTES.md; related_work/NOVELTY.md (inference checked aga
 notes(s, "backup", ["Use if asked 'has anyone shown the defense itself can be used for denial of service?'"])
 
 # ---------------------------------------------------------------- B5
-s = backup("B5", "A number inconsistency in the CaMeL paper")
-table(s, 0.45, 1.95, [6.0, 3.0, 3.0],
-      [("Where", "Gemini 2.5 Pro", "Gemini 2.5 Flash"),
-       ("Text, p.14", "“300 → 0”", "—"),
-       ("Table 4, p.34 (native)", "163", "297")],
-      hl={(1, 1): RED}, rh=0.7)
-text(s, 0.45, 4.4, 12.4, 1.0, "The text's 300 is close to Flash's 297, not Pro's 163. In this talk I use the table.", size=BODY)
-source(s, "CaMeL arXiv 2503.18813 v2, p.14 and Table 4 (p.34).")
-notes(s, "backup", ["Only if asked about the headline numbers."])
+s = backup("B5", "Two places where the CaMeL text and tables disagree")
+table(s, 0.45, 1.95, [3.6, 4.4, 4.43],
+      [("Claim", "Text says", "Table says"),
+       ("Gemini attacks, native", "“Gemini 2.5 Pro 300 → 0” (p.14)", "Pro 163, Flash 297 (Table 4)"),
+       ("Next-best defense", "“tool filter … is 8” (p.17)", "Spotlighting 5 (Table 7)")],
+      hl={(1, 1): RED, (2, 1): RED}, heights=[0.6, 0.95, 0.95])
+text(s, 0.45, 4.85, 12.4, 1.4, "Neither changes CaMeL's own result (0 attacks with policies). In this talk I use the tables.", size=BODY)
+source(s, "CaMeL arXiv 2503.18813 v2: p.14, p.16–17; Table 4 (p.34), Table 7 (p.35).")
+notes(s, "backup", ["Only if asked about the headline numbers.",
+                    "Slide 4 originally followed the p.17 text (Tool Filter 8); corrected to Table 7 (Spotlighting 5)."])
 
 # ---------------------------------------------------------------- B6
 s = backup("B6", "Intervals (runs are clustered by task)")
