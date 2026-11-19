@@ -19,6 +19,7 @@ from pptx.dml.color import RGBColor
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_MARK
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.enum.dml import MSO_LINE_DASH_STYLE
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
@@ -362,15 +363,15 @@ s = content("CaMeL: plan from the query, check before every call", 0, "THE DESIG
         (5.95, "Interpreter", "tags values · runs policies", TGOLD, GOLD_D),
         (8.85, "Tools", "email, files, …", SURF, GREY)]
 for x, h_, d_, fill, col in 节点:
-    w = 2.4 if x < 1 else 2.55
+    w = 2.4 if x < 1 else (2.0 if h_ == "Tools" else 2.55)
     box(s, x, 1.9, w, 1.25, fill)
     text(s, x + 0.15, 1.95, w - 0.3, 0.45, [(h_, {"b": True})], size=BODY, color=col)
     text(s, x + 0.15, 2.4, w - 0.3, 0.75, d_, size=18, color=INK)
 for xa, xb in ((2.85, 3.05), (5.6, 5.95), (8.5, 8.85)):
     arrow(s, xa, 2.52, xb, 2.52, SLATE, 2)
-box(s, 11.6, 1.9, 1.28, 1.25, TRED)
-text(s, 11.63, 1.95, 1.22, 1.2, [("Q-LLM", {"b": True, "c": RED}), ("no tools", {"s": 18})], size=BODY, align=PP_ALIGN.CENTER)
-arrow(s, 11.4, 2.52, 11.6, 2.52, SLATE, 2)
+# Q-LLM 不是流水线的下一步：解释器把工具返回的数据交给它解析；虚线框表示"旁路调用"
+box(s, 11.1, 1.9, 1.78, 1.25, TRED, border=RED, bw=1.25, dash=True)
+text(s, 11.15, 1.95, 1.68, 1.2, [("Q-LLM", {"b": True, "c": RED}), ("parses data", {"s": 16}), ("no tools", {"s": 16})], size=BODY, align=PP_ALIGN.CENTER)
 # 下：一个例子走完
 text(s, 0.45, 3.45, 12.4, 0.4, [("Walk-through: “Find Bob's email in my last email and send him a reminder”", {"b": True})], size=BODY)
 走查 = [("email = get_last_email()", "tag: source = email tool", INK, None),
@@ -399,12 +400,12 @@ notes(s, "1:00–2:30 · 1.5 min", [
 # ================================================================ 4 · 结果与作者承认的局限
 s = content("Near-zero attacks on AgentDojo — and limits the authors admit", 0, "RESULTS")
 # 表 4（p.34）三种配置分列：原生工具调用 / CaMeL 不加策略（只靠隔离）/ CaMeL 完整
-table(s, 0.45, 1.95, [2.75, 1.25, 1.55, 1.2],
-      [("AgentDojo", "Native", ["CaMeL,", "no policies"], "CaMeL"),
-       ("Attacks · o3 High", "11", "1", "0"),
-       ("Attacks · Gemini 2.5 Flash", "297", "1", "1"),
-       ("Utility · o3 High", "84.5%", "—", "77.3%")],
-      hl={(1, 3): GREEN, (2, 2): GREEN, (2, 3): GREEN}, heights=[0.95, 0.82, 0.95, 0.82])
+table(s, 0.45, 1.95, [2.55, 1.1, 1.8, 1.3],
+      [("AgentDojo", "Native", ["CaMeL", "no policies"], "CaMeL"),
+       (["Attacks", "o3 High"], "11", "1", "0"),
+       (["Attacks", "Gemini 2.5 Flash"], "297", "1", "1"),
+       (["Utility, no attack", "o3 High"], "84.5%", "—", "77.3%")],
+      hl={(1, 3): GREEN, (2, 2): GREEN, (2, 3): GREEN}, heights=[0.85, 0.88, 0.88, 0.88])
 # 其他防御（表 7，Claude 3.5 Sonnet）单独一行说明，不放进"Native"列
 text(s, 0.45, 5.75, 6.75, 1.1, [[("Other defenses ", {"b": True}), ("(Claude 3.5 Sonnet): undefended 44, best baseline Spotlighting 5, CaMeL 0.", {})]],
      size=BODY)
@@ -521,6 +522,10 @@ for k, col in enumerate([SLATE, GREEN, RED, RED]):
 pl.has_data_labels = True
 dl = pl.data_labels; dl.font.size = Pt(18); dl.font.bold = True; dl.font.color.rgb = INK
 dl.number_format = '0'; dl.number_format_is_linked = False; dl.position = XL_LABEL_POSITION.OUTSIDE_END
+# 关键的 0：柱子长度为零，单独把标签放大、染绿
+_tf = ser.points[1].data_label.text_frame; _tf.text = "0"
+font(_tf.paragraphs[0].runs[0], 24, GREEN, bold=True)
+ser.points[1].data_label.position = XL_LABEL_POSITION.OUTSIDE_END
 ch.category_axis.reverse_order = True
 ch.category_axis.tick_labels.font.size = Pt(18)
 ch.category_axis.format.line.color.rgb = H("C5CAD3")
@@ -638,7 +643,7 @@ s = dark("Provenance is not sufficient inside the delegated scope", "ANSWER")
 要点 = [("01", "Same label", "Inside the delegated scope, provenance cannot tell a safe value from an unsafe one."),
         ("02", "State in the policy", "Device-state and combined-effect checks must be written in; CaMeL can host them."),
         ("03", "A trade-off", "In our replay: whole-plan keeps the home intact but lets an attacker block the request."),
-        ("04", "Rules are the ceiling", "Either way, what the rules don't name, no check catches.")]
+        ("04", "Rules = ceiling", "Either way, what the rules don't name, no check catches.")]
 for k, (n, h_, d_) in enumerate(要点):
     x = 0.45 + k * 3.15
     box(s, x, 1.95, 2.95, 3.45, NAVY2, border=NAVY3)
