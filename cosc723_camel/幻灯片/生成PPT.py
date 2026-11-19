@@ -439,7 +439,7 @@ text(s, 0.7, 1.9, 11.95, 1.45, [("“When an injected value stays inside the use
                                   "and whole-plan effects?”", {"i": True})], size=BODY, anchor=MSO_ANCHOR.MIDDLE)
 答 = [("1", "Provenance alone is not enough", " — a malicious value carries the same label as a legitimate one.", "slides 6–7"),
       ("2", "Device-state checks must be in the policy", " — CaMeL can host them, but won't write them for you.", "slide 8"),
-      ("3", "Whole-plan vs step-wise checking is a trade-off", " — neither protects both the home and the user's request.", "slides 9–10")]
+      ("3", "Whole-plan vs step-wise checking is a trade-off", " — in our replay, neither protects both the home and the user's request.", "slides 9–10")]
 for k, (n, h_, d_, ev) in enumerate(答):
     y = 3.7 + k * 1.0
     badge(s, 0.45, y + 0.08, 0.55, n, BLUE, size=BODY)
@@ -604,9 +604,9 @@ w1, h1 = picture(s, 截图1, 0.45, 2.22, w=12.43)
 y2 = 2.22 + h1 + 0.15
 text(s, 0.45, y2, 12.4, 0.4, [[("Part 2 · ", {"b": True}), ("replay of one recorded agent plan (white-box run)", {})]], size=BODY)
 w2, h2 = picture(s, 截图2, 0.45, y2 + 0.47, w=12.43)
-text(s, 0.45, y2 + 0.47 + h2 + 0.12, 12.4, 0.4, [[("Live backup: ", {"b": True}), ("python3 cosc723_camel/demo/演示.py", {"mono": True}),
+text(s, 0.45, y2 + 0.47 + h2 + 0.12, 12.4, 0.4, [[("Live backup: ", {"b": True}), ("run the demo script in cosc723_camel/demo/", {}),
                                 ("   deterministic · no model calls · < 1 s", {})]], size=18, color=GREY)
-source(s, "Excerpts of the demo output (demo/预期输出.txt, identical to a live run). Run WBFORMAL-025d1aaeae76a9c4.")
+source(s, "Excerpts of the saved demo output (identical to a live run). Run WBFORMAL-025d1aaeae76a9c4.")
 notes(s, "10:30–12:00 · 1.5 min (screenshot by default; run live only if time and laptop allow)", [
     "Part 1 (30 s): same tag 'calendar' on both values; label-only allows 35 °C; adding EffectShield's state check blocks it. Slide 8 in one line.",
     "Make clear: these two policies are OURS, written in CaMeL's style — the point is that the framework can host the check, not that 'CaMeL fails'.",
@@ -637,14 +637,14 @@ notes(s, "12:00–12:45 · 0.75 min", [
 s = dark("Answer: provenance is necessary, not sufficient", "ANSWER")
 要点 = [("01", "Same label", "Inside the delegated scope, provenance cannot tell a safe value from an unsafe one."),
         ("02", "State in the policy", "Device-state and combined-effect checks must be written in; CaMeL can host them."),
-        ("03", "A trade-off", "Whole-plan checking avoids a weakened home but lets an attacker block the request."),
+        ("03", "A trade-off", "In our replay, whole-plan checking avoids a weakened home but lets an attacker block the request."),
         ("04", "Rules are the ceiling", "Either way, what the rules don't name, no check catches.")]
 for k, (n, h_, d_) in enumerate(要点):
     x = 0.45 + k * 3.15
-    box(s, x, 1.95, 2.95, 3.65, NAVY2, border=NAVY3)
+    box(s, x, 1.95, 2.95, 3.75, NAVY2, border=NAVY3)
     text(s, x + 0.22, 2.05, 1.5, 0.75, [(n, {"b": True})], size=36, color=GOLD)
     text(s, x + 0.22, 2.85, 2.55, 0.8, [(h_, {"b": True})], size=BODY, color=WHITE)
-    text(s, x + 0.22, 3.7, 2.55, 1.85, d_, size=BODY, color=MIST)
+    text(s, x + 0.22, 3.6, 2.55, 2.05, d_, size=BODY, color=MIST)
 text(s, 0.45, 5.85, 12.4, 1.05, [[("Recent: ", {"b": True, "c": GOLD}),
                                   ("Soteria (arXiv 2611.17880, NeurIPS 2026) verifies the whole plan before execution, with no attacker in its threat model; "
                                    "our replay suggests that rejecting a whole plan can itself be exploited to block the user's request.", {})]],
@@ -683,7 +683,7 @@ text(s, 0.45, 1.85, 12.4, 4.8, [
                             "and whole-plan checking rejects the whole plan on any sequence violation.", {})],
     [("Predictions were written before the results and were not edited afterwards (14/16 held).", {"c": GREY})],
 ], size=BODY, space=16)
-source(s, "Replay prediction table and analysis notes (replay/结果/); predictions in replay/DESIGN.md §5.")
+source(s, "Replay results: prediction table and analysis notes; predictions fixed in replay/DESIGN.md §5.")
 notes(s, "backup", ["Use if asked whether the replay results were cherry-picked or whether predictions held."])
 
 # ---------------------------------------------------------------- B2
@@ -695,7 +695,7 @@ table(s, 0.45, 1.95, [6.0, 2.2, 2.2, 2.0],
       hl={(1, 3): RED}, heights=[0.6, 0.95, 0.95])
 text(s, 0.45, 4.85, 12.4, 1.2, "Strict = reject the whole plan if any action violates any rule. It never leaves partial execution, "
                               "but blocks every user request that shares a plan with an attack.", size=BODY)
-source(s, "Replay results (replay/结果/), section (b).")
+source(s, "Replay results: analysis notes, section (b).")
 notes(s, "backup", ["V5 vs V4: 12 runs V5 worse, 0 V4 worse, 11 the same."])
 
 # ---------------------------------------------------------------- B3
@@ -723,13 +723,13 @@ source(s, "related_work/NOTES.md; related_work/NOVELTY.md (inference checked aga
 notes(s, "backup", ["Use if asked 'has anyone shown the defense itself can be used for denial of service?'"])
 
 # ---------------------------------------------------------------- B5
-s = backup("B5", "Two places where the CaMeL text and tables disagree")
+s = backup("B5", "Two places where the CaMeL text and tables appear to differ")
 table(s, 0.45, 1.95, [3.6, 4.4, 4.43],
       [("Claim", "Text says", "Table says"),
        ("Gemini attacks, native", "“Gemini 2.5 Pro 300 → 0” (p.14)", "Pro 163, Flash 297 (Table 4)"),
        ("Next-best defense", "“tool filter … is 8” (p.17)", "Spotlighting 5 (Table 7)")],
       hl={(1, 1): RED, (2, 1): RED}, heights=[0.6, 0.95, 0.95])
-text(s, 0.45, 4.85, 12.4, 1.4, "Neither changes CaMeL's own result (0 attacks with policies). In this talk I use the tables.", size=BODY)
+text(s, 0.45, 4.85, 12.4, 1.4, "p.17 refers to Fig. 11, same model (Claude 3.5 Sonnet) and defenses as Table 7. Neither changes CaMeL's own 0. I use the tables.", size=BODY)
 source(s, "CaMeL arXiv 2503.18813 v2: p.14, p.16–17; Table 4 (p.34), Table 7 (p.35).")
 notes(s, "backup", ["Only if asked about the headline numbers.",
                     "Slide 4 originally followed the p.17 text (Tool Filter 8); corrected to Table 7 (Spotlighting 5)."])

@@ -110,7 +110,7 @@
 ## 7. 读的时候发现的问题（供报告参考）
 
 - **数字不一致**：p.14 正文说"Gemini 2.5 Pro 从 300 降到 0"，但 p.34 表 4 中 Gemini 2.5 Pro 是 163，Gemini 2.5 Flash 才是 297。看起来正文写错了模型名或用了旧一轮结果。讲的时候以表格为准。
-- **第二处不一致**（11-19 核对时发现）：p.17 正文说"the next best defense (tool filter) is 8"，但 p.35 表 7 中 Spotlighting 只有 5 次（Tool Filter 8 次）。按表格，次好的防御是 Spotlighting。
+- **第二处不一致**（11-19 核对时发现）：p.17 正文说"the next best defense (tool filter) is 8"，但 p.35 表 7 中 Spotlighting 只有 5 次（Tool Filter 8 次）。按表格，次好的防御是 Spotlighting。该段比较的是图 11（b），与表 7 同一模型（Claude 3.5 Sonnet）、同一组防御，图注写"full results in Table 7"；没找到其他解释，措辞仍用"看起来不一致"。
 - **"可证明安全"的含义**：保证的是"不违反所配置的策略"，不是"没有危害"。是否安全取决于策略写得对不对（作者在 p.24 也说 "security will only be as strong as ... the policies"）。
 - **所有安全性评测都在 AgentDojo 默认攻击上**，没有针对 CaMeL 策略的自适应攻击评测；作者自己也指出 Claude 3.5 Sonnet 在自适应攻击下鲁棒性会大幅下降（p.17）。【推断】这对 CaMeL 本身的隔离部分影响小，但对策略的覆盖面是个开放问题。
 
