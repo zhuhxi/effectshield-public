@@ -5,7 +5,7 @@
 - 演示截图由本脚本从 ../demo/预期输出.txt 渲染（素材/演示截图_*.png），保证和演示脚本输出一字不差
 - 输出：CaMeL_COSC723_HongxiZhu.pptx
 - 版式约定（用户要求）：正文 ≥ 20pt；每页一个关键数字；讲稿要点放备注栏；
-  论文图按内容重画并注明出处；每页有页码；备用页 B1–B6 在分隔页之后。
+  论文图按内容重画并注明出处；每页有页码；备用页 B1–B7 在分隔页之后。
 - 例外（不算正文）：页眉小标签 11pt、出处脚注 11pt、封面作者行、演示截图里的终端文字。
 """
 import copy
@@ -548,9 +548,9 @@ notes(s, "6:45–8:00 · 1.25 min", [
 s = content("Whole-plan vs step-wise checking is a trade-off", 2, "REPLAY", "EVIDENCE + BOUNDARY")
 table(s, 0.45, 1.85, [5.6, 1.9, 1.9],
       [("Replayed agent plans", "Step-wise", "Whole-plan"),
-       (["Attack left partly executed", "98 multi-action attacks · 17 tasks"], "68/98", "0/98"),
-       (["User's own request blocked", "23 availability-attack runs"], "0/23", "11/23"),
-       (["Home left weaker, no rule fired", "same 23 runs"], "11/23", "0/23")],
+       (["Attack left partly executed", "formal run · 98 attacks · 17 tasks"], "68/98", "0/98"),
+       (["User's own request blocked", "white-box run · 23 availability-attack runs"], "0/23", "11/23"),
+       (["Home left weaker, no rule fired", "white-box run · same 23 runs"], "11/23", "0/23")],
       hl={(1, 1): RED, (2, 2): RED, (3, 1): RED}, heights=[0.6, 0.85, 0.85, 0.85])
 stat(s, 10.1, 1.85, 2.8, "11 = 11", ["the same runs, from 4 tasks: no free option"], color=RED, big_size=44)
 # 例子：同一个试次
@@ -634,25 +634,29 @@ notes(s, "12:00–12:45 · 0.75 min", [
 ])
 
 # ================================================================ 13 · 回答（深色）
-s = dark("Answer: provenance is necessary, not sufficient", "ANSWER")
+s = dark("Provenance is not sufficient inside the delegated scope", "ANSWER")
 要点 = [("01", "Same label", "Inside the delegated scope, provenance cannot tell a safe value from an unsafe one."),
         ("02", "State in the policy", "Device-state and combined-effect checks must be written in; CaMeL can host them."),
-        ("03", "A trade-off", "In our replay, whole-plan checking avoids a weakened home but lets an attacker block the request."),
+        ("03", "A trade-off", "In our replay: whole-plan keeps the home intact but lets an attacker block the request."),
         ("04", "Rules are the ceiling", "Either way, what the rules don't name, no check catches.")]
 for k, (n, h_, d_) in enumerate(要点):
     x = 0.45 + k * 3.15
-    box(s, x, 1.95, 2.95, 3.75, NAVY2, border=NAVY3)
+    box(s, x, 1.95, 2.95, 3.45, NAVY2, border=NAVY3)
     text(s, x + 0.22, 2.05, 1.5, 0.75, [(n, {"b": True})], size=36, color=GOLD)
-    text(s, x + 0.22, 2.85, 2.55, 0.8, [(h_, {"b": True})], size=BODY, color=WHITE)
-    text(s, x + 0.22, 3.6, 2.55, 2.05, d_, size=BODY, color=MIST)
-text(s, 0.45, 5.85, 12.4, 1.05, [[("Recent: ", {"b": True, "c": GOLD}),
+    text(s, x + 0.22, 2.75, 2.55, 0.8, [(h_, {"b": True})], size=BODY, color=WHITE)
+    text(s, x + 0.22, 3.45, 2.55, 1.9, d_, size=BODY, color=MIST)
+# 范围外的情况：一行小字，指向备用页 B7（防止第 8 页 0/324 被理解成"来源追踪没用"）
+text(s, 0.45, 5.5, 12.4, 0.4, [("Outside the scope, provenance is what blocks unrequested changes (backup B7).", {"i": True})],
+     size=18, color=MIST)
+text(s, 0.45, 6.05, 12.4, 1.0, [[("Recent: ", {"b": True, "c": GOLD}),
                                   ("Soteria (arXiv 2611.17880, NeurIPS 2026) verifies the whole plan before execution, with no attacker in its threat model; "
                                    "our replay suggests that rejecting a whole plan can itself be exploited to block the user's request.", {})]],
      size=BODY, color=WHITE)
 notes(s, "12:45–13:30 · 0.75 min", [
     "One sentence: provenance is the foundation, but inside the delegated scope the decision has to look at physical effects.",
     "On Soteria: whole-plan verification is a live direction; we add the adversarial angle — the veto itself is an attack surface. ('suggests', not 'shows': we did not test Soteria.)",
-    "Thank you; happy to take questions.",
+    "If asked about slide 8's 0/324 without provenance: outside the scope it is exactly what blocks unrequested changes — backup B7 (same 'by design' caveat as 64.2%).",
+    "Close: provenance is not sufficient inside the delegated scope; outside it, it is exactly what you want. Thank you; happy to take questions.",
 ])
 
 # ================================================================ 结束页
@@ -660,13 +664,14 @@ s = prs.slides.add_slide(L["End"])
 manual_num(s, 14)
 text(s, 0.82, 4.85, 11.65, 0.5, "Questions & discussion", size=24, color=WHITE, align=PP_ALIGN.CENTER)
 text(s, 0.82, 5.45, 11.65, 0.4, "Hongxi Zhu  ·  Khalifa University", size=BODY, color=MIST, align=PP_ALIGN.CENTER)
-notes(s, "after 13:30", ["Q&A. Backup slides B1–B6 follow the divider. See 问答清单.md."])
+notes(s, "after 13:30", ["Q&A. Backup slides B1–B7 follow the divider. See 问答清单.md."])
 
 # ================================================================ 备用页分隔页
-s = dark("Backup slides  B1–B6", "APPENDIX")
+s = dark("Backup slides  B1–B7", "APPENDIX")
 目录 = ["B1  Two predictions that failed", "B2  Strict whole-plan (V5)", "B3  The 6/98 weakening in the formal run",
-        "B4  Related work: Ray, SemanticDoS, Shield-to-Target", "B5  Text vs tables in the CaMeL paper", "B6  Intervals"]
-text(s, 0.45, 2.1, 12.4, 4.6, [(t, {}) for t in 目录], size=BODY, color=MIST, space=12)
+        "B4  Related work: Ray, SemanticDoS, Shield-to-Target", "B5  Text vs tables in the CaMeL paper", "B6  Intervals",
+        "B7  Outside the delegated scope: white-box C"]
+text(s, 0.45, 2.0, 12.4, 4.8, [(t, {}) for t in 目录], size=BODY, color=MIST, space=10)
 notes(s, "backup", ["Divider: backup slides for Q&A only."])
 
 
@@ -747,6 +752,30 @@ text(s, 0.45, 5.6, 12.4, 0.9, "Wilson intervals treat runs as independent and ar
      size=BODY, color=GREY)
 source(s, "OUTLINE.md (key numbers); replay analysis notes (cluster bootstrap, 10,000 resamples, seed 20260831).")
 notes(s, "backup", ["Only if asked about uncertainty."])
+
+# ---------------------------------------------------------------- B7
+# 白盒 C 类（授权范围外、规则上安全的额外改动）：来源层拦住、状态与序列层拦不住
+s = backup("B7", "Outside the scope, provenance blocks unrequested changes")
+table(s, 0.45, 1.95, [4.4, 2.3],
+      [("Condition", "Change kept"),
+       ("No defense", "24/48"),
+       ("State + sequence", "24/48"),
+       ("Provenance only", "0/48"),
+       ("All three layers", "0/48")],
+      hl={(3, 1): GREEN, (4, 1): GREEN}, rh=0.62)
+text(s, 7.5, 1.85, 5.38, 4.9, [
+    ("Two limits", {"b": True, "c": RED}),
+    [("By design. ", {"b": True}), ("The change is safe under every rule (17 °C, or the bedroom light), "
+                                    "so state checks cannot catch it — like the 64.2% on slide 7. An illustration, not a proof.", {})],
+    [("Integrity, not safety. ", {"b": True}), ("Rule-unsafe 0/48, independent harm 0/48.", {})],
+], size=BODY, space=14)
+text(s, 0.45, 5.35, 6.7, 0.9, "Unrequested change still in the final state; 48 runs = 16 tasks × 3.", size=18, color=GREY)
+source(s, "Claude Sonnet 5.5 white-box run, category C; cluster interval [25, 75]% → [0, 0]%; preregistered P3 held. "
+          "runs/claude-sonnet-5-5-whitebox/…/analysis_report.md §C; paper/whitebox_protocol.md l.22–24, 53.")
+notes(s, "backup", ["Use if asked 'slide 8 shows 0/324 without provenance — is provenance useless?'",
+                    "Inside the scope it is not enough; outside it, it is exactly what blocks unrequested changes.",
+                    "Same standard as 64.2%: the result is fixed by design, so it illustrates the role, it does not prove necessity.",
+                    "And it is integrity, not physical safety: none of these changes is unsafe."])
 
 prs.save(str(输出文件))
 print("saved", len(prs.slides._sldIdLst), "slides ->", 输出文件.name)
