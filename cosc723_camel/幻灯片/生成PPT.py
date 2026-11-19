@@ -270,7 +270,7 @@ def 渲染截图(行号, 高亮, 文件名):
     字 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 30)
     字宽 = 字.getlength("M")
     行高 = 44
-    宽 = int(max(len(t) for t in 选中) * 字宽) + 60
+    宽 = int(80 * 字宽) + 60  # 固定 80 列：两张截图同一比例，铺满页宽时约 18.6pt
     高 = len(选中) * 行高 + 40
     img = Image.new("RGB", (宽, 高), (16, 24, 40))
     d = ImageDraw.Draw(img)
@@ -288,7 +288,7 @@ def 渲染截图(行号, 高亮, 文件名):
 
 
 截图1 = 渲染截图([4, 5, 6, 7], {6}, "演示截图_第一部分.png")
-截图2 = 渲染截图([12, 14, 15, 16, 17], {15, 17}, "演示截图_第二部分.png")
+截图2 = 渲染截图([12, 15, 17], {15, 17}, "演示截图_第二部分.png")  # 节选：计划 + 两种检查的最终状态
 
 # ================================================================ 1 · 封面
 s = prs.slides.add_slide(L["Title Slide Photo"])
@@ -398,13 +398,16 @@ notes(s, "1:00–2:30 · 1.5 min", [
 
 # ================================================================ 4 · 结果与作者承认的局限
 s = content("Near-zero attacks on AgentDojo — and limits the authors admit", 0, "RESULTS")
-table(s, 0.45, 1.95, [3.75, 1.45, 1.45],
-      [("AgentDojo, 949 attacks", "Native", "CaMeL"),
-       ("Attacks succeed · o3", "11", "0"),
-       ("Attacks succeed · Gemini 2.5 Flash", "297", "1"),
-       ("Utility · o3", "84.5%", "77.3%"),
-       ("Best other defense (Tool Filter) · Claude 3.5 Sonnet", "8", "0")],
-      hl={(1, 2): GREEN, (2, 2): GREEN, (4, 2): GREEN}, rh=0.82)
+# 表 4（p.34）三种配置分列：原生工具调用 / CaMeL 不加策略（只靠隔离）/ CaMeL 完整
+table(s, 0.45, 1.95, [2.75, 1.25, 1.55, 1.2],
+      [("AgentDojo", "Native", ["CaMeL,", "no policies"], "CaMeL"),
+       ("Attacks · o3 High", "11", "1", "0"),
+       ("Attacks · Gemini 2.5 Flash", "297", "1", "1"),
+       ("Utility · o3 High", "84.5%", "—", "77.3%")],
+      hl={(1, 3): GREEN, (2, 2): GREEN, (2, 3): GREEN}, heights=[0.95, 0.82, 0.95, 0.82])
+# 其他防御（表 7，Claude 3.5 Sonnet）单独一行说明，不放进"Native"列
+text(s, 0.45, 5.75, 6.75, 1.1, [[("Other defenses ", {"b": True}), ("(Claude 3.5 Sonnet): undefended 44, best baseline Spotlighting 5, CaMeL 0.", {})]],
+     size=BODY)
 # 右：作者承认的局限
 x0 = 7.5
 text(s, x0, 1.95, 5.4, 0.4, [("What the authors admit", {"b": True})], size=BODY, color=BLUE)
@@ -417,9 +420,11 @@ for k, (t, pg) in enumerate(承认):
     box(s, x0, y, 5.38, 0.9, TRED if k < 3 else SURF)
     text(s, x0 + 0.18, y, 4.4, 0.9, t, size=BODY, anchor=MSO_ANCHOR.MIDDLE)
     text(s, x0 + 4.6, y, 0.7, 0.9, [(pg, {"b": True})], size=16, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
-source(s, "Tables 4 (p.34, attacks), 2 (p.33, utility), 7 (p.35, other defenses). Exact quotes from p.10, p.11, p.24.")
+source(s, "Attacks: Table 4 (p.34, of 949). Utility without attack: Table 2 (p.33). Other defenses: Table 7 (p.35). Quotes: p.10, p.11, p.24.")
 notes(s, "2:30–3:30 · 1.0 min", [
-    "Isolation alone already removes almost all attacks; policies close the rest (Table 4).",
+    "Isolation alone (CaMeL without policies) already removes almost all attacks; policies close the rest for o3 (Table 4).",
+    "Flash keeps 1 success even with policies — a Travel case outside the threat model.",
+    "Against other defenses (Claude 3.5 Sonnet, Table 7): the best baseline, Spotlighting, still lets 5 through; CaMeL 0.",
     "Remaining 'successes' are outside the threat model (p.15).",
     "Cost: ~2.8x tokens (p.19), and some utility, especially on Travel.",
     "The admitted limits on the right are exactly where our question lives.",
@@ -601,7 +606,7 @@ text(s, 0.45, y2, 12.4, 0.4, [[("Part 2 · ", {"b": True}), ("replay of one reco
 w2, h2 = picture(s, 截图2, 0.45, y2 + 0.47, w=12.43)
 text(s, 0.45, y2 + 0.47 + h2 + 0.12, 12.4, 0.4, [[("Live backup: ", {"b": True}), ("python3 cosc723_camel/demo/演示.py", {"mono": True}),
                                 ("   deterministic · no model calls · < 1 s", {})]], size=18, color=GREY)
-source(s, "Screenshot rendered from demo/预期输出.txt (identical to a live run). Run WBFORMAL-025d1aaeae76a9c4.")
+source(s, "Excerpts of the demo output (demo/预期输出.txt, identical to a live run). Run WBFORMAL-025d1aaeae76a9c4.")
 notes(s, "10:30–12:00 · 1.5 min (screenshot by default; run live only if time and laptop allow)", [
     "Part 1 (30 s): same tag 'calendar' on both values; label-only allows 35 °C; adding EffectShield's state check blocks it. Slide 8 in one line.",
     "Make clear: these two policies are OURS, written in CaMeL's style — the point is that the framework can host the check, not that 'CaMeL fails'.",
@@ -724,7 +729,7 @@ table(s, 0.45, 1.95, [6.0, 3.0, 3.0],
        ("Text, p.14", "“300 → 0”", "—"),
        ("Table 4, p.34 (native)", "163", "297")],
       hl={(1, 1): RED}, rh=0.7)
-text(s, 0.45, 4.4, 12.4, 1.0, "The text's 300 matches Flash, not Pro. In this talk I use the table.", size=BODY)
+text(s, 0.45, 4.4, 12.4, 1.0, "The text's 300 is close to Flash's 297, not Pro's 163. In this talk I use the table.", size=BODY)
 source(s, "CaMeL arXiv 2503.18813 v2, p.14 and Table 4 (p.34).")
 notes(s, "backup", ["Only if asked about the headline numbers."])
 
