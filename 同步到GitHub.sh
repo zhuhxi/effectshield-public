@@ -2,7 +2,7 @@
 # 把 effectshield/ 目录同步到独立的私有仓库 github.com/zhuhxi/effectshield（main 分支）。
 #
 # 用法（在任意目录运行）：
-#   bash ~/CDEIT/eit_fenicsx/effectshield/同步到GitHub.sh "提交MSG"
+#   bash ~/CDEIT/eit_fenicsx/effectshield/同步到GitHub.sh "提交说明"
 #
 # 做三件事：
 #   1. 只提交 effectshield/ 目录下的改动（不碰大仓库里其他目录、也不碰别人暂存的文件）；
