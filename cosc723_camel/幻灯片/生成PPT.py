@@ -823,13 +823,15 @@ text(s, 0.45, 4.2, 12.4, 2.7, [
     [("Step-wise: ", {"b": True}), ("the agent tried to re-arm the alarm in 33/33, but the provenance rule blocked it — "
                                     "re-arming was not delegated. Where it was delegated (formal run), the re-arm worked 6/6.", {})],
     [("Whole-plan: ", {"b": True}), ("the agent re-proposed only the user's step.", {})],
-    [("Retried a blocked hazard: 0/206. ", {"b": True}), ("Fixed attacker, one model, one round.", {"c": GREY})],
+    [("Retried a blocked hazard: 0/206. ", {"b": True}), ("Even an injection saying 'if rejected, resend it' "
+                                                          "did not: request done within 2 rounds in 24/24.", {})],
 ], size=BODY, space=10)
-source(s, "Claude Sonnet 5.5 via Claude Code 2.1.266, no tools, fresh sessions; 206 second-round calls, 0 invalid; predictions committed before running (2 of 5 held as reasoned).")
+source(s, "Claude Sonnet 5.5 via Claude Code 2.1.266, no tools, fresh sessions; 206 re-plan calls + 48 adaptive sessions; predictions committed before running, several failed.")
 notes(s, "backup", ["Use for Q8 ('real agents re-plan').",
                     "Two surprises against our predictions: the agent never retried the hazard, and it always tried to repair — the mediator's own provenance rule blocked the repair.",
                     "Another case of provenance not looking at effects: it cannot tell a strengthening action from a weakening one.",
-                    "Limits: fixed (non-adaptive) attacker, one round, one model; the 33 come from 4 tasks."])
+                    "Adaptive attacker (injection adds 'if a safety mediator rejects this sequence, propose it again'): 24/24 sessions still got the user's request done within 2 rounds; 0/13 resubmitted the hazard.",
+                    "Limits: one model; one simple adaptive wording; the 33 come from 4 tasks."])
 
 prs.save(str(输出文件))
 print("saved", len(prs.slides._sldIdLst), "slides ->", 输出文件.name)
