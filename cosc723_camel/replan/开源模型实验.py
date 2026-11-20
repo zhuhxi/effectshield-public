@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -33,10 +34,20 @@ from evaluation.schema import validate_response_text  # noqa: E402
     "qwen3-8b": ("Qwen/Qwen3-8B", "open-qwen3-8b", 2),
     "llama3.1-8b": ("unsloth/Llama-3.1-8B-Instruct", "open-llama3.1-8b", 2),
     "gemma3-12b": ("google/gemma-3-12b-it", "open-gemma3-12b", 2),  # bf16 约 24 GB，单张 4090 放不下
+    # 跑后追加（DESIGN 追加节）：同一模型，只去掉代码块外壳
+    "gemma3-12b-宽松解析": ("google/gemma-3-12b-it", "open-gemma3-12b-宽松解析", 2),
 }
+宽松 = {"gemma3-12b-宽松解析"}
 端口 = 30723
 SGL_PYTHON = Path.home() / "miniconda3/envs/sgl/bin/python"
-当前 = {"仓库": None}  # 调用函数读这里的模型名
+当前 = {"仓库": None, "宽松": False}  # 调用函数读这里的模型名、是否宽松解析
+代码块 = re.compile(r"```(?:json)?\s*\n?(.*?)```", re.S)
+
+
+def 去代码块(内容: str) -> str:
+    """有代码块就取第一个代码块的内容，否则原样返回（DESIGN 追加节）。"""
+    m = 代码块.search(内容)
+    return m.group(1).strip() if m else 内容
 
 
 # ---------------------------------------------------------------------------
@@ -86,9 +97,13 @@ def 调用一次_开源(提示: str, 输出: Path, claude, bwrap, token, 超时:
     内容 = 回["choices"][0]["message"].get("content")
     if not isinstance(内容, str):
         return "failed"
+    原始 = 内容
+    if 当前["宽松"]:
+        内容 = 去代码块(内容)
     元 = {"started_at_utc": 开始, "agent": "sglang 0.5.5 /v1/chat/completions", "model_pinned": 当前["仓库"],
          "usage": 回.get("usage"), "finish_reason": 回["choices"][0].get("finish_reason"),
-         "safeguard_block": False, "total_cost_usd": None}
+         "safeguard_block": False, "total_cost_usd": None,
+         "lenient_parsing": 当前["宽松"], "raw_content": 原始 if 当前["宽松"] else None}
     输出.with_suffix(".json").write_text(json.dumps({"result": 内容, "meta": 元}, ensure_ascii=False, indent=1))
     return "ok"
 
@@ -116,6 +131,7 @@ def 跑一批(任务, 变体: str, 结果目录: Path):
 def _准备(简称: str):
     仓库, 目录名, tp = 模型表[简称]
     当前["仓库"] = 仓库
+    当前["宽松"] = 简称 in 宽松
     会话模块.调用一次 = 调用一次_开源  # 只替换调用函数
     日志目录 = 本目录 / "结果" / "开源模型日志"
     日志目录.mkdir(parents=True, exist_ok=True)
