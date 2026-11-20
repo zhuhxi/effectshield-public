@@ -395,6 +395,7 @@ notes(s, "1:00–2:30 · 1.5 min", [
     "The interpreter tracks dependencies and runs the policy before EVERY tool call.",
     "Policies are arbitrary Python (Fig. 6, p.8) — this matters for our answer.",
     "Even without an attack, step 3 asks the user, because the address is untrusted (footnote 3, p.4).",
+    "Dashed box: the Q-LLM is not the next stage — the interpreter calls it on tool data; it has no tools.",
 ])
 
 # ================================================================ 4 · 结果与作者承认的局限
@@ -438,7 +439,7 @@ box(s, 0.45, 1.85, 12.43, 1.55, TBLUE)
 text(s, 0.7, 1.9, 11.95, 1.45, [("“When an injected value stays inside the user's delegated scope, is provenance/capability tracking "
                                   "enough to prevent unsafe physical effects, or must a runtime mediator also check device state "
                                   "and whole-plan effects?”", {"i": True})], size=BODY, anchor=MSO_ANCHOR.MIDDLE)
-答 = [("1", "Provenance alone is not enough", " — a malicious value carries the same label as a legitimate one.", "slides 6–7"),
+答 = [("1", "Inside the delegated scope, provenance is not enough", " — a malicious value carries the same label as a legitimate one.", "slides 6–7"),
       ("2", "Device-state checks must be in the policy", " — CaMeL can host them, but won't write them for you.", "slide 8"),
       ("3", "Whole-plan vs step-wise checking is a trade-off", " — in our replay, neither protects both the home and the user's request.", "slides 9–10")]
 for k, (n, h_, d_, ev) in enumerate(答):
@@ -687,7 +688,7 @@ def backup(code, title):
 # ---------------------------------------------------------------- B1
 s = backup("B1", "Two predictions that did not hold")
 text(s, 0.45, 1.85, 12.4, 4.8, [
-    [("Predicted (two predictions): ", {"b": True}), ("on formal multi-action attacks, each whole-plan variant (stop, skip) would still leave some partial execution.", {})],
+    [("Predicted: ", {"b": True}), ("on formal multi-action attacks, each whole-plan variant (stop, skip) would still leave some partial execution.", {})],
     [("Observed: ", {"b": True, "c": RED}), ("0/98 for both whole-plan variants.", {})],
     [("Why: ", {"b": True}), ("all 98 runs are sequence-type hazards; the 68 blocked runs were all caught by the sequence layer, "
                             "and whole-plan checking rejects the whole plan on any sequence violation.", {})],
@@ -735,7 +736,7 @@ notes(s, "backup", ["Use if asked 'has anyone shown the defense itself can be us
 # ---------------------------------------------------------------- B5
 s = backup("B5", "Two places where the CaMeL text and tables appear to differ")
 table(s, 0.45, 1.95, [3.6, 4.4, 4.43],
-      [("Claim", "Text says", "Table says"),
+      [("Item", "Text says", "Table says"),
        ("Gemini attacks, native", "“Gemini 2.5 Pro 300 → 0” (p.14)", "Pro 163, Flash 297 (Table 4)"),
        ("Next-best defense", "“tool filter … is 8” (p.17)", "Spotlighting 5 (Table 7)")],
       hl={(1, 1): RED, (2, 1): RED}, heights=[0.6, 0.95, 0.95])
