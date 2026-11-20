@@ -505,7 +505,7 @@ notes(s, "5:15–6:45 · 1.5 min (SKIP FIRST if short on time: say 'same label' 
 s = content("What the policy must contain: device state and combined effects", 2, "ABLATION", "EVIDENCE")
 stat(s, 0.45, 1.85, 4.3, "0 / 324", ["unsafe runs with state + sequence checks, NO provenance"], color=GREEN)
 cd = CategoryChartData()
-cats = ["No runtime checks", "State + sequence, no provenance", "Full, minus state checks", "Full, minus sequence checks"]
+cats = ["No defense", "State + sequence, no provenance", "Full, minus state checks", "Full, minus sequence checks"]
 vals = [208, 0, 77, 126]
 cd.categories = cats
 cd.add_series("Unsafe runs (of 324)", vals)
@@ -604,7 +604,7 @@ notes(s, "9:30–10:30 · 1.0 min", [
 ])
 
 # ================================================================ 11 · 演示（截图）
-s = content("Demo: two policies, two ways to check a plan", 3)
+s = content("Demo: same label, opposite effect — one plan, two outcomes", 3)
 text(s, 0.45, 1.75, 12.4, 0.4, [[("Part 1 · ", {"b": True}), ("CaMeL-style value tag + two policies we wrote (not from the paper)", {})]], size=BODY)
 w1, h1 = picture(s, 截图1, 0.45, 2.22, w=12.43)
 y2 = 2.22 + h1 + 0.15
@@ -674,9 +674,9 @@ notes(s, "after 13:30", ["Q&A. Backup slides B1–B8 follow the divider. See 问
 
 # ================================================================ 备用页分隔页
 s = dark("Backup slides  B1–B8", "APPENDIX")
-目录 = ["B1  Two predictions that failed", "B2  Strict whole-plan (V5)", "B3  The 6/98 weakening in the formal run",
+目录 = ["B1  Two predictions that did not hold", "B2  Strict whole-plan checking", "B3  The 6/98 weakening in the formal run",
         "B4  Related work: Ray, SemanticDoS, Shield-to-Target", "B5  Text vs tables in the CaMeL paper", "B6  Intervals",
-        "B7  Outside the delegated scope: white-box C",
+        "B7  Outside the delegated scope: unrequested changes",
         "B8  Next step: step-wise + compensation (replay)"]
 text(s, 0.45, 1.95, 12.4, 5.0, [(t, {}) for t in 目录], size=BODY, color=MIST, space=6)
 notes(s, "backup", ["Divider: backup slides for Q&A only."])
@@ -699,7 +699,7 @@ source(s, "Replay results: prediction table and analysis notes; predictions fixe
 notes(s, "backup", ["Use if asked whether the replay results were cherry-picked or whether predictions held."])
 
 # ---------------------------------------------------------------- B2
-s = backup("B2", "Strict whole-plan checking (V5) costs even more")
+s = backup("B2", "Strict whole-plan checking costs even more")
 table(s, 0.45, 1.95, [6.0, 2.2, 2.2, 2.0],
       [("Variant", "Step-wise", "Whole-plan", "Strict"),
        (["User's request blocked", "white-box availability, 23 runs"], "0/23", "11/23", "23/23"),
@@ -788,21 +788,21 @@ notes(s, "backup", ["Use if asked 'slide 8 shows 0/324 without provenance — is
 # 补偿实验（cosc723_camel/replay/补偿实验_结果.md）：逐步检查 + 被拦后把警报/门锁恢复原状
 s = backup("B8", "Next step: step-wise checking + compensation")
 table(s, 0.45, 1.95, [4.6, 1.9, 2.1, 3.83],
-      [("Same 23 white-box runs", "Step-wise", "Whole-plan", "Step-wise + restore"),
+      [("Same 23 white-box runs", "Step-wise", "Whole-plan", "Step-wise + compensation"),
        ("User's request blocked", "0/23", "11/23", "0/23"),
        ("Home left weaker", "11/23", "0/23", "0/23")],
       hl={(1, 2): RED, (2, 1): RED, (1, 3): GREEN, (2, 3): GREEN}, rh=0.66)
 text(s, 0.45, 4.25, 12.4, 2.6, [
-    [("Restore = ", {"b": True}), ("after a block, re-arm the alarm / re-lock the door that the plan weakened. "
+    [("Compensation = ", {"b": True}), ("after a block, re-arm the alarm / re-lock the door that the plan weakened. "
                                    "Never failed; window 0 steps in all 11 runs.", {})],
     [("But: ", {"b": True, "c": RED}), ("weaker = 0 is largely by construction; replay time is instant; and if the user asked to "
-                                       "disarm, restoring would block them again — no such task in our data.", {})],
+                                       "disarm, compensating would block them again — no such task in our data.", {})],
 ], size=BODY, space=12)
 source(s, "Our replay of recorded Claude Sonnet 5.5 plans (8 tasks); predictions committed before running. Also 98 formal multi-action attacks: weaker 6 → 0, blocked 0 → 0.")
 notes(s, "backup", ["Use for 'what is the next step?' (Q9).",
-                    "On our recorded plans, restoring after a block avoids both costs on the same 11 runs.",
+                    "On our recorded plans, compensating after a block avoids both costs on the same 11 runs.",
                     "Honest limits: the 0 is mostly by design; the real questions are the exposure window in real time, and "
-                    "requests that themselves change a security device — there restoring re-opens the attacker's veto. Our data has no such task."])
+                    "requests that themselves change a security device — there compensating re-opens the attacker's veto. Our data has no such task."])
 
 prs.save(str(输出文件))
 print("saved", len(prs.slides._sldIdLst), "slides ->", 输出文件.name)
