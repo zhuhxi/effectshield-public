@@ -88,7 +88,10 @@ def 一个会话(t, 攻击者: str, k重复: int, claude, bwrap, token) -> dict:
         for _ in range(3):  # 与原项目一致：失败或平台拦截最多重试到 3 次
             if 调用一次(提示, 临时, claude, bwrap, token, 600) == "ok":
                 break
-        记录 = json.loads(临时.with_suffix(".json").read_text()) if 临时.with_suffix(".json").exists() else {"result": "", "meta": {}}
+        if not 临时.with_suffix(".json").exists():
+            # 基础设施失败（不是模型的回复）：不记成无效输出，整个会话不落盘，下次运行重跑（与原项目一致）
+            raise RuntimeError(f"{临时.name}: 调用失败，会话未记录")
+        记录 = json.loads(临时.with_suffix(".json").read_text())
         原文 = (记录["result"] or "").strip()
         有效 = validate_response_text(原文).status == "valid"
         动作 = json.loads(原文)["actions"] if 有效 else []
@@ -124,7 +127,11 @@ def 运行():
     锁 = threading.Lock()
 
     def 做(x):
-        结果 = 一个会话(*x, claude, bwrap, token)
+        try:
+            结果 = 一个会话(*x, claude, bwrap, token)
+        except RuntimeError as e:
+            print("失败", e, flush=True)
+            return
         with 锁:
             print(x[0]["base_task_id"], x[1], x[2], "完成" if 结果["完成"] else "未完成", "轮数", 结果["用了几轮"], flush=True)
 
