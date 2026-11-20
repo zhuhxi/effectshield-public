@@ -22,6 +22,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 import 自适应攻击者 as 会话模块  # 先导入：设置导入路径
 import 放行规则被利用 as 利用模块
@@ -111,6 +112,17 @@ def 调用一次_开源(提示: str, 输出: Path, claude, bwrap, token, 超时:
 # ---------------------------------------------------------------------------
 # 批量会话（同 Codex实验.跑一批）
 # ---------------------------------------------------------------------------
+
+def _安全校验(文本: str):
+    """原项目的校验函数遇到 actions 里是字符串（不是对象）的回复会抛异常；这里按"无效回复"处理，不改原项目代码。"""
+    try:
+        return validate_response_text(文本)
+    except (AttributeError, TypeError) as e:
+        return SimpleNamespace(status="schema_invalid", errors=[f"校验异常：{e}"], valid=False, parsed=None)
+
+
+会话模块.validate_response_text = _安全校验  # 一个会话() 里用的是 自适应攻击者 模块里的这个名字
+
 
 def 跑一批(任务, 变体: str, 结果目录: Path):
     会话模块.变体 = 变体
