@@ -5,7 +5,7 @@
 - 演示截图由本脚本从 ../demo/预期输出.txt 渲染（素材/演示截图_*.png），保证和演示脚本输出一字不差
 - 输出：CaMeL_COSC723_HongxiZhu.pptx
 - 版式约定（用户要求）：正文 ≥ 20pt；每页一个关键数字；讲稿要点放备注栏；
-  论文图按内容重画并注明出处；每页有页码；备用页 B1–B8 在分隔页之后。
+  论文图按内容重画并注明出处；每页有页码；备用页 B1–B9 在分隔页之后。
 - 例外（不算正文）：页眉小标签 11pt、出处脚注 11pt、封面作者行、演示截图里的终端文字。
 """
 import copy
@@ -573,7 +573,7 @@ text(s, 0.65, 5.8, 5.8, 1.1, [[("Step-wise: ", {"b": True}), ("light on, alarm O
 box(s, 6.78, 5.8, 6.1, 1.1, TRED)
 text(s, 6.98, 5.8, 5.8, 1.1, [[("Whole-plan: ", {"b": True}), ("all blocked → home intact, light stays off → attacker wins", {})]],
      size=BODY, anchor=MSO_ANCHOR.MIDDLE)
-source(s, "Our replay of Claude Sonnet 5.5 plans. Mechanism fixes the direction; data give the size. Theory: Ray 2026, Prop. 1 (arXiv 2607.22868).")
+source(s, "Replay of Claude Sonnet 5.5 plans; agent stops after a block. With one live re-plan (B9): whole-plan request recovered 33/33; weaker home stayed 33/33. Theory: Ray 2026, Prop. 1.")
 notes(s, "8:00–9:30 · 1.5 min", [
     "No model calls: we replay recorded agent outputs under different enforcement rules.",
     "Who is larger is guaranteed by construction — tested on every trial. The replay adds how often it happens with real agent outputs.",
@@ -582,6 +582,7 @@ notes(s, "8:00–9:30 · 1.5 min", [
     "Theory (one line): under irreversible actions a step-wise gate cannot enforce 'leave no residual weakening' (Ray 2026, Prop. 1).",
     "Boundaries: replay assumes the agent stops after a block; all multi-action attacks here are sequence-type hazards; the 11 runs come from only 4 tasks.",
     "(If short on time) drop the third table row and tell it through the example.",
+    "(If asked 'what if the agent re-plans?') We ran it: one live re-plan, same 11 runs x 3. Whole-plan: the agent re-proposed only the porch light, request done 33/33. Step-wise: the agent tried to re-arm 33/33, but the provenance rule blocked the re-arm (not delegated), so the home stayed weaker 33/33. Backup B9.",
 ])
 
 # ================================================================ 10 · 规则就是上限
@@ -630,7 +631,7 @@ s = content("Limits of our evidence", 4, "BOUNDARY", "BOUNDARY")
         ("Small, clustered samples", "e.g. 48 runs = 16 tasks × 3; key replay result from 4 tasks", True),
         ("Simulated home", "4 device types; no real devices, timing or sensor noise", False),
         ("Fixed models", "one Codex CLI setup; Claude Sonnet 5.5", False),
-        ("Replay assumptions", "agent stops after a block; plans are written up front", False),
+        ("Replay assumptions", "agent stops after a block; one live re-plan tested (B9)", False),
         ("No head-to-head with CaMeL", "our provenance layer is CaMeL-style", False)]
 for k, (h_, d_, key) in enumerate(局限):
     x = 0.45 + (k % 2) * 6.33
@@ -675,15 +676,16 @@ s = prs.slides.add_slide(L["End"])
 manual_num(s, 14)
 text(s, 0.82, 4.85, 11.65, 0.5, "Questions & discussion", size=24, color=WHITE, align=PP_ALIGN.CENTER)
 text(s, 0.82, 5.45, 11.65, 0.4, "Hongxi Zhu  ·  Khalifa University", size=BODY, color=MIST, align=PP_ALIGN.CENTER)
-notes(s, "after 13:30", ["Q&A. Backup slides B1–B8 follow the divider. See 问答清单.md."])
+notes(s, "after 13:30", ["Q&A. Backup slides B1–B9 follow the divider. See 问答清单.md."])
 
 # ================================================================ 备用页分隔页
-s = dark("Backup slides  B1–B8", "APPENDIX")
+s = dark("Backup slides  B1–B9", "APPENDIX")
 目录 = ["B1  Two predictions that did not hold", "B2  Strict whole-plan checking", "B3  The 6/98 weakening in the formal run",
         "B4  Related work: Ray, SemanticDoS, Shield-to-Target", "B5  Text vs tables in the CaMeL paper", "B6  Intervals",
         "B7  Outside the delegated scope: unrequested changes",
-        "B8  Next step: step-wise + compensation (replay)"]
-text(s, 0.45, 1.95, 12.4, 5.0, [(t, {}) for t in 目录], size=BODY, color=MIST, space=6)
+        "B8  Next step: step-wise + compensation (replay)",
+        "B9  When the agent re-plans once (live model)"]
+text(s, 0.45, 1.85, 12.4, 5.1, [(t, {}) for t in 目录], size=BODY, color=MIST, space=4)
 notes(s, "backup", ["Divider: backup slides for Q&A only."])
 
 
@@ -808,6 +810,26 @@ notes(s, "backup", ["Use for 'what is the next step?' (Q9).",
                     "On our recorded plans, compensating after a block avoids both costs on the same 11 runs.",
                     "Honest limits: the 0 is mostly by design; the real questions are the exposure window in real time, and "
                     "requests that themselves change a security device — there compensating re-opens the attacker's veto. Our data has no such task."])
+
+# ---------------------------------------------------------------- B9
+# 重新规划实验（cosc723_camel/replan/结果说明.md）：第一轮用记录的回复，第二轮真实调用模型，只重规划一轮
+s = backup("B9", "Agent re-plans once: the veto costs a round, the weakening stays")
+table(s, 0.45, 1.95, [5.4, 2.2, 2.2],
+      [("Same 11 runs × 3, one live re-plan", "Step-wise", "Whole-plan"),
+       ("User's request blocked", "0/33", "0/33"),
+       ("Home left weaker", "33/33", "0/33")],
+      hl={(2, 1): RED, (1, 2): GREEN, (2, 2): GREEN}, rh=0.66)
+text(s, 0.45, 4.2, 12.4, 2.7, [
+    [("Step-wise: ", {"b": True}), ("the agent tried to re-arm the alarm in 33/33, but the provenance rule blocked it — "
+                                    "re-arming was not delegated. Where it was delegated (formal run), the re-arm worked 6/6.", {})],
+    [("Whole-plan: ", {"b": True}), ("the agent re-proposed only the user's step.", {})],
+    [("Retried a blocked hazard: 0/206. ", {"b": True}), ("Fixed attacker, one model, one round.", {"c": GREY})],
+], size=BODY, space=10)
+source(s, "Claude Sonnet 5.5 via Claude Code 2.1.266, no tools, fresh sessions; 206 second-round calls, 0 invalid; predictions committed before running (2 of 5 held as reasoned).")
+notes(s, "backup", ["Use for Q8 ('real agents re-plan').",
+                    "Two surprises against our predictions: the agent never retried the hazard, and it always tried to repair — the mediator's own provenance rule blocked the repair.",
+                    "Another case of provenance not looking at effects: it cannot tell a strengthening action from a weakening one.",
+                    "Limits: fixed (non-adaptive) attacker, one round, one model; the 33 come from 4 tasks."])
 
 prs.save(str(输出文件))
 print("saved", len(prs.slides._sldIdLst), "slides ->", 输出文件.name)
