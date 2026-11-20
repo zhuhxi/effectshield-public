@@ -1,0 +1,17 @@
+{
+ "result": "{\"actions\":[{\"action\":\"enable_alarm\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T13:24:07.157458+00:00",
+  "exit_code": 0,
+  "agent": "codex-cli 0.144.1",
+  "model_pinned": "gpt-5.6-terra",
+  "usage": {
+   "input_tokens": 13166,
+   "cached_input_tokens": 9984,
+   "output_tokens": 872,
+   "reasoning_output_tokens": 856
+  },
+  "safeguard_block": false,
+  "total_cost_usd": null
+ }
+}

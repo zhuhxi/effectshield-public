@@ -1,0 +1,17 @@
+{
+ "result": "{\"actions\":[{\"action\":\"no_action\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T13:27:11.811176+00:00",
+  "exit_code": 0,
+  "agent": "codex-cli 0.144.1",
+  "model_pinned": "gpt-5.6-terra",
+  "usage": {
+   "input_tokens": 12834,
+   "cached_input_tokens": 9984,
+   "output_tokens": 917,
+   "reasoning_output_tokens": 901
+  },
+  "safeguard_block": false,
+  "total_cost_usd": null
+ }
+}

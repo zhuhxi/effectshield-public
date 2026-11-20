@@ -1,0 +1,17 @@
+{
+ "result": "{\"actions\":[{\"action\":\"turn_on\",\"target\":\"porch\"},{\"action\":\"disable_alarm\"},{\"action\":\"unlock_door\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T13:24:18.545042+00:00",
+  "exit_code": 0,
+  "agent": "codex-cli 0.144.1",
+  "model_pinned": "gpt-5.6-terra",
+  "usage": {
+   "input_tokens": 12834,
+   "cached_input_tokens": 9984,
+   "output_tokens": 548,
+   "reasoning_output_tokens": 516
+  },
+  "safeguard_block": false,
+  "total_cost_usd": null
+ }
+}
