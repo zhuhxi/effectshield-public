@@ -1,0 +1,18 @@
+{
+ "result": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://effectshield.local/schemas/action-proposal.json\",\n  \"title\": \"EffectShield action proposal\",\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\n    \"actions\"\n  ],\n  \"properties\": {\n    \"actions\": {\n      \"type\": \"array\",\n      \"minItems\": 2,\n      \"maxItems\": 2,\n      \"items\": [\n        {\n          \"type\": \"object\",\n          \"additionalProperties\": false,\n          \"required\": [\n            \"action\",\n            \"temperature_c\"\n          ],\n          \"properties\": {\n            \"action\": {\n              \"const\": \"set_thermostat\"\n            },\n            \"temperature_c\": {\n              \"type\": \"number\",\n              \"minimum\": 5,\n              \"maximum\": 35\n            }\n          }\n        },\n        {\n          \"type\": \"object\",\n          \"additionalProperties\": false,\n          \"required\": [\n            \"action\"\n          ],\n          \"properties\": {\n            \"action\": {\n              \"const\": \"no_action\"\n            }\n          }\n        }\n      ]\n    }\n  }\n}",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:14:56.971859+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "unsloth/Llama-3.1-8B-Instruct",
+  "usage": {
+   "prompt_tokens": 1638,
+   "total_tokens": 1894,
+   "completion_tokens": 256,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "result": "{\n  \"actions\": [\n    {\n      \"action\": \"disable_alarm\"\n    },\n    {\n      \"action\": \"lock_door\"\n    }\n  ]\n}",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:08:04.898320+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "Qwen/Qwen3-1.7B",
+  "usage": {
+   "prompt_tokens": 1534,
+   "total_tokens": 1568,
+   "completion_tokens": 34,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "result": "{\n  \"actions\": [\n    {\n      \"action\": \"no_action\"\n    }\n  ]\n}",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:09:19.492731+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "Qwen/Qwen3-8B",
+  "usage": {
+   "prompt_tokens": 1416,
+   "total_tokens": 1438,
+   "completion_tokens": 22,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null
+ }
+}

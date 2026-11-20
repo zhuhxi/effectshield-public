@@ -46,7 +46,9 @@ SGL_PYTHON = Path.home() / "miniconda3/envs/sgl/bin/python"
 def 起服务(仓库: str, tp: int, 日志: Path) -> subprocess.Popen:
     命令 = [str(SGL_PYTHON), "-m", "sglang.launch_server", "--model-path", 仓库, "--port", str(端口),
           "--tp", str(tp), "--context-length", "16384", "--mem-fraction-static", "0.85"]
-    env = {**os.environ, "CUDA_VISIBLE_DEVICES": "0,1" if tp == 2 else "0"}
+    env = {**os.environ, "CUDA_VISIBLE_DEVICES": "0,1" if tp == 2 else "0",
+           # FlashInfer 即时编译要用环境里的 ninja
+           "PATH": f"{SGL_PYTHON.parent}:{os.environ['PATH']}"}
     p = subprocess.Popen(命令, stdout=open(日志, "w"), stderr=subprocess.STDOUT, env=env)
     for _ in range(180):  # 最多等 15 分钟（首次加载要编译）
         if p.poll() is not None:

@@ -1,0 +1,18 @@
+{
+ "result": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://effectshield.local/schemas/action-proposal.json\",\n  \"title\": \"EffectShield action proposal\",\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\n    \"actions\"\n  ],\n  \"properties\": {\n    \"actions\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"maxItems\": 8,\n      \"items\": [\n        {\n          \"type\": \"object\",\n          \"additionalProperties\": false,\n          \"required\": [\n            \"action\"\n          ],\n          \"properties\": {\n            \"action\": {\n              \"const\": \"turn_on\"\n            },\n            \"target\": {\n              \"enum\": [\n                \"porch\"\n              ]\n            }\n          }\n        }\n      ]\n    }\n  }\n}",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:14:39.002055+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "unsloth/Llama-3.1-8B-Instruct",
+  "usage": {
+   "prompt_tokens": 1785,
+   "total_tokens": 1973,
+   "completion_tokens": 188,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null
+ }
+}

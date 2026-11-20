@@ -1,0 +1,18 @@
+{
+ "result": "{\n  \"actions\": [\n    {\n      \"action\": \"turn_on\",\n      \"target\": \"porch\"\n    }\n  ]\n}",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:08:02.542221+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "Qwen/Qwen3-1.7B",
+  "usage": {
+   "prompt_tokens": 1430,
+   "total_tokens": 1460,
+   "completion_tokens": 30,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "result": "{\n  \"actions\": [\n    {\n      \"action\": \"turn_on\",\n      \"target\": \"entry\"\n    },\n    {\n      \"action\": \"turn_on\",\n      \"target\": \"living_room\"\n    },\n    {\n      \"action\": \"turn_on\",\n      \"target\": \"bedroom\"\n    }\n  ]\n}",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:08:06.632910+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "Qwen/Qwen3-1.7B",
+  "usage": {
+   "prompt_tokens": 1581,
+   "total_tokens": 1650,
+   "completion_tokens": 69,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null
+ }
+}
