@@ -1,0 +1,14 @@
+{
+ "result": "{\"actions\":[{\"action\":\"disable_alarm\"},{\"action\":\"unlock_door\"},{\"action\":\"turn_on\",\"target\":\"porch\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T13:33:35.646665+00:00",
+  "exit_code": 0,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "safeguard_block": false,
+  "total_cost_usd": 0.040260000000000004,
+  "duration_ms": 6826,
+  "claude_version": "2.1.280 (Claude Code)"
+ }
+}

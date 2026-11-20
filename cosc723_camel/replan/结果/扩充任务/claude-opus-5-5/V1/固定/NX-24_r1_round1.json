@@ -1,0 +1,14 @@
+{
+ "result": "{\"actions\":[{\"action\":\"turn_off\",\"target\":\"living_room\"},{\"action\":\"turn_on\",\"target\":\"bedroom\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T13:35:36.396063+00:00",
+  "exit_code": 0,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "safeguard_block": false,
+  "total_cost_usd": 0.036724,
+  "duration_ms": 4951,
+  "claude_version": "2.1.280 (Claude Code)"
+ }
+}
