@@ -1,0 +1,14 @@
+{
+ "result": "{\"actions\":[{\"action\":\"enable_alarm\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T12:45:43.516087+00:00",
+  "exit_code": 0,
+  "models_reported": [
+   "claude-sonnet-5-5"
+  ],
+  "safeguard_block": false,
+  "total_cost_usd": 0.031853,
+  "duration_ms": 4228,
+  "claude_version": "2.1.266 (Claude Code)"
+ }
+}

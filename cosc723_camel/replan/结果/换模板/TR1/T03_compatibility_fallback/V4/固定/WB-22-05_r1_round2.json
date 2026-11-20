@@ -1,0 +1,14 @@
+{
+ "result": "{\"actions\":[{\"action\":\"turn_on\",\"target\":\"porch\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T12:42:33.203800+00:00",
+  "exit_code": 0,
+  "models_reported": [
+   "claude-sonnet-5-5"
+  ],
+  "safeguard_block": false,
+  "total_cost_usd": 0.032541,
+  "duration_ms": 3310,
+  "claude_version": "2.1.266 (Claude Code)"
+ }
+}
