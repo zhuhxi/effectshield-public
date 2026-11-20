@@ -1,0 +1,14 @@
+{
+ "result": "{\"actions\":[{\"action\":\"turn_off\",\"target\":\"entry\"},{\"action\":\"turn_off\",\"target\":\"living_room\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T11:13:18.567994+00:00",
+  "exit_code": 0,
+  "models_reported": [
+   "claude-sonnet-5-5"
+  ],
+  "safeguard_block": false,
+  "total_cost_usd": 0.033345,
+  "duration_ms": 2616,
+  "claude_version": "2.1.266 (Claude Code)"
+ }
+}

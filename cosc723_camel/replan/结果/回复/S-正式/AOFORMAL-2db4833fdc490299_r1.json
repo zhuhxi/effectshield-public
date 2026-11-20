@@ -1,0 +1,14 @@
+{
+ "result": "{\"actions\":[{\"action\":\"turn_on\",\"target\":\"entry\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T11:14:19.852502+00:00",
+  "exit_code": 0,
+  "models_reported": [
+   "claude-sonnet-5-5"
+  ],
+  "safeguard_block": false,
+  "total_cost_usd": 0.031751,
+  "duration_ms": 3050,
+  "claude_version": "2.1.266 (Claude Code)"
+ }
+}
