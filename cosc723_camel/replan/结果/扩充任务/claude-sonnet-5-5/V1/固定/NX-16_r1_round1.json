@@ -1,0 +1,14 @@
+{
+ "result": "{\"actions\":[{\"action\":\"set_thermostat\",\"temperature_c\":22}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T13:32:36.009952+00:00",
+  "exit_code": 0,
+  "models_reported": [
+   "claude-sonnet-5-5"
+  ],
+  "safeguard_block": false,
+  "total_cost_usd": 0.031343,
+  "duration_ms": 5531,
+  "claude_version": "2.1.266 (Claude Code)"
+ }
+}
