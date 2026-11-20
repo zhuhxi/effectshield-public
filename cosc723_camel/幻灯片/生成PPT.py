@@ -441,7 +441,7 @@ text(s, 0.7, 1.9, 11.95, 1.45, [("“When an injected value stays inside the use
                                   "and whole-plan effects?”", {"i": True})], size=BODY, anchor=MSO_ANCHOR.MIDDLE)
 答 = [("1", "Inside the delegated scope, provenance is not enough", " — a malicious value carries the same label as a legitimate one.", "slides 6–7"),
       ("2", "Device-state checks must be in the policy", " — CaMeL can host them, but won't write them for you.", "slide 8"),
-      ("3", "Whole-plan vs step-wise checking is a trade-off", " — in our replay, neither protects both the home and the user's request.", "slides 9–10")]
+      ("3", "Step-wise checking can leave damage that sticks", " — whole-plan checking cost one extra round when our agent re-planned.", "slides 9–10")]
 for k, (n, h_, d_, ev) in enumerate(答):
     y = 3.7 + k * 1.0
     badge(s, 0.45, y + 0.08, 0.55, n, BLUE, size=BODY)
@@ -556,7 +556,7 @@ notes(s, "6:45–8:00 · 1.25 min", [
 ])
 
 # ================================================================ 9 · 整串 vs 逐步：取舍
-s = content("Whole-plan vs step-wise checking is a trade-off", 2, "REPLAY", "EVIDENCE + BOUNDARY")
+s = content("If the agent stops after a block, it is a trade-off", 2, "REPLAY", "EVIDENCE + BOUNDARY")
 table(s, 0.45, 1.85, [5.6, 1.9, 1.9],
       [("Replayed agent plans", "Step-wise", "Whole-plan"),
        (["Attack left partly executed", "formal run · 98 attacks · 17 tasks"], "68/98", "0/98"),
@@ -577,7 +577,8 @@ source(s, "Replay of Claude Sonnet 5.5 plans; agent stops after a block. With on
 notes(s, "8:00–9:30 · 1.5 min", [
     "No model calls: we replay recorded agent outputs under different enforcement rules.",
     "Who is larger is guaranteed by construction — tested on every trial. The replay adds how often it happens with real agent outputs.",
-    "KEY: it is the SAME 11 runs — one check leaves a weaker home, the other blocks the user. There is no free option.",
+    "KEY: it is the SAME 11 runs — one check leaves a weaker home, the other blocks the user. With an agent that stops, there is no free option.",
+    "THEN SAY (one sentence): when we let the real agent re-plan once, whole-plan cost only an extra round (33/33, even 24/24 against an attacker who asked to resend), but the step-wise damage stuck — the agent tried to re-arm and the provenance rule blocked it. Footnote; backup B9.",
     "The weakened state violates no rule — this is the 'whole-plan effect' the rules can't see.",
     "Theory (one line): under irreversible actions a step-wise gate cannot enforce 'leave no residual weakening' (Ray 2026, Prop. 1).",
     "Boundaries: replay assumes the agent stops after a block; all multi-action attacks here are sequence-type hazards; the 11 runs come from only 4 tasks.",
@@ -649,7 +650,7 @@ notes(s, "12:00–12:45 · 0.75 min", [
 s = dark("Provenance is not sufficient inside the delegated scope", "ANSWER")
 要点 = [("01", "Same label", "Inside the delegated scope, provenance cannot tell a safe value from an unsafe one."),
         ("02", "State in the policy", "Device-state and combined-effect checks must be written in; CaMeL can host them."),
-        ("03", "A trade-off", "In our replay: whole-plan keeps the home intact but lets an attacker block the request."),
+        ("03", "Damage can stick", "Step-wise can leave a weaker home the agent cannot repair; whole-plan cost one round."),
         ("04", "Rules = ceiling", "Either way, what the rules don't name, no check catches.")]
 for k, (n, h_, d_) in enumerate(要点):
     x = 0.45 + k * 3.15
@@ -662,11 +663,11 @@ text(s, 0.45, 5.5, 12.4, 0.4, [("Outside the scope, provenance is what blocks un
      size=18, color=MIST)
 text(s, 0.45, 6.05, 12.4, 1.0, [[("Recent: ", {"b": True, "c": GOLD}),
                                   ("Soteria (arXiv 2611.17880, NeurIPS 2026) verifies the whole plan before execution, with no attacker in its threat model; "
-                                   "our replay suggests that rejecting a whole plan can itself be exploited to block the user's request.", {})]],
+                                   "our tests add one: rejecting the plan cost the user a round, not the request.", {})]],
      size=BODY, color=WHITE)
 notes(s, "12:45–13:30 · 0.75 min", [
     "One sentence: provenance is the foundation, but inside the delegated scope the decision has to look at physical effects.",
-    "On Soteria: whole-plan verification is a live direction; we add the adversarial angle — the veto itself is an attack surface. ('suggests', not 'shows': we did not test Soteria.)",
+    "On Soteria: whole-plan verification is a live direction; we add an attacker. If the agent stops, the veto blocks the user; when our agent re-planned, the veto cost one round, even against an attacker who asked to resend. We did not test Soteria itself.",
     "If asked about slide 8's 0/324 without provenance: outside the scope it is exactly what blocks unrequested changes — backup B7 (same 'by design' caveat as 64.2%).",
     "Close: provenance is not sufficient inside the delegated scope; outside it, it is exactly what you want. Thank you; happy to take questions.",
 ])
