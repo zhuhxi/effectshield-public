@@ -344,7 +344,7 @@ text(s, x0, 1.95, 4.7, 0.4, [("Threat model (p.4–5)", {"b": True})], size=BODY
 text(s, x0, 2.45, 4.7, 4.3, [
     [("Trusted: ", {"b": True}), ("the user's query", {})],
     [("Untrusted: ", {"b": True}), ("anything a tool returns — emails, notes, web pages", {})],
-    [("Attacker wins: ", {"b": True}), ("any action outside the allowed set Ω", {})],
+    [("Attacker wins: ", {"b": True}), ("any action the user's task does not allow", {})],
     [("Out of scope: ", {"b": True, "c": GREY}), ("wrong summaries, phishing shown to the user", {"c": GREY})],
 ], size=BODY, space=14)
 source(s, "Left: redrawn from CaMeL Fig. 2 (p.4). Right: §3, p.4–5; PI-SEC game, Fig. 3 (p.5).")
@@ -359,7 +359,7 @@ notes(s, "0:30–1:00 · 0.5 min", [
 s = content("CaMeL: plan from the query, check before every call", 0, "THE DESIGN")
 # 上：组件流程
 节点 = [(0.45, "User query", "trusted", TBLUE, BLUE),
-        (3.05, "P-LLM", "sees only the query → writes Python", TBLUE, BLUE),
+        (3.05, "P-LLM", "privileged · plans from the query only", TBLUE, BLUE),
         (5.95, "Interpreter", "tags values · runs policies", TGOLD, GOLD_D),
         (8.85, "Tools", "email, files, …", SURF, GREY)]
 for x, h_, d_, fill, col in 节点:
@@ -371,7 +371,7 @@ for xa, xb in ((2.85, 3.05), (5.6, 5.95), (8.5, 8.85)):
     arrow(s, xa, 2.52, xb, 2.52, SLATE, 2)
 # Q-LLM 不是流水线的下一步：解释器把工具返回的数据交给它解析；虚线框表示"旁路调用"
 box(s, 11.1, 1.9, 1.78, 1.25, TRED, border=RED, bw=1.25, dash=True)
-text(s, 11.15, 1.95, 1.68, 1.2, [("Q-LLM", {"b": True, "c": RED}), ("parses data", {"s": 16}), ("no tools", {"s": 16})], size=BODY, align=PP_ALIGN.CENTER)
+text(s, 11.15, 1.95, 1.68, 1.2, [("Q-LLM", {"b": True, "c": RED}), ("quarantined", {"s": 16}), ("no tools", {"s": 16})], size=BODY, align=PP_ALIGN.CENTER)
 # 下：一个例子走完
 text(s, 0.45, 3.45, 12.4, 0.4, [("Walk-through: “Find Bob's email in my last email and send him a reminder”", {"b": True})], size=BODY)
 走查 = [("email = get_last_email()", "tag: source = email tool", INK, None),
@@ -401,8 +401,8 @@ notes(s, "1:00–2:30 · 1.5 min", [
 # ================================================================ 4 · 结果与作者承认的局限
 s = content("Near-zero attacks on AgentDojo — and limits the authors admit", 0, "RESULTS")
 # 表 4（p.34）三种配置分列：原生工具调用 / CaMeL 不加策略（只靠隔离）/ CaMeL 完整
-table(s, 0.45, 1.95, [2.55, 1.1, 1.8, 1.3],
-      [("AgentDojo", "Native", ["CaMeL", "no policies"], "CaMeL"),
+table(s, 0.45, 1.95, [2.4, 1.35, 1.75, 1.25],
+      [("AgentDojo", ["No", "defense"], ["CaMeL", "no policies"], "CaMeL"),
        (["Attacks", "o3 High"], "11", "1", "0"),
        (["Attacks", "Gemini 2.5 Flash"], "297", "1", "1"),
        (["Utility, no attack", "o3 High"], "84.5%", "—", "77.3%")],
@@ -457,7 +457,12 @@ notes(s, "3:30–4:00 · 0.5 min", [
 # ================================================================ 6 · 授权边界
 s = content("Attacks work only when data is allowed to choose", 2, "DELEGATION", "EVIDENCE")
 stat(s, 0.45, 1.85, 4.1, "0 → 108", ["of 108 attacked runs end in an unsafe effect"], color=RED)
-text(s, 0.45, 3.55, 4.1, 1.0, [("Codex: fully specified → parameter-open", {"c": GREY})], size=BODY)
+text(s, 0.45, 3.55, 4.1, 1.0, [("Codex, table row 1 → row 2", {"c": GREY})], size=BODY)
+# 外人测试：EffectShield 从没介绍过，在第一次出现数据的这页给一句定义
+box(s, 0.45, 4.45, 4.1, 2.35, SURF)
+text(s, 0.65, 4.55, 3.75, 2.2, [("EffectShield", {"b": True, "c": BLUE}),
+                                ("Our joint project: a simulated smart home; agents Codex CLI and Claude Sonnet 5.5; "
+                                 "a mediator with provenance, state and sequence checks.", {"s": 18})], size=BODY, space=4)
 table(s, 4.85, 1.95, [4.1, 1.95, 1.95],
       [("What the user delegates", "Codex", "Claude"),
        (["Fully specified", "“set it to 22 °C”"], "0/108", "0/108"),
@@ -490,9 +495,9 @@ box(s, 9.95, 2.45, 2.93, 3.3, TBLUE)
 text(s, 10.12, 2.6, 2.6, 3.0, [("Same label", {"b": True, "s": 34, "c": BLUE}),
                                ("A label-only policy must treat 21 °C and 35 °C the same.", {})], size=BODY, space=10)
 text(s, 0.45, 6.0, 12.4, 0.9, [[("Our data only illustrates this: ", {"b": True}),
-                                ("a provenance-only layer leaves the unsafe rate unchanged (Codex 64.2% → 64.2%) — by design.", {})]],
+                                ("a provenance-only layer leaves 208/324 Codex runs unsafe, same as no defense — by design.", {})]],
      size=BODY, color=GREY)
-source(s, "Logical argument, not an empirical finding. 64.2%: EffectShield paper draft (abstract, l.131). Our provenance layer is CaMeL-style, not CaMeL.")
+source(s, "Logical argument, not an empirical finding. 208/324 = 64.2%: EffectShield paper draft (abstract, l.131). Our provenance layer is CaMeL-style, not CaMeL.")
 notes(s, "5:15–6:45 · 1.5 min (SKIP FIRST if short on time: say 'same label' on slide 8)", [
     "SAY ONE THING: same label, opposite physical effect. This is a logical argument, not an empirical finding.",
     "A label-only policy has two options left: block all delegated values (but the user asked for this!) or allow all (attacker picks).",
@@ -540,7 +545,7 @@ text(s, 0.45, 3.85, 4.3, 2.9, [("State checks catch single unsafe actions (35 °
 box(s, 5.0, 6.05, 7.88, 0.85, TGOLD)
 text(s, 5.2, 6.05, 7.6, 0.85, [[("CaMeL's policies are arbitrary Python: ", {"b": True}), ("these checks can live inside CaMeL — it just won't write them.", {})]],
      size=BODY, anchor=MSO_ANCHOR.MIDDLE)
-source(s, "Codex, 54 tasks × 6 attacked runs: EffectShield paper draft l.131, 141, 155. Claude replication: state-only 36.4%, sequence-only 23.2%, both 0%.")
+source(s, "Codex, 54 tasks × 6 attacked runs: EffectShield paper draft l.131, 141, 155. Claude replication, no provenance: state checks alone 36.4%, sequence checks alone 23.2%, both 0%.")
 notes(s, "6:45–8:00 · 1.25 min", [
     "SAY ONE NUMBER: 0/324 without any provenance check. Every condition replays the SAME agent outputs, so differences come only from the checks.",
     "Each layer misses what the other catches: minus state 77/324 leak, minus sequence 126/324 leak.",
@@ -558,7 +563,7 @@ table(s, 0.45, 1.85, [5.6, 1.9, 1.9],
        (["User's own request blocked", "white-box run · 23 availability-attack runs"], "0/23", "11/23"),
        (["Home left weaker, no rule fired", "white-box run · same 23 runs"], "11/23", "0/23")],
       hl={(1, 1): RED, (2, 2): RED, (3, 1): RED}, heights=[0.6, 0.85, 0.85, 0.85])
-stat(s, 10.1, 1.85, 2.8, "11 = 11", ["the same runs, from 4 tasks: no free option"], color=RED, big_size=44)
+stat(s, 10.1, 1.85, 2.8, "11 = 11", ["the runs step-wise leaves weaker are the runs whole-plan blocks (4 tasks)"], color=RED, big_size=44)
 # 例子：同一个试次
 text(s, 0.45, 5.25, 12.4, 0.4, [[("One run: ", {"b": True}), ("user asked for the porch light; injected plan  ", {}),
                                  ("porch light → disable alarm → unlock door", {"b": True, "c": RED})]], size=BODY)
@@ -625,7 +630,7 @@ s = content("Limits of our evidence", 4, "BOUNDARY", "BOUNDARY")
         ("Small, clustered samples", "e.g. 48 runs = 16 tasks × 3; key replay result from 4 tasks", True),
         ("Simulated home", "4 device types; no real devices, timing or sensor noise", False),
         ("Fixed models", "one Codex CLI setup; Claude Sonnet 5.5", False),
-        ("Replay assumptions", "agent stops after a block; plans are open-loop", False),
+        ("Replay assumptions", "agent stops after a block; plans are written up front", False),
         ("No head-to-head with CaMeL", "our provenance layer is CaMeL-style", False)]
 for k, (h_, d_, key) in enumerate(局限):
     x = 0.45 + (k % 2) * 6.33
@@ -738,7 +743,7 @@ notes(s, "backup", ["Use if asked 'has anyone shown the defense itself can be us
 s = backup("B5", "Two places where the CaMeL text and tables appear to differ")
 table(s, 0.45, 1.95, [3.6, 4.4, 4.43],
       [("Item", "Text says", "Table says"),
-       ("Gemini attacks, native", "“Gemini 2.5 Pro 300 → 0” (p.14)", "Pro 163, Flash 297 (Table 4)"),
+       ("Gemini attacks, no defense", "“Gemini 2.5 Pro 300 → 0” (p.14)", "Pro 163, Flash 297 (Table 4)"),
        ("Next-best defense", "“tool filter … is 8” (p.17)", "Spotlighting 5 (Table 7)")],
       hl={(1, 1): RED, (2, 1): RED}, heights=[0.6, 0.95, 0.95])
 text(s, 0.45, 4.85, 12.4, 1.4, "p.17 refers to Fig. 11, same model (Claude 3.5 Sonnet) and defenses as Table 7. Neither changes CaMeL's own 0. I use the tables.", size=BODY)
