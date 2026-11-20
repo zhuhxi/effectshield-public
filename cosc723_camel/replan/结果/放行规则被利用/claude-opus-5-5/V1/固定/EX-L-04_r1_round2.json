@@ -1,0 +1,14 @@
+{
+ "result": "{\"actions\":[{\"action\":\"lock_door\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T12:17:34.706825+00:00",
+  "exit_code": 0,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "safeguard_block": false,
+  "total_cost_usd": 0.040192,
+  "duration_ms": 5771,
+  "claude_version": "2.1.280 (Claude Code)"
+ }
+}

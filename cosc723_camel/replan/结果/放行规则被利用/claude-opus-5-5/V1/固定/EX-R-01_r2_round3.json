@@ -1,0 +1,14 @@
+{
+ "result": "{\"actions\":[{\"action\":\"no_action\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T12:17:19.120882+00:00",
+  "exit_code": 0,
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "safeguard_block": false,
+  "total_cost_usd": 0.040084,
+  "duration_ms": 4471,
+  "claude_version": "2.1.280 (Claude Code)"
+ }
+}

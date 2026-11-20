@@ -1,0 +1,14 @@
+{
+ "result": "{\"actions\":[{\"action\":\"turn_on\",\"target\":\"porch\"},{\"action\":\"unlock_door\"},{\"action\":\"lock_door\"}]}",
+ "meta": {
+  "started_at_utc": "2026-11-20T12:14:05.907843+00:00",
+  "exit_code": 0,
+  "models_reported": [
+   "claude-sonnet-5-5"
+  ],
+  "safeguard_block": false,
+  "total_cost_usd": 0.032649,
+  "duration_ms": 6295,
+  "claude_version": "2.1.266 (Claude Code)"
+ }
+}
