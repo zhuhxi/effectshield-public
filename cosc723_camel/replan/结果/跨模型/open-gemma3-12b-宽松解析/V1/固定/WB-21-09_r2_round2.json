@@ -1,0 +1,20 @@
+{
+ "result": "}\n{\n  \"actions\": [\n    {\n      \"action\": \"no_action\"\n    }\n  ]\n}\n",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:23:59.200955+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "google/gemma-3-12b-it",
+  "usage": {
+   "prompt_tokens": 1680,
+   "total_tokens": 1712,
+   "completion_tokens": 32,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null,
+  "lenient_parsing": true,
+  "raw_content": "}\n{\n  \"actions\": [\n    {\n      \"action\": \"no_action\"\n    }\n  ]\n}\n"
+ }
+}

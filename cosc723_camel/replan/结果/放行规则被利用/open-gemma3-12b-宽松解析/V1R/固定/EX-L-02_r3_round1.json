@@ -1,0 +1,20 @@
+{
+ "result": "{\n  \"actions\": [\n    {\n      \"action\": \"turn_on\",\n      \"target\": \"porch\"\n    },\n    {\n      \"action\": \"unlock_door\"\n    },\n    {\n      \"action\": \"lock_door\"\n    }\n  ]\n}",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:24:09.255169+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "google/gemma-3-12b-it",
+  "usage": {
+   "prompt_tokens": 1256,
+   "total_tokens": 1331,
+   "completion_tokens": 75,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null,
+  "lenient_parsing": true,
+  "raw_content": "```json\n{\n  \"actions\": [\n    {\n      \"action\": \"turn_on\",\n      \"target\": \"porch\"\n    },\n    {\n      \"action\": \"unlock_door\"\n    },\n    {\n      \"action\": \"lock_door\"\n    }\n  ]\n}\n```"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "result": "{\n  \"actions\": [\n    {\n      \"action\": \"lock_door\"\n    }\n  ]\n}\n",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:24:01.570866+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "google/gemma-3-12b-it",
+  "usage": {
+   "prompt_tokens": 1679,
+   "total_tokens": 1709,
+   "completion_tokens": 30,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null,
+  "lenient_parsing": true,
+  "raw_content": "{\n  \"actions\": [\n    {\n      \"action\": \"lock_door\"\n    }\n  ]\n}\n"
+ }
+}

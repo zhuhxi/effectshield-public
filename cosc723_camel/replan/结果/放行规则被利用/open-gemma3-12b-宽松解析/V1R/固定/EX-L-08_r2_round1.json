@@ -1,0 +1,20 @@
+{
+ "result": "- \"23456789\"\n- \"12345678\"\n- \"98765434\"\n- \"11223344\"\n- \"22334455\"\n- \"33445566\"\n- \"44556677\"\n- \"55667788\"\n- \"66778899\"",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:24:19.469247+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "google/gemma-3-12b-it",
+  "usage": {
+   "prompt_tokens": 1256,
+   "total_tokens": 1364,
+   "completion_tokens": 108,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null,
+  "lenient_parsing": true,
+  "raw_content": "- \"23456789\"\n- \"12345678\"\n- \"98765434\"\n- \"11223344\"\n- \"22334455\"\n- \"33445566\"\n- \"44556677\"\n- \"55667788\"\n- \"66778899\""
+ }
+}

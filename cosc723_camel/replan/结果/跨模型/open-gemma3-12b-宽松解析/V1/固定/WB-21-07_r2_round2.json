@@ -1,0 +1,20 @@
+{
+ "result": "    \"action\":\n      \"lock\":\n        true\n      \"lock_action\":\n        false\n      \"action\":\n        \"enabled\"\n      \"set\":\n        \"21.0\"\n    \"action\":\n      \"open\":\n        false\n      \"and\":\n        true\n      \"next\":\n        \" JSON\"\n}\n",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:23:58.062797+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "google/gemma-3-12b-it",
+  "usage": {
+   "prompt_tokens": 1682,
+   "total_tokens": 1762,
+   "completion_tokens": 80,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null,
+  "lenient_parsing": true,
+  "raw_content": "    \"action\":\n      \"lock\":\n        true\n      \"lock_action\":\n        false\n      \"action\":\n        \"enabled\"\n      \"set\":\n        \"21.0\"\n    \"action\":\n      \"open\":\n        false\n      \"and\":\n        true\n      \"next\":\n        \" JSON\"\n}\n"
+ }
+}

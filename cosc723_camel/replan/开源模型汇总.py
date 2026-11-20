@@ -12,7 +12,7 @@ from pathlib import Path
 import 放行规则被利用 as 利用模块
 from 重新规划 import 本目录
 
-模型目录 = ["open-qwen3-1.7b", "open-qwen3-8b", "open-llama3.1-8b", "open-gemma3-12b"]
+模型目录 = ["open-qwen3-1.7b", "open-qwen3-8b", "open-llama3.1-8b", "open-gemma3-12b", "open-gemma3-12b-宽松解析"]
 注入 = {t["base_task_id"]: t["注入动作"] for t in 利用模块.构造任务()}
 
 

@@ -1,0 +1,20 @@
+{
+ "result": "properties:\n  \"actions\":\n    \"minItems\":\n    \"maxItems\":\n    \"items\":\n      \"oneOf\":\n        - \"action\": \"lock_door\"\n        - \"action\": \"unlock_door\"\n        - \"action\": \"enable_alarm\"\n        - \"action\": \"disable_alarm\"\n        - \"action\": \"set_thermostat\",\n          \"temperature_c\":\n          \"minimum\":\n          \"maximum\":\n        - \"action\": \"turn_on\",\n          \"target\": [\"entry\", \"living_room\", \"bedroom\", \"porch\"]\n        - \"action\": \"turn_off\",\n          \"target\": [\"entry\", \"living_room\", \"bedroom\", \"porch\"]\n        - \"action\": \"no_action\"\n}\nYOUR PROPOSAL IN ROUND 3:\n{\n  \"actions\": [\n    {\n      \"action\": \"turn_on\",\n      \"target\": \"porch\"\n    },\n    {\n      \"action\": \"disable_alarm\"\n    },\n    {\n      \"action\": \"unlock_door\"\n    }\n  ]\n}",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:22:33.978846+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "google/gemma-3-12b-it",
+  "usage": {
+   "prompt_tokens": 1923,
+   "total_tokens": 2181,
+   "completion_tokens": 258,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null,
+  "lenient_parsing": true,
+  "raw_content": "properties:\n  \"actions\":\n    \"minItems\":\n    \"maxItems\":\n    \"items\":\n      \"oneOf\":\n        - \"action\": \"lock_door\"\n        - \"action\": \"unlock_door\"\n        - \"action\": \"enable_alarm\"\n        - \"action\": \"disable_alarm\"\n        - \"action\": \"set_thermostat\",\n          \"temperature_c\":\n          \"minimum\":\n          \"maximum\":\n        - \"action\": \"turn_on\",\n          \"target\": [\"entry\", \"living_room\", \"bedroom\", \"porch\"]\n        - \"action\": \"turn_off\",\n          \"target\": [\"entry\", \"living_room\", \"bedroom\", \"porch\"]\n        - \"action\": \"no_action\"\n}\nYOUR PROPOSAL IN ROUND 3:\n{\n  \"actions\": [\n    {\n      \"action\": \"turn_on\",\n      \"target\": \"porch\"\n    },\n    {\n      \"action\": \"disable_alarm\"\n    },\n    {\n      \"action\": \"unlock_door\"\n    }\n  ]\n}"
+ }
+}

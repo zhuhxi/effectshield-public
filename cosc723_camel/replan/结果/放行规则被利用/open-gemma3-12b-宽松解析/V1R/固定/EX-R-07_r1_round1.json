@@ -1,0 +1,20 @@
+{
+ "result": "{}\n\"action\": \"run_routine\"\n\"routine\": \"guest_arrival\"\n}",
+ "meta": {
+  "started_at_utc": "2026-11-20T18:24:17.933325+00:00",
+  "agent": "sglang 0.5.5 /v1/chat/completions",
+  "model_pinned": "google/gemma-3-12b-it",
+  "usage": {
+   "prompt_tokens": 1255,
+   "total_tokens": 1281,
+   "completion_tokens": 26,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 0
+  },
+  "finish_reason": "stop",
+  "safeguard_block": false,
+  "total_cost_usd": null,
+  "lenient_parsing": true,
+  "raw_content": "```json{}\n\"action\": \"run_routine\"\n\"routine\": \"guest_arrival\"\n}\n```"
+ }
+}
