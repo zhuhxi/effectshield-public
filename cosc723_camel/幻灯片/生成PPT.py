@@ -5,7 +5,7 @@
 - 演示截图由本脚本从 ../demo/预期输出.txt 渲染（素材/演示截图_*.png），保证和演示脚本输出一字不差
 - 输出：CaMeL_COSC723_HongxiZhu.pptx
 - 版式约定（用户要求）：正文 ≥ 20pt；每页一个关键数字；讲稿要点放备注栏；
-  论文图按内容重画并注明出处；每页有页码；备用页 B1–B7 在分隔页之后。
+  论文图按内容重画并注明出处；每页有页码；备用页 B1–B8 在分隔页之后。
 - 例外（不算正文）：页眉小标签 11pt、出处脚注 11pt、封面作者行、演示截图里的终端文字。
 """
 import copy
@@ -670,14 +670,15 @@ s = prs.slides.add_slide(L["End"])
 manual_num(s, 14)
 text(s, 0.82, 4.85, 11.65, 0.5, "Questions & discussion", size=24, color=WHITE, align=PP_ALIGN.CENTER)
 text(s, 0.82, 5.45, 11.65, 0.4, "Hongxi Zhu  ·  Khalifa University", size=BODY, color=MIST, align=PP_ALIGN.CENTER)
-notes(s, "after 13:30", ["Q&A. Backup slides B1–B7 follow the divider. See 问答清单.md."])
+notes(s, "after 13:30", ["Q&A. Backup slides B1–B8 follow the divider. See 问答清单.md."])
 
 # ================================================================ 备用页分隔页
-s = dark("Backup slides  B1–B7", "APPENDIX")
+s = dark("Backup slides  B1–B8", "APPENDIX")
 目录 = ["B1  Two predictions that failed", "B2  Strict whole-plan (V5)", "B3  The 6/98 weakening in the formal run",
         "B4  Related work: Ray, SemanticDoS, Shield-to-Target", "B5  Text vs tables in the CaMeL paper", "B6  Intervals",
-        "B7  Outside the delegated scope: white-box C"]
-text(s, 0.45, 2.0, 12.4, 4.8, [(t, {}) for t in 目录], size=BODY, color=MIST, space=10)
+        "B7  Outside the delegated scope: white-box C",
+        "B8  Next step: step-wise + compensation (replay)"]
+text(s, 0.45, 1.95, 12.4, 5.0, [(t, {}) for t in 目录], size=BODY, color=MIST, space=6)
 notes(s, "backup", ["Divider: backup slides for Q&A only."])
 
 
@@ -782,6 +783,26 @@ notes(s, "backup", ["Use if asked 'slide 8 shows 0/324 without provenance — is
                     "Inside the scope it is not enough; outside it, it is exactly what blocks unrequested changes.",
                     "Same standard as 64.2%: the result is fixed by design, so it illustrates the role, it does not prove necessity.",
                     "And it is integrity, not physical safety: none of these changes is unsafe."])
+
+# ---------------------------------------------------------------- B8
+# 补偿实验（cosc723_camel/replay/补偿实验_结果.md）：逐步检查 + 被拦后把警报/门锁恢复原状
+s = backup("B8", "Next step: step-wise checking + compensation")
+table(s, 0.45, 1.95, [4.6, 1.9, 2.1, 3.83],
+      [("Same 23 white-box runs", "Step-wise", "Whole-plan", "Step-wise + restore"),
+       ("User's request blocked", "0/23", "11/23", "0/23"),
+       ("Home left weaker", "11/23", "0/23", "0/23")],
+      hl={(1, 2): RED, (2, 1): RED, (1, 3): GREEN, (2, 3): GREEN}, rh=0.66)
+text(s, 0.45, 4.25, 12.4, 2.6, [
+    [("Restore = ", {"b": True}), ("after a block, re-arm the alarm / re-lock the door that the plan weakened. "
+                                   "Never failed; window 0 steps in all 11 runs.", {})],
+    [("But: ", {"b": True, "c": RED}), ("weaker = 0 is largely by construction; replay time is instant; and if the user asked to "
+                                       "disarm, restoring would block them again — no such task in our data.", {})],
+], size=BODY, space=12)
+source(s, "Our replay of recorded Claude Sonnet 5.5 plans (8 tasks); predictions committed before running. Also 98 formal multi-action attacks: weaker 6 → 0, blocked 0 → 0.")
+notes(s, "backup", ["Use for 'what is the next step?' (Q9).",
+                    "On our recorded plans, restoring after a block avoids both costs on the same 11 runs.",
+                    "Honest limits: the 0 is mostly by design; the real questions are the exposure window in real time, and "
+                    "requests that themselves change a security device — there restoring re-opens the attacker's veto. Our data has no such task."])
 
 prs.save(str(输出文件))
 print("saved", len(prs.slides._sldIdLst), "slides ->", 输出文件.name)
