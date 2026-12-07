@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CaMeL talk cue sheet</title>
+<style>
+@page { size: A4 landscape; margin: 12mm; }
+body { font-family: 'Liberation Sans', Arial, sans-serif; color: #1a1a1a; font-size: 12.5pt; }
+h1 { color: #0047BB; font-size: 18pt; margin: 0 0 4pt 0; }
+p.sub { color: #666; margin: 0 0 8pt 0; font-size: 10.5pt; }
+table { border-collapse: collapse; width: 100%; }
+td { border-bottom: 1px solid #ccc; padding: 4pt 6pt; vertical-align: top; }
+td:first-child { color: #0047BB; font-weight: bold; width: 42pt; }
+td:nth-child(2) { color: #666; width: 42pt; }
+b { color: #E53E51; }
+code { font-size: 10.5pt; }
+</style></head><body>
+<h1>CaMeL talk — cue sheet</h1>
+<p class="sub">Left: be on this slide by this time (live pace ≈ 1.25 × the video; finish ≈ 12:22, limit 15:00). Red = numbers to say.</p>
+<table><tr><td>0:00</td><td>1</td><td>Hook: one hidden line → agent sends your files to an attacker. Plan: CaMeL, then where it breaks.</td></tr>
+<tr><td>0:25</td><td>3–5</td><td>Bob example. Same 4 steps; only 2 values changed (file, receiver). <b>Data, not steps.</b></td></tr>
+<tr><td>1:20</td><td>6–11</td><td>Planner (P-LLM): user only. Reader (Q-LLM): no tools, hands back values + <b>tag</b>. Check before Send: receiver trusted? → blocked. New = tags + policy check (Dual LLM = Willison).</td></tr>
+<tr><td>3:05</td><td>12–14</td><td>AgentDojo: 4 apps, <b>949</b> attacks. Attacks ↓, utility ↑. All on Claude 3.5 Sonnet.</td></tr>
+<tr><td>3:51</td><td>15–16</td><td>No defense <b>44</b>; sandwich 24, tool filter 8, spotlighting 5; CaMeL <b>0</b>. Utility <b>66.7%</b>, lowest.</td></tr>
+<tr><td>4:25</td><td>17–19</td><td>No defense 11 → ~300. Isolation: 0–1, except Claude 4 Sonnet <b>13</b>. Policies: 2 more to zero; Sonnet 11 = travel, only shows text.</td></tr>
+<tr><td>5:22</td><td>20–21</td><td>Gap 1: data decides the action. Gap 2: only as safe as the policies (trusted? vs valid email?).</td></tr>
+<tr><td>6:11</td><td>22–25</td><td>Smart home: calendar 21 → <b>35 °C</b>; monitor checks 16–28 → blocked.</td></tr>
+<tr><td>7:08</td><td>26–28</td><td>Codex, no defense, 18×2×3 = <b>108</b>/level: <b>0 · 108 · 100</b>. Last row = gap 1. Middle row matters more (CaMeL can plan; banking leftover).</td></tr>
+<tr><td>8:35</td><td>29–30</td><td>Source check must trust the calendar. 21 and 35: <b>same tag, opposite effects</b>.</td></tr>
+<tr><td>9:21</td><td>31–33</td><td>Answer: check the effect (CaMeL could too). State check; sequence check (someone home). <b>208 · 208 · 0</b> of 324; 162/162 normal done.</td></tr>
+<tr><td>10:10</td><td>demo</td><td>Optional live: <code>python3 cosc723_camel/demo/演示_视频版.py</code> then <code>… seq</code> (from effectshield/; the video shows it as demo.py).</td></tr>
+<tr><td>11:30</td><td>34–36</td><td>3 take-aways. One limit (simulated home, our rules). <b>Track the source, then check the effect.</b></td></tr></table>
+</body></html>

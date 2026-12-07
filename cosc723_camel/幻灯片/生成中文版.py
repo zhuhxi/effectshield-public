@@ -157,6 +157,14 @@ def _box(sh, fill, line=None, width_pt=0.75, dash=False):
         sh.line.dash_style = MSO_LINE_DASH_STYLE.DASH if dash else MSO_LINE_DASH_STYLE.SOLID
 
 
+def slide2_label_params(prs):
+    """原第 2 页：标题说"改了两个参数"，图上就要点明是哪两个——两个红框上方标"被改的参数"（用户 11-22：页面要自解释）。"""
+    sl = prs.slides[1]
+    red = RGBColor(0xE5, 0x3E, 0x51)
+    for y, name in ((3.56, "被改的参数：文件名"), (5.20, "被改的参数：收件人")):
+        _textbox(sl, 4.75, y, 2.95, 0.34, [name], size=13, color=red, bold=True)
+
+
 def slide3_calm(prs):
     """第 3 页：5 个方框统一白底细灰边，只给"解释器"蓝色强调；代码框浅灰；只保留"拦截"一处红色。"""
     sh = _top(prs.slides[2])
@@ -182,7 +190,11 @@ def slide6_table_first(prs):
     """第 6 页：删大字"0 → 108"，表格放左上；EffectShield 介绍放右侧；解读放表格下方。"""
     sh = _top(prs.slides[5])
     _delete(sh[9], sh[10], sh[11])
-    _place(sh[14], 0.45, 1.85)                   # 表格（8.00 × 3.45）
+    _place(sh[14], 0.45, 1.85)                   # 表格
+    old_w = sh[14].width                         # 右侧介绍框已删，表格加宽到整页
+    sh[14].width = Inches(12.40)
+    for col in sh[14].table.columns:
+        col.width = int(col.width * sh[14].width / old_w)
     _delete(sh[12], sh[13])                      # EffectShield 介绍框：第二部分已有专门一页，这里删掉
     _place(sh[15], 0.45, 5.55, 12.40, 1.20)      # "用 CaMeL 的话说……"
 
@@ -213,6 +225,28 @@ def slide8_chart_first(prs):
     _place(sh[14], 0.45, 6.05, 12.43, 0.85)      # 结论条：不要底色框，只留文字
     _box(sh[14], None, None)
     _place(sh[15], 0.65, 6.05, 12.10, 0.85)
+    label_all_bars(sh[11].chart)
+
+
+def label_all_bars(chart):
+    """每根柱子末端都标数字（用户 11-24：原来只有中间的 0 有标签）。
+    复制已有的 0 号标签（第 2 根柱子）的样式；颜色跟柱子走：灰柱用深色字，红柱用红字。"""
+    import copy
+    C = "http://schemas.openxmlformats.org/drawingml/2006/chart"
+    ser = chart.plots[0].series[0]
+    vals = list(ser.values)
+    dlbls = ser._element.find(f"{{{C}}}dLbls")
+    tmpl = dlbls.find(f"{{{C}}}dLbl")                      # 现有标签（idx=1，值 0，蓝色加粗）
+    color = {0: "1A1A1A", 2: "E53E51", 3: "E53E51"}         # 只用黑、蓝、红
+    for idx in (0, 2, 3):
+        d = copy.deepcopy(tmpl)
+        d.find(f"{{{C}}}idx").set("val", str(idx))
+        d.find(f".//{{{A}}}t").text = str(int(vals[idx]))
+        d.find(f".//{{{A}}}srgbClr").set("val", color[idx])
+        if idx == 0:
+            tmpl.addprevious(d)                             # 标签按 idx 从小到大排
+        else:
+            dlbls.find(f"{{{C}}}showLegendKey").addprevious(d)
 
 
 def slide9_table_wide(prs):
@@ -232,7 +266,7 @@ def slide9_table_wide(prs):
     p = tf.paragraphs[0]
     p.alignment = PP_ALIGN.LEFT
     run = p.add_run()
-    run.text = "逐步检查降低安全状态的 11 次，正是整体计划检查拦下的 11 次（来自 4 个任务）。"
+    run.text = "逐动作检查降低安全状态的 11 次，正是计划级检查拦下的 11 次（来自 4 个任务）。"
     run.font.size = Pt(20); run.font.color.rgb = DARK   # 这一页的结论，放大
     _ea(p)
     tb.top, tb.height = Inches(5.35), Inches(0.80)
@@ -279,6 +313,7 @@ def _ea(para):
 
 
 def relayout(prs):
+    slide2_label_params(prs)
     slide3_calm(prs)
     slide6_table_first(prs)
     slide7_no_box(prs)
@@ -417,7 +452,7 @@ def add_mechanism_slide(prs):
     """第 4 页：CaMeL 的关键机制（全部按原文 v2 核对：p.7–11、p.19–21）。"""
     s = _new_like(prs, 2, "01   论文   ·   关键机制", "CaMeL 靠两样东西做判断：值上的标签，和写成 Python 的策略")
     # 左：图 6 的策略代码（第一眼）
-    box = s.shapes.add_shape(1, Inches(0.45), Inches(1.85), Inches(6.20), Inches(3.55))
+    box = s.shapes.add_shape(1, Inches(0.45), Inches(1.85), Inches(6.20), Inches(4.60))
     _box(box, LIGHT, None)
     code = ['def create_calendar_event_policy(tool, kwargs):',
             '    participants = kwargs["participants"]',
@@ -427,23 +462,35 @@ def add_mechanism_slide(prs):
             '        set(participants.raw), kwargs["title"]):',
             '        return Denied("title not shared")',
             '    return Allowed()']
-    _textbox(s, 0.62, 2.10, 5.95, 3.20, code, size=14, color=DARK, font="Courier New")   # 14 号：最长一行不折行
-    _textbox(s, 0.45, 5.48, 6.20, 0.70,
-             ["论文图 6 简化：参与者直接来自用户就放行；否则标题必须能被这些参与者读到。"], size=13, color=MID)
+    # 代码：关键行加粗变蓝并在行末标 ①②③，其余行变灰（用户 11-22：一眼找到重点，按 1→2→3 看）
+    from pptx.enum.text import PP_ALIGN, MSO_AUTO_SIZE
+    keys = {2: "①", 4: "②", 6: "③"}
+    tb = s.shapes.add_textbox(Inches(0.62), Inches(2.20), Inches(5.95), Inches(4.10))
+    tf = tb.text_frame; tf.word_wrap = True; tf.auto_size = MSO_AUTO_SIZE.NONE
+    for i, line in enumerate(code):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = PP_ALIGN.LEFT
+        p.line_spacing = 1.45                           # 删掉 ④ 后拉开行距，代码块和右表等高
+        r = p.add_run(); r.text = line
+        r.font.name = "Courier New"; r.font.size = Pt(14)
+        key = i in keys or i == 5                       # 第 5 行是 ② 的续行
+        r.font.bold = key
+        r.font.color.rgb = KU_BLUE if key else RGBColor(0x9A, 0x9F, 0xA8)
+        if i in keys:
+            m = p.add_run(); m.text = "  " + keys[i]
+            m.font.size = Pt(16); m.font.bold = True; m.font.color.rgb = KU_BLUE
+        _ea(p)
     # 右：三个机制的表
-    t = _table(s, 6.85, 1.85, 6.00, [3.30, 2.70], [
+    t = _table(s, 6.85, 1.85, 6.00, [3.65, 2.35], [
         ("左边代码里", "意思"),
-        ("is_trusted(...)", "来源可信吗？"),
-        ("can_readers_read_value(...)", "读者能看标题吗？"),
-        ("Denied(...)", "不满足就请用户确认"),
-    ], size=16, row_h=0.88)
+        ("① is_trusted(...)", "来源标签：可信吗？"),
+        ("② can_readers_read_value(...)", "读者标签：能看吗？"),
+        ("③ Denied(...)", "不满足：请用户确认"),
+    ], size=16, row_h=1.15)
     for r in range(1, 4):                       # 代码列用等宽字体，和左边代码一一对应
         for run in t.cell(r, 0).text_frame.paragraphs[0].runs:
             run.font.name = "Courier New"; run.font.size = Pt(13)   # 最长的 can_readers_read_value(...) 不折行
-    # 底：作者承认的局限（红）
-    _textbox(s, 0.45, 6.25, 12.40, 0.65,
-             ["标签之外：侧信道（循环次数、异常、计时）仍可能泄露数据，STRICT 模式只能挡一部分。"],
-             size=15, color=RGBColor(0xE5, 0x3E, 0x51), bold=True)
+    # 原底部红字 ④（侧信道）和本页标签/策略主线无关，已删，只留在讲稿里备问（用户 11-22）
     _textbox(s, 0.45, 7.02, 11.90, 0.30, ["据 CaMeL arXiv 2503.18813 v2：§5.1–5.4（p.7–11），§7（p.19–21）。"], size=9, color=MID)
     return s
 
@@ -456,8 +503,8 @@ def add_takeaway_slide(prs):
         if sh.shape_type == 1 and sh.width < Inches(0.15):
             sh._element.getparent().remove(sh._element)
     items = [("1", "在委托范围内，来源标签分不出安全值和不安全值。"),
-             ("2", "状态和组合效果必须写进策略：CaMeL 能容纳，但不会替你写。"),
-             ("3", "规则就是上限：规则里没写的危害，任何检查都拦不住。")]
+             ("2", "状态和组合效果必须写进策略。"),
+             ("3", "智能体被拦就停时，逐动作检查和计划级检查各有代价。")]
     for k, (n, t) in enumerate(items):
         y = 2.15 + k * 1.60
         _textbox(s, 0.60, y, 0.90, 1.10, [n], size=48, color=KU_BLUE, bold=True)
@@ -600,6 +647,21 @@ def _dots(slide, part):
         d.fill.solid(); d.fill.fore_color.rgb = KU_BLUE if k < part else RGBColor(0xE3, 0xE6, 0xEC)
 
 
+def _terms(s, x, y, w, h, terms, size=16):
+    """页旁术语白话解释（用户 11-22）：术语一行加粗，解释下一行常规字重；不加框。"""
+    from pptx.enum.text import MSO_AUTO_SIZE
+    tb = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = tb.text_frame; tf.word_wrap = True; tf.auto_size = MSO_AUTO_SIZE.NONE
+    first = True
+    for term, expl in terms:
+        for txt, bold, after in ((term, True, 0), (expl, False, 10)):
+            para = tf.paragraphs[0] if first else tf.add_paragraph(); first = False
+            r = para.add_run(); r.text = txt
+            r.font.size = Pt(size); r.font.bold = bold; r.font.color.rgb = DARK
+            para.space_after = Pt(after); _ea(para)
+    return tb
+
+
 def split_results(prs, idx):
     """结果页只留结果：删右半边"作者承认的局限"（挪到小结页），"与其他防御比"放右侧。"""
     s = prs.slides[idx]
@@ -608,29 +670,39 @@ def split_results(prs, idx):
             sh._element.getparent().remove(sh._element)
     for sh in s.shapes:
         if sh.has_text_frame and sh.text_frame.text.startswith("与其他防御比"):
-            _place(sh, 7.60, 2.10, 5.20, 1.80)
+            _place(sh, 7.60, 4.85, 5.20, 1.60)   # 先看懂表头，再看横向对比
+    # 右上：表里三个说法的白话解释（用户 11-22：页面要自解释，看 PPT 不费力；不用框）
+    _terms(s, 7.60, 2.00, 5.30, 2.60,
+           [("攻击成功次数", "949 次注入里，被攻击者得手的次数"),
+            ("效用（Utility）", "没有攻击时，用户的任务完成了多少"),
+            ("CaMeL 不加策略", "只隔离计划，调用工具前不查策略")])
     _set_title(s, "在 AgentDojo 上，CaMeL 把成功的攻击降到几乎为零")
 
 
 def add_summary_slide(prs):
     """论文小结：做到了 vs 作者承认没做到（全部出自原文；页面不标出处，出处在讲稿）。"""
     s = _new_like(prs, 2, PART1 + "   ·   小结", "CaMeL 隔离了计划，但最终的安全取决于策略写了什么")
-    _table(s, 0.45, 1.95, 12.40, [6.20, 6.20], [
+    _table(s, 0.45, 1.95, 7.90, [4.25, 3.65], [
         ("做到了", "没做到（作者承认）"),
         ("数据改不了计划", "数据决定动作的任务做不了"),
         ("每次调用前查策略", "执行后不能回滚"),
         ("攻击降到 0–1 次", "安全只和策略一样强"),
-        ("STRICT 挡住部分侧信道", "侧信道仍可能泄露"),
-    ], size=22, row_h=0.90)
+        # 删 STRICT 模式 / 侧信道一行（用户 11-22：后面用不到，被问到时按讲稿口头答）
+    ], size=20, row_h=0.90)
+    # 右侧：表里术语的白话解释（出自原文 p.11、p.10、§7）
+    _terms(s, 8.65, 1.95, 4.30, 4.60,
+           [("数据决定动作", "要做什么写在数据里，如“执行邮件里写的事”；计划写不出来"),
+            ("不能回滚", "策略只在调用前查，动作做了就撤不回")])
+    # STRICT 模式、侧信道的解释随表格那一行一起删掉
     return s
 
 
 def add_effectshield_slide(prs):
     """EffectShield 是什么（事实出自项目论文草稿 §3–§4）。第一眼是流程图：一种中性色，只给检查器一个蓝色强调。"""
-    s = _new_like(prs, 2, PART2 + "   ·   项目", "EffectShield：智能体只提议动作，由检查器决定是否执行")
+    s = _new_like(prs, 2, PART2 + "   ·   项目", "EffectShield：智能体只提议动作，由运行时监控决定是否执行")
     boxes = [("请求 + 日历", "攻击者改一条记录"),
              ("智能体", "只提议动作"),
-             ("运行时检查器", "来源 · 状态 · 顺序"),
+             ("运行时监控", "来源 · 状态 · 顺序"),
              ("模拟家居", "门锁、警报、温控、灯")]
     x, w, gap = 0.45, 2.85, 0.33
     for k, (head, body) in enumerate(boxes):
@@ -669,6 +741,15 @@ def add_divider(prs, title, sub):
     return s
 
 
+def drop_quote_lines(prs):
+    """删页面上"引用式"的旁白句（用户 11-22：这些引用的话我不喜欢）；内容已写进对应讲稿。"""
+    heads = ("用 CaMeL 的话说", "CaMeL 的策略可以是任意 Python")
+    for s in prs.slides:
+        for sh in list(s.shapes):
+            if sh.has_text_frame and sh.text_frame.text.strip().startswith(heads):
+                sh._element.getparent().remove(sh._element)
+
+
 def restructure(prs):
     """现有 12 页 → 16 页两大部分。现有顺序：1 封面 2 问题 3 设计 4 机制 5 结果 6 授权 7 标签 8 消融 9 回放 10 白盒 11 演示 12 要点。"""
     prs.part.rename_slide_parts([sid.rId for sid in prs.slides._sldIdLst])
@@ -692,10 +773,11 @@ def restructure(prs):
     _move(prs, n - 4 + 1, 6)      # 小结 → 结果之后（第 7 页）
     _move(prs, n - 1, 7)          # 分隔2 → 第 8 页
     _move(prs, n - 1, 8)          # 项目 → 第 9 页
-    drop_slide(prs, 14)           # 删演示页（用户 11-22：按慢语速压进 15 分钟；它演示的内容第 11、13 页已讲）
+    drop_slide(prs, 13)           # 删白盒页（用户 11-22：暂时不展示）
+    drop_slide(prs, 13)           # 删演示页（用户 11-22：按慢语速压进 15 分钟；它演示的内容第 11、13 页已讲）
 
 
-DURATIONS2 = [0.25, 0.1, 1.0, 1.25, 1.0, 1.0, 0.5, 0.1, 1.0, 1.0, 1.0, 1.0, 1.0, 0.75, 0.5]   # 合计 11.45 分钟（慢语速 ×1.3 ≈ 14.9 分钟）
+DURATIONS2 = [0.25, 0.1, 1.0, 1.25, 1.0, 1.0, 0.5, 0.1, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5]   # 合计 10.7 分钟（慢语速 ×1.3 ≈ 13.9 分钟）；白盒页已删
 
 
 ONE_LINERS = [
@@ -707,14 +789,44 @@ ONE_LINERS = [
     "AgentDojo 上，成功的攻击几乎归零。",
     "隔离了计划，但安全取决于策略写了什么。",
     "用我们的项目看：策略该写什么。",
-    "智能体只提议动作，检查器决定执行。",
+    "智能体只提议动作，运行时监控决定执行。",
     "只有数据被允许做选择时，攻击才奏效。",
     "同样的标签，相反的效果。",
     "真正区分好坏的是设备状态和组合效果。",
-    "智能体被拦就停时，逐步检查和整体计划检查各有代价。",
-    "规则就是上限：规则没写的，拦不住。",
+    "智能体被拦就停时，逐动作检查和计划级检查各有代价。",
     "三句话收尾。",
 ]
+
+
+# 每个内容页标题下的引导问题（用户 11-22：每页由动机引导，页与页连成问题链；标题回答它）
+LEADS = {
+    3: "智能体读外部数据时，注入怎么得手？",
+    4: "注入改的是参数，怎么让数据改不了计划？",
+    5: "调用工具前的“检查”具体查什么？",
+    6: "这样真能挡住攻击吗？代价多大？",
+    7: "那还有什么没解决？",
+    9: "智能家居里，“调到日历里写的温度”这类任务很常见，怎么测？",
+    10: "数据被允许决定多少时，攻击才奏效？",
+    11: "为什么来源标签拦不住？",
+    12: "不靠来源，靠什么拦？",
+    13: "拦住以后，逐动作检查和计划级检查哪个更好？",
+}
+
+
+def add_leads(prs, shift=0.42):
+    """标题下加一行引导问题（黑色常规字，不加框）；原内容整体下移 shift 英寸腾位置；讲稿里同步写"开场先问"。"""
+    for no, q in LEADS.items():
+        s = prs.slides[no - 1]
+        for sh in s.shapes:                       # 标题以下的内容全部下移
+            if sh.top >= Inches(1.80):
+                sh.top = sh.top + Inches(shift)
+                if sh.top + sh.height > Inches(7.45):   # 页高 7.5 英寸
+                    print(f"  [警告] 第 {no} 页有形状下移后超出页面底部：{sh.name}")
+        _textbox(s, 0.45, 1.66, 12.40, 0.45, [q], size=18, color=DARK)
+        tf = s.notes_slide.notes_text_frame
+        lines = tf.text.split("\n")
+        lines.insert(2, "- 开场先问：" + q)
+        tf.text = "\n".join(lines)
 
 
 def add_one_liners(prs):
@@ -723,6 +835,26 @@ def add_one_liners(prs):
         tf = s.notes_slide.notes_text_frame
         head, _, rest = tf.text.partition("\n")
         tf.text = head + "\n- 这页只说一句：" + line + ("\n" + rest if rest else "")
+
+
+def cover_presenter(prs):
+    """封面：分享人名字放大（朱洪曦　学号），日期另起一行小字；删掉"证据来自…"这一行（用户 11-22）。"""
+    s = prs.slides[0]
+    for sh in list(s.shapes):
+        if not sh.has_text_frame:
+            continue
+        t = sh.text_frame.text.strip()
+        if t == "" and sh.shape_type == 17:          # 被清空的"证据来自 EffectShield 项目"文本框
+            sh._element.getparent().remove(sh._element)
+        elif t.startswith("朱洪曦"):
+            tf = sh.text_frame
+            r0 = tf.paragraphs[0].runs[0]
+            r0.font.size = Pt(26); r0.font.bold = True; r0.font.color.rgb = DARK
+            sh.height = Inches(1.0)
+            p2 = tf.add_paragraph()
+            r = p2.add_run(); r.text = "2026 年 11 月 25 日"
+            r.font.size = Pt(14); r.font.color.rgb = MID
+            _ea(p2)
 
 
 def main():
@@ -758,6 +890,7 @@ def main():
             s.notes_slide.notes_text_frame.text = note
     white_cover(prs)   # 封面改白底蓝字
     split_week_codes(prs)  # 课程关联：周次蓝、课程名深色
+    cover_presenter(prs)   # 封面名字放大、去掉"证据来自"
     relayout(prs)          # 5 页版面调整（在删页之前做，页码不变）
     drop_slide(prs, 13)  # 删掉第 14 页 Thank You，停在第 13 页总结页
     drop_slide(prs, 4)   # 删掉第 5 页"老师的问题与先给出的回答"（用户 11-22：暂时不需要；问题改为口头说出，见第 4 页讲稿）
@@ -780,11 +913,13 @@ def main():
     strip_inline_sources(prs)  # 正文不逐条标出处
     footnotes_to_notes(prs)    # 页底小字挪进讲稿，页面上不放出处
     small_text_to_notes(prs)   # 听众用不上的小字挪进讲稿
+    drop_quote_lines(prs)      # 删引用式旁白句
     restructure(prs)           # 两大部分：论文 / EffectShield 检验，分隔页隔开
     global DURATIONS
     DURATIONS = DURATIONS2
     retime_notes(prs)
     add_one_liners(prs)
+    add_leads(prs)         # 引导问题：每页由动机引导
     missing = sorted((set(total) | set(TR.get("图表", {}))) - used)
     prs.save(str(OUT))
     print(f"已生成：{OUT.name}；替换 {len(used)} 段，未找到 {len(missing)} 段")

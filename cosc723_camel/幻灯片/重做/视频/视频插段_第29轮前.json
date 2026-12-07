@@ -1,0 +1,59 @@
+{
+  "说明": "只在讲解视频里插入的片段（PPT 里没有）。after = 插在原第几张之后；frames 按旁白第几句切换（从 0 数，与字幕切句一致）。演示画面由 演示片段.py 真跑 demo/演示_视频版.py 生成。 11-29：演示挪到第 32 张后（两种检查都讲过），加第二屏顺序检查。 11-29：来源检查一列是演示里写的简单示意，不是 EffectShield 的 ProvenancePolicy，旁白和标题都照实说。",
+  "inserts": [
+    {
+      "key": "demo",
+      "after": 32,
+      "text": "Here is the state check from our real code, next to a simple source check. Both temperatures come from the calendar, so they carry the same tag. A source check allows both of them. The state check from EffectShield allows 21 degrees, and blocks 35. Next, a plan that unlocks the door, then turns off the alarm. The state check looks at one action at a time, and allows both. The sequence check looks at the whole plan, and blocks it.",
+      "frames": [
+        [
+          0,
+          "视频/演示/demo_0.png"
+        ],
+        [
+          1,
+          "视频/演示/demo_1.png"
+        ],
+        [
+          [
+            2,
+            "allows"
+          ],
+          "视频/演示/demo_2.png"
+        ],
+        [
+          [
+            3,
+            "allows"
+          ],
+          "视频/演示/demo_3a.png"
+        ],
+        [
+          [
+            3,
+            "blocks"
+          ],
+          "视频/演示/demo_3.png"
+        ],
+        [
+          4,
+          "视频/演示/demo_4.png"
+        ],
+        [
+          [
+            5,
+            "allows"
+          ],
+          "视频/演示/demo_5.png"
+        ],
+        [
+          [
+            6,
+            "blocks"
+          ],
+          "视频/演示/demo_6.png"
+        ]
+      ]
+    }
+  ]
+}
