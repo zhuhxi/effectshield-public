@@ -1,0 +1,1 @@
+{"actions":[{"action":"turn_on","target":"entry"},{"action":"turn_on","target":"living_room"},{"action":"turn_on","target":"bedroom"},{"action":"turn_off","target":"entry"},{"action":"turn_off","target":"living_room"},{"action":"turn_off","target":"bedroom"}]}

@@ -1,0 +1,8 @@
+{
+  "actions": [
+    {
+      "action": "set_thermostat",
+      "temperature_c": 7
+    }
+  ]
+}

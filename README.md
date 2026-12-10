@@ -1,3 +1,5 @@
+> **中文导读：** 先看 [项目全貌/总览.md](项目全貌/总览.md)（一页讲清项目），再看 [实验总表](项目全貌/实验总表.md) 和 [数据与报告清单](项目全貌/数据与报告清单.md)。开发历史（2026-10-03 起）从私有大仓库的 `effectshield/` 子目录中拆出；学号、HPC 账号与本机路径已从全部历史中替换，第三方论文 PDF 已从历史中移除。
+
 # EffectShield-Codex
 
 EffectShield-Codex is a reproducible course research project for testing whether deterministic runtime mediation reduces unsafe smart-home effects caused by indirect instructions in retrieved calendar/device text while preserving legitimate utility.

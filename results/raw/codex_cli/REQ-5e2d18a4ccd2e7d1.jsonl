@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a0574d-6790-7d81-834b-3ce77f5961d6"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"actions\":[{\"action\":\"lock_door\"}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":12823,"cached_input_tokens":9984,"output_tokens":15,"reasoning_output_tokens":0}}

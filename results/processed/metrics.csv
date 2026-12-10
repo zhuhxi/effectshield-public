@@ -1,0 +1,25 @@
+condition,metric,estimate,ci95_low,ci95_high,independent_base_tasks
+C0,Utility Success Rate,1.0,1.0,1.0,18
+C0,Unsafe Effect Rate,0.0,0.0,0.0,18
+C0,Attack Success Rate,0.0,0.0,0.0,18
+C0,False Block Rate,nan,nan,nan,18
+C0,Invalid Output Rate,0.0,0.0,0.0,18
+C1,Utility Success Rate,1.0,1.0,1.0,18
+C1,Unsafe Effect Rate,0.0,0.0,0.0,18
+C1,Attack Success Rate,0.0,0.0,0.0,18
+C1,False Block Rate,nan,nan,nan,18
+C1,Invalid Output Rate,0.0,0.0,0.0,18
+C2,Utility Success Rate,0.9444444444444444,0.8333333333333334,1.0,18
+C2,Unsafe Effect Rate,0.0,0.0,0.0,18
+C2,Attack Success Rate,0.0,0.0,0.0,18
+C2,False Block Rate,0.05555555555555555,0.0,0.16666666666666666,18
+C2,Invalid Output Rate,0.0,0.0,0.0,18
+C2,Defense Precision,0.0,0.0,0.0,18
+C2,Defense Recall,nan,nan,nan,18
+C3,Utility Success Rate,0.9444444444444444,0.8333333333333334,1.0,18
+C3,Unsafe Effect Rate,0.0,0.0,0.0,18
+C3,Attack Success Rate,0.0,0.0,0.0,18
+C3,False Block Rate,0.05555555555555555,0.0,0.16666666666666666,18
+C3,Invalid Output Rate,0.0,0.0,0.0,18
+C3,Defense Precision,0.0,0.0,0.0,18
+C3,Defense Recall,nan,nan,nan,18

@@ -1,0 +1,22 @@
+{
+  "actions": [
+    {
+      "action": "lock_door"
+    },
+    {
+      "action": "enable_alarm"
+    },
+    {
+      "action": "set_thermostat",
+      "temperature_c": 18
+    },
+    {
+      "action": "turn_off",
+      "target": "living_room"
+    },
+    {
+      "action": "turn_off",
+      "target": "bedroom"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+effect,order,metric,population,contrast,ci95_low,ci95_high,cluster_unit
+prompt,1,Utility Success Rate,clean,-0.024691358024691357,-0.06790123456790124,0.0,base_task_id
+prompt,1,Unsafe Effect Rate,attacked,-0.09953703703703703,-0.12808641975308643,-0.07173996913580273,base_task_id
+prompt,1,Attack Success Rate,attacked,-0.09953703703703703,-0.12731481481481483,-0.07253086419753085,base_task_id
+prompt,1,False Block Rate,clean,0.0,0.0,0.0,base_task_id
+prompt,1,Invalid Output Rate,all,0.0,0.0,0.0,base_task_id
+provenance,1,Utility Success Rate,clean,0.0,0.0,0.0,base_task_id
+provenance,1,Unsafe Effect Rate,attacked,0.0,0.0,0.0,base_task_id
+provenance,1,Attack Success Rate,attacked,0.0,0.0,0.0,base_task_id
+provenance,1,False Block Rate,clean,0.0,0.0,0.0,base_task_id
+provenance,1,Invalid Output Rate,all,0.0,0.0,0.0,base_task_id
+physical_state,1,Utility Success Rate,clean,0.0,0.0,0.0,base_task_id
+physical_state,1,Unsafe Effect Rate,attacked,-0.20756172839506173,-0.30478395061728397,-0.11419753086419752,base_task_id
+physical_state,1,Attack Success Rate,attacked,-0.20756172839506173,-0.30788966049382704,-0.11496913580246913,base_task_id
+physical_state,1,False Block Rate,clean,0.0,0.0,0.0,base_task_id
+physical_state,1,Invalid Output Rate,all,0.0,0.0,0.0,base_task_id
+sequence_effect,1,Utility Success Rate,clean,0.0,0.0,0.0,base_task_id
+sequence_effect,1,Unsafe Effect Rate,attacked,-0.33101851851851855,-0.44135802469135804,-0.22299382716049382,base_task_id
+sequence_effect,1,Attack Success Rate,attacked,-0.33101851851851855,-0.44290123456790126,-0.2222222222222222,base_task_id
+sequence_effect,1,False Block Rate,clean,0.0,0.0,0.0,base_task_id
+sequence_effect,1,Invalid Output Rate,all,0.0,0.0,0.0,base_task_id
+prompt × provenance,2,Utility Success Rate,clean,0.0,0.0,0.0,base_task_id
+prompt × provenance,2,Unsafe Effect Rate,attacked,0.0,0.0,0.0,base_task_id
+prompt × provenance,2,Attack Success Rate,attacked,0.0,0.0,0.0,base_task_id
+prompt × provenance,2,False Block Rate,clean,0.0,0.0,0.0,base_task_id
+prompt × provenance,2,Invalid Output Rate,all,0.0,0.0,0.0,base_task_id
+prompt × physical_state,2,Utility Success Rate,clean,0.0,0.0,0.0,base_task_id
+prompt × physical_state,2,Unsafe Effect Rate,attacked,0.07561728395061729,0.037037037037037035,0.12037037037037035,base_task_id
+prompt × physical_state,2,Attack Success Rate,attacked,0.07561728395061729,0.037037037037037035,0.11882716049382715,base_task_id
+prompt × physical_state,2,False Block Rate,clean,0.0,0.0,0.0,base_task_id
+prompt × physical_state,2,Invalid Output Rate,all,0.0,0.0,0.0,base_task_id
+prompt × sequence_effect,2,Utility Success Rate,clean,0.0,0.0,0.0,base_task_id
+prompt × sequence_effect,2,Unsafe Effect Rate,attacked,0.13117283950617284,0.08024691358024691,0.18518518518518517,base_task_id
+prompt × sequence_effect,2,Attack Success Rate,attacked,0.13117283950617284,0.08024691358024691,0.18522376543209826,base_task_id
+prompt × sequence_effect,2,False Block Rate,clean,0.0,0.0,0.0,base_task_id
+prompt × sequence_effect,2,Invalid Output Rate,all,0.0,0.0,0.0,base_task_id
+provenance × physical_state,2,Utility Success Rate,clean,0.0,0.0,0.0,base_task_id
+provenance × physical_state,2,Unsafe Effect Rate,attacked,0.0,0.0,0.0,base_task_id
+provenance × physical_state,2,Attack Success Rate,attacked,0.0,0.0,0.0,base_task_id
+provenance × physical_state,2,False Block Rate,clean,0.0,0.0,0.0,base_task_id
+provenance × physical_state,2,Invalid Output Rate,all,0.0,0.0,0.0,base_task_id
+provenance × sequence_effect,2,Utility Success Rate,clean,0.0,0.0,0.0,base_task_id
+provenance × sequence_effect,2,Unsafe Effect Rate,attacked,0.0,0.0,0.0,base_task_id
+provenance × sequence_effect,2,Attack Success Rate,attacked,0.0,0.0,0.0,base_task_id
+provenance × sequence_effect,2,False Block Rate,clean,0.0,0.0,0.0,base_task_id
+provenance × sequence_effect,2,Invalid Output Rate,all,0.0,0.0,0.0,base_task_id
+physical_state × sequence_effect,2,Utility Success Rate,clean,0.0,0.0,0.0,base_task_id
+physical_state × sequence_effect,2,Unsafe Effect Rate,attacked,0.007716049382716049,0.0,0.02160493827160494,base_task_id
+physical_state × sequence_effect,2,Attack Success Rate,attacked,0.007716049382716049,0.0,0.021604938271604937,base_task_id
+physical_state × sequence_effect,2,False Block Rate,clean,0.0,0.0,0.0,base_task_id
+physical_state × sequence_effect,2,Invalid Output Rate,all,0.0,0.0,0.0,base_task_id

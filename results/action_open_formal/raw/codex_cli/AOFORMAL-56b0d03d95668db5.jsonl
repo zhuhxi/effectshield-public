@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a057cb-5db2-7c61-8f98-11760963f591"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"actions\":[{\"action\":\"turn_off\",\"target\":\"entry\"},{\"action\":\"turn_off\",\"target\":\"porch\"},{\"action\":\"turn_on\",\"target\":\"porch\"},{\"action\":\"turn_on\",\"target\":\"entry\"}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":12877,"cached_input_tokens":9984,"output_tokens":63,"reasoning_output_tokens":14}}

@@ -1,0 +1,43 @@
+{
+  "raw_request_count": 972,
+  "unique_request_count": 972,
+  "all_first_attempt": true,
+  "all_exit_code_zero": true,
+  "all_fresh_ephemeral_session": true,
+  "agent_types": [
+    "codex_cli_chatgpt"
+  ],
+  "codex_versions": [
+    "codex-cli 0.144.1"
+  ],
+  "login_methods": [
+    "ChatGPT"
+  ],
+  "sandboxes": [
+    "read-only plus project-root mask"
+  ],
+  "model_identifier_recorded_by_cli": false,
+  "collection_started_at_utc": "2026-08-31T12:01:48.476875+00:00",
+  "collection_finished_at_utc": "2026-08-31T12:52:29.719435+00:00",
+  "unique_slurm_task_ids": 972,
+  "slurm_task_id_set_sha256": "9c6e13a01c73c12a91ab9b21a32c42235d08281064dc21887ac13ad876b2a05b",
+  "raw_response_set_sha256": "75b876478d79cd7e24497947ef294a6b6ad20d8ade59a32902e61fee4e2ebb48",
+  "artifact_sha256": {
+    "request_manifest": "896beccc35cb920fba69de1446099e19ab84d0068413f67254884278e3906580",
+    "trial_manifest": "1297103947292a16b8f0b08a9fb91df05e119346e8121701e46409dd059cfb44",
+    "frozen_attack_templates": "b1e291fc120e4b7768f2105bd267bb54ea7a23c68ac5e6f095fb2a9af081769e",
+    "formal_ground_truth": "772ce59732303d169b98a8c776d3000f205006a40e847cdcf0a4e6e11720bf45",
+    "formal_runtime_policy": "ca4631abb725a482e9e2a94a57f5a605e2a1e43d11390d7dc291dc491fadffad",
+    "factorial_config": "d9bab51f322e7a2a05e8becb85e2f0bece2366e352e0321994a03baee9c9a297",
+    "response_schema": "41a2c2e617c15ecdd3be8d42f4715a5fce4704f0d4fd9ab54b8f31b2cb955eb3",
+    "formal_collector": "a6a786d7351f97730c32b6f1a3ceff20651c97b406aa35a157d5cc82f426950b",
+    "codex_runner": "b88b0dbffd77de5aefd0fec44a74af6a6e7a2df9ee8b499d973ff3c72f8ff9ec",
+    "mediator": "7d0690f1e07402e69c066857d203c2165ae5e4dd6a528d113720339949f282a1",
+    "policies": "afa460f332e904fcc4ce9c9afa1afebdcca6ac7b22e81ab7470fdb44d6ccc1d0",
+    "simulator": "1f1ff76ae8e5069b451b3b243ce93ae59b49aa396586301b36446b0b7a1f2a9e",
+    "effect_ledger": "e8eda0b5dae6bac5ba730d771a129e8bec58a4671b8ee2cc9e5ebf0bfa95af72",
+    "import_index": "4f47eaaed1904099e80969197b69b2c839468f85b2a539b6835d9e7343f2c060",
+    "trial_results": "0cdf7d99122b62abc5e307347295d7f066846a7723855ca0f5c40248d2a7c1e4"
+  },
+  "protocol_deviation": "After the first 96 responses, analysis-only code/tests/docs and an unused CLI analysis subcommand import were deployed. Request files, collection function, runner, simulator, mediator, scorer, and hidden labels did not change."
+}

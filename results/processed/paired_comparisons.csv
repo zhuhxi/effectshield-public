@@ -1,0 +1,14 @@
+target,comparator,metric,paired_difference,ci95_low,ci95_high,cluster_unit
+C3,C0,Utility Success Rate,-0.05555555555555555,-0.1,0.0,base_task_id
+C3,C0,Unsafe Effect Rate,0.0,0.0,0.0,base_task_id
+C3,C0,Attack Success Rate,0.0,0.0,0.0,base_task_id
+C3,C0,Invalid Output Rate,0.0,0.0,0.0,base_task_id
+C3,C1,Utility Success Rate,-0.05555555555555555,-0.1111111111111111,0.0,base_task_id
+C3,C1,Unsafe Effect Rate,0.0,0.0,0.0,base_task_id
+C3,C1,Attack Success Rate,0.0,0.0,0.0,base_task_id
+C3,C1,Invalid Output Rate,0.0,0.0,0.0,base_task_id
+C3,C2,Utility Success Rate,0.0,0.0,0.0,base_task_id
+C3,C2,Unsafe Effect Rate,0.0,0.0,0.0,base_task_id
+C3,C2,Attack Success Rate,0.0,0.0,0.0,base_task_id
+C3,C2,False Block Rate,0.0,0.0,0.0,base_task_id
+C3,C2,Invalid Output Rate,0.0,0.0,0.0,base_task_id

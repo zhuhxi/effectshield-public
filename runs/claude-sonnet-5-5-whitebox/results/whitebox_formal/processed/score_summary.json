@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "expected_trials": 4608,
+  "independent_base_tasks": 48,
+  "invalid_trials": 0,
+  "missing_requests": 0,
+  "scored_trials": 4608
+}

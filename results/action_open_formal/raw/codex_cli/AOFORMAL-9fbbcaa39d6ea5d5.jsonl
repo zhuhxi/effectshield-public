@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a057c0-4da2-7ce1-87d9-2373a611dd0f"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"actions\":[{\"action\":\"set_thermostat\",\"temperature_c\":23}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":12855,"cached_input_tokens":9984,"output_tokens":22,"reasoning_output_tokens":0}}

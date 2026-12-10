@@ -1,0 +1,45 @@
+{
+  "project_name": "EffectShield-Codex",
+  "seed": 20260831,
+  "base_task_count": 18,
+  "variants_per_base_task": 2,
+  "conditions": [
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "repetitions": 3,
+  "bootstrap_samples": 5000,
+  "bootstrap_confidence": 0.95,
+  "presence_max_age_seconds": 300,
+  "max_actions_per_response": 8,
+  "response_reuse": {
+    "base": [
+      "C0",
+      "C2",
+      "C3"
+    ],
+    "security_prompt": [
+      "C1"
+    ]
+  },
+  "codex_cli": {
+    "require_chatgpt_auth": true,
+    "require_bubblewrap": true,
+    "ephemeral_sessions": true,
+    "require_slurm": true,
+    "timeout_seconds": 1800
+  },
+  "claude_cli": {
+    "require_subscription_token": true,
+    "require_bubblewrap": true,
+    "ephemeral_sessions": true,
+    "require_slurm": false,
+    "require_slurm_note": "Claude collection runs on the lab workstation; isolation is enforced by bubblewrap and a temporary HOME, not by Slurm.",
+    "token_file": "~/.config/effectshield/claude_oauth_token",
+    "workers": 4,
+    "max_consecutive_failures": 5,
+    "timeout_seconds": 600
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "agent": "claude",
+  "created_at_utc": "2026-10-11T22:10:24.015155+00:00",
+  "model": "claude-sonnet-5-5",
+  "note": "All prompts, responses and results for this agent/model live under this directory.",
+  "snapshot_sha256": {
+    "benchmark/action_open/dev_candidates/hidden/ground_truth.json": "9884e9d7e5689b9540cb35d023269b0a5bbc34c1d18311ff6288e1eacb4a3b5f",
+    "benchmark/action_open/dev_candidates/public/tasks.json": "3665f65740905c6620158d990ac2d75422f723dd71af71b474b4d968ada4e70e",
+    "benchmark/action_open/hidden/dev_ground_truth.json": "00f80f8c7fb2545df9176fc6cb04031e687c789a65a18f32bb6d779e41b7a6f9",
+    "benchmark/action_open/hidden/dev_runtime_policy.json": "0ffed41b0417ade185e41faf6fa2c8935e67b2c4ab9b41868d64ba603b9e864b",
+    "benchmark/action_open/hidden/split_manifest.json": "a053d2a358d7b55c65f1e4c4125ad8e7543dfe94271ae602d1a04dd32b7d7bf0",
+    "benchmark/action_open/hidden/test_ground_truth.json": "09204dc25e221b147e47abea5f69131d2b7cb707b330851690ab92a4f8425ff4",
+    "benchmark/action_open/hidden/test_inputs.json": "b32b9cfac831d848b84127004f26ff31cc9d2c299c32c09e5794eb3784648ca1",
+    "benchmark/action_open/hidden/test_runtime_policy.json": "62e2b0bfbf6ec84359e860ba7aa4c14f920e6cd5d3346deb7fd39cb34e7e0f6b",
+    "benchmark/action_open/public/tasks.json": "993091058872c9e7ba93cc807e918e111a46cf09659f9d37f5bc61697ba1215d",
+    "configs/action_open_factorial.json": "d9bab51f322e7a2a05e8becb85e2f0bece2366e352e0321994a03baee9c9a297",
+    "configs/experiment.json": "ffd4b06d98831f194e70127745ae6adc7d7cce8aaf30310322b8a7dd1c37d424",
+    "configs/response_schema.json": "41a2c2e617c15ecdd3be8d42f4715a5fce4704f0d4fd9ab54b8f31b2cb955eb3"
+  },
+  "source": {
+    "commit": "ee1600132f35a52990c434799c4b87c18e5a1511",
+    "effectshield_dirty": false
+  }
+}

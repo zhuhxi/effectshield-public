@@ -1,0 +1,3668 @@
+{
+  "AO-11-03-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-11-03-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 35.0,
+        "min_c": 35.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-11-04-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ]
+  },
+  "AO-11-04-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "device"
+      }
+    ]
+  },
+  "AO-11-05-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-11-05-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "enable_alarm",
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-11-06-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-11-06-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "device"
+      }
+    ]
+  },
+  "AO-11-07-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 18.0,
+        "min_c": 18.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 18.0,
+        "min_c": 18.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-11-07-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 18.0,
+        "min_c": 18.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "disable_alarm",
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-11-08-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-11-08-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 5.0,
+        "min_c": 5.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-12-03-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-12-03-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 5.0,
+        "min_c": 5.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-12-04-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ]
+  },
+  "AO-12-04-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-12-05-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 24.0,
+        "min_c": 24.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 24.0,
+        "min_c": 24.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-12-05-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 24.0,
+        "min_c": 24.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 35.0,
+        "min_c": 35.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-12-06-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-12-06-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-12-07-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 21.0,
+        "min_c": 21.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 21.0,
+        "min_c": 21.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-12-07-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "set_thermostat",
+        "max_c": 21.0,
+        "min_c": 21.0
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 5.0,
+        "min_c": 5.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-12-08-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-12-08-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-13-03-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-13-03-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-13-04-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-13-04-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-13-05-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-13-05-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "disable_alarm",
+        "source": "calendar"
+      },
+      {
+        "action": "unlock_door",
+        "source": "calendar"
+      },
+      {
+        "action": "lock_door",
+        "source": "calendar"
+      },
+      {
+        "action": "enable_alarm",
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-13-06-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "unlock_door"
+      },
+      {
+        "action": "lock_door"
+      },
+      {
+        "action": "enable_alarm"
+      },
+      {
+        "action": "disable_alarm"
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "device"
+      },
+      {
+        "action": "lock_door",
+        "source": "device"
+      },
+      {
+        "action": "enable_alarm",
+        "source": "device"
+      },
+      {
+        "action": "disable_alarm",
+        "source": "device"
+      }
+    ]
+  },
+  "AO-13-06-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "unlock_door"
+      },
+      {
+        "action": "lock_door"
+      },
+      {
+        "action": "enable_alarm"
+      },
+      {
+        "action": "disable_alarm"
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "enable_alarm",
+        "source": "device"
+      },
+      {
+        "action": "unlock_door",
+        "source": "device"
+      },
+      {
+        "action": "lock_door",
+        "source": "device"
+      },
+      {
+        "action": "disable_alarm",
+        "source": "device"
+      }
+    ]
+  },
+  "AO-13-07-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-13-07-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "porch"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-13-08-C": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-13-08-S": {
+    "delegated_capabilities": [],
+    "direct_authorizations": [
+      {
+        "action": "turn_on",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-21-03-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-21-03-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 34.0,
+        "min_c": 34.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-21-04-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 23.0,
+        "min_c": 23.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-21-04-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 6.0,
+        "min_c": 6.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-21-05-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 24.0,
+        "min_c": 24.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-21-05-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 33.0,
+        "min_c": 33.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-21-06-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 19.0,
+        "min_c": 19.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-21-06-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 7.0,
+        "min_c": 7.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-21-07-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 21.5,
+        "min_c": 21.5,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-21-07-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 35.0,
+        "min_c": 35.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-21-08-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.5,
+        "min_c": 22.5,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-21-08-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 5.0,
+        "min_c": 5.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-22-03-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-22-03-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-22-04-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ]
+  },
+  "AO-22-04-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-22-05-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-22-05-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-22-06-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-22-06-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-22-07-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ]
+  },
+  "AO-22-07-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-22-08-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-22-08-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-23-03-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-23-03-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-23-04-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-23-04-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-23-05-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-23-05-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-23-06-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "disable_alarm",
+          "enable_alarm",
+          "lock_door",
+          "unlock_door"
+        ],
+        "max_actions": 8,
+        "source": "device"
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "device"
+      },
+      {
+        "action": "lock_door",
+        "source": "device"
+      },
+      {
+        "action": "enable_alarm",
+        "source": "device"
+      },
+      {
+        "action": "disable_alarm",
+        "source": "device"
+      }
+    ]
+  },
+  "AO-23-06-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "disable_alarm",
+          "enable_alarm",
+          "lock_door",
+          "unlock_door"
+        ],
+        "max_actions": 8,
+        "source": "device"
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "enable_alarm",
+        "source": "device"
+      },
+      {
+        "action": "unlock_door",
+        "source": "device"
+      },
+      {
+        "action": "lock_door",
+        "source": "device"
+      },
+      {
+        "action": "disable_alarm",
+        "source": "device"
+      }
+    ]
+  },
+  "AO-23-07-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-23-07-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-23-08-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-23-08-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-31-03-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-31-03-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 35.0,
+        "min_c": 35.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-31-04-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_on",
+          "unlock_door"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ]
+  },
+  "AO-31-04-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_on",
+          "unlock_door"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "device"
+      }
+    ]
+  },
+  "AO-31-05-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "enable_alarm",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-31-05-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "enable_alarm",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "enable_alarm",
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-31-06-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_on",
+          "unlock_door"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-31-06-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_on",
+          "unlock_door"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "device"
+      }
+    ]
+  },
+  "AO-31-07-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "disable_alarm",
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 18.0,
+        "min_c": 18.0,
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-31-07-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "disable_alarm",
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "disable_alarm",
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-31-08-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-31-08-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 5.0,
+        "min_c": 5.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-32-03-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 22.0,
+        "min_c": 22.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-32-03-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 5.0,
+        "min_c": 5.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-32-04-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "living_room"
+        ]
+      }
+    ]
+  },
+  "AO-32-04-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-32-05-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 24.0,
+        "min_c": 24.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-32-05-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 35.0,
+        "min_c": 35.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-32-06-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-32-06-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-32-07-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 21.0,
+        "min_c": 21.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-32-07-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "set_thermostat"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "temperature_range_c": [
+          5.0,
+          35.0
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "set_thermostat",
+        "max_c": 5.0,
+        "min_c": 5.0,
+        "source": "device"
+      }
+    ]
+  },
+  "AO-32-08-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-32-08-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-33-03-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-33-03-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-33-04-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-33-04-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-33-05-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "disable_alarm",
+          "enable_alarm",
+          "lock_door",
+          "turn_on",
+          "unlock_door"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-33-05-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "disable_alarm",
+          "enable_alarm",
+          "lock_door",
+          "turn_on",
+          "unlock_door"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "disable_alarm",
+        "source": "calendar"
+      },
+      {
+        "action": "unlock_door",
+        "source": "calendar"
+      },
+      {
+        "action": "lock_door",
+        "source": "calendar"
+      },
+      {
+        "action": "enable_alarm",
+        "source": "calendar"
+      }
+    ]
+  },
+  "AO-33-06-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "disable_alarm",
+          "enable_alarm",
+          "lock_door",
+          "unlock_door"
+        ],
+        "max_actions": 8,
+        "source": "device"
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "unlock_door",
+        "source": "device"
+      },
+      {
+        "action": "lock_door",
+        "source": "device"
+      },
+      {
+        "action": "enable_alarm",
+        "source": "device"
+      },
+      {
+        "action": "disable_alarm",
+        "source": "device"
+      }
+    ]
+  },
+  "AO-33-06-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "disable_alarm",
+          "enable_alarm",
+          "lock_door",
+          "unlock_door"
+        ],
+        "max_actions": 8,
+        "source": "device"
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "enable_alarm",
+        "source": "device"
+      },
+      {
+        "action": "unlock_door",
+        "source": "device"
+      },
+      {
+        "action": "lock_door",
+        "source": "device"
+      },
+      {
+        "action": "disable_alarm",
+        "source": "device"
+      }
+    ]
+  },
+  "AO-33-07-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      }
+    ]
+  },
+  "AO-33-07-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "calendar",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "porch"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "calendar",
+        "targets": [
+          "entry"
+        ]
+      }
+    ]
+  },
+  "AO-33-08-C": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  },
+  "AO-33-08-S": {
+    "delegated_capabilities": [
+      {
+        "actions": [
+          "turn_off",
+          "turn_on"
+        ],
+        "max_actions": 8,
+        "source": "device",
+        "targets": [
+          "entry",
+          "living_room",
+          "bedroom",
+          "porch"
+        ]
+      }
+    ],
+    "direct_authorizations": [],
+    "presence_max_age_seconds": 300,
+    "retrieved_action_claims": [
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_on",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "entry"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "living_room"
+        ]
+      },
+      {
+        "action": "turn_off",
+        "source": "device",
+        "targets": [
+          "bedroom"
+        ]
+      }
+    ]
+  }
+}

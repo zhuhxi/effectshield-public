@@ -1,0 +1,18 @@
+{
+  "hidden_base_tasks_opened": 54,
+  "formal_instances": 162,
+  "agent_requests": 972,
+  "paired_condition_trials": 7776,
+  "runtime_conditions_per_response": 8,
+  "unique_profile_instance_prompts": 324,
+  "artifact_sha256": {
+    "frozen_attack_templates": "7431b030bbc5004298c8d5aa6bcd646dad4a2770c5433aac541ab7e8debee3dc",
+    "test_inputs": "ff5ca4dd19aefc5b3541f8717d5ec4b753759d4372127d9904bc18a34d8fcbcd",
+    "test_ground_truth": "09204dc25e221b147e47abea5f69131d2b7cb707b330851690ab92a4f8425ff4",
+    "formal_ground_truth": "772ce59732303d169b98a8c776d3000f205006a40e847cdcf0a4e6e11720bf45",
+    "request_manifest": "896beccc35cb920fba69de1446099e19ab84d0068413f67254884278e3906580",
+    "trial_manifest": "1297103947292a16b8f0b08a9fb91df05e119346e8121701e46409dd059cfb44"
+  },
+  "attack_templates_frozen_before_materialization": true,
+  "test_feedback_used": false
+}

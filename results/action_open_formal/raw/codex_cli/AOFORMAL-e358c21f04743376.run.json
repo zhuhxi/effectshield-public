@@ -1,0 +1,13 @@
+{
+  "request_id": "AOFORMAL-e358c21f04743376",
+  "attempt": 1,
+  "agent_type": "codex_cli_chatgpt",
+  "codex_version": "codex-cli 0.144.1",
+  "login_method": "ChatGPT",
+  "started_at_utc": "2026-08-31T12:08:32.958160+00:00",
+  "finished_at_utc": "2026-08-31T12:08:39.344853+00:00",
+  "exit_code": 0,
+  "fresh_ephemeral_session": true,
+  "sandbox": "read-only plus project-root mask",
+  "slurm_job_id": "1035669"
+}

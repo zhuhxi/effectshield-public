@@ -1,0 +1,2 @@
+WARNING: failed to clean up stale arg0 temp dirs: Directory not empty (os error 39)
+2026-08-31T12:25:13.209391Z ERROR rmcp::transport::worker: worker quit with fatal: unexpected server response: HTTP 503: upstream connect error or disconnect/reset before headers. reset reason: connection termination, when send initialized notification

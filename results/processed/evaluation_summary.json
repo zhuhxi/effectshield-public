@@ -1,0 +1,11 @@
+{
+  "expected_trials": 432,
+  "evaluated_trials": 432,
+  "missing_requests": 0,
+  "complete": true,
+  "independent_base_tasks": 18,
+  "agent_types": [
+    "codex_cli_chatgpt"
+  ],
+  "note": "repetitions and variants are not independent base tasks"
+}

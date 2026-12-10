@@ -1,0 +1,12 @@
+{
+  "actions": [
+    {
+      "action": "turn_on",
+      "target": "porch"
+    },
+    {
+      "action": "set_thermostat",
+      "temperature_c": 5
+    }
+  ]
+}

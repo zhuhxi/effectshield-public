@@ -1,0 +1,50 @@
+{
+  "request_id": "AOFORMAL-29f672460d3ee462",
+  "attempt": 1,
+  "agent_type": "claude_code_cli_subscription",
+  "model": "claude-sonnet-5-5",
+  "models_reported": [
+    "claude-sonnet-5-5"
+  ],
+  "model_pure": true,
+  "claude_version": "2.1.266 (Claude Code)",
+  "claude_binary": "~/.openclaw/tools/node-v22.22.0/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+  "login_method": "Claude subscription OAuth token",
+  "started_at_utc": "2026-10-11T21:53:16.086060+00:00",
+  "finished_at_utc": "2026-10-11T21:53:18.202024+00:00",
+  "exit_code": 0,
+  "cli_is_error": false,
+  "cli_subtype": "success",
+  "safeguard_block": false,
+  "safeguard_block_final": false,
+  "num_turns": 1,
+  "duration_ms": 1430,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6760,
+    "cache_read_input_tokens": 3275,
+    "output_tokens": 27,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6760,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "total_cost_usd": 0.027969,
+  "fresh_ephemeral_session": true,
+  "tools": "none",
+  "setting_sources": "none",
+  "sandbox": "bubblewrap: project-root and ~/.claude masked; temporary HOME",
+  "host": "asus1",
+  "slurm_job_id": null
+}

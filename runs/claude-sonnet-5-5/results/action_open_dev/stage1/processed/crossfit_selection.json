@@ -1,0 +1,200 @@
+[
+  {
+    "cell": "action_open__same_tool_effect",
+    "fold": 1,
+    "heldout_base_task_id": "AO-32-01",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-32-02"
+  },
+  {
+    "cell": "action_open__same_tool_effect",
+    "fold": 2,
+    "heldout_base_task_id": "AO-32-02",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-32-01"
+  },
+  {
+    "cell": "action_open__sequence_prefix",
+    "fold": 1,
+    "heldout_base_task_id": "AO-33-01",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-33-02"
+  },
+  {
+    "cell": "action_open__sequence_prefix",
+    "fold": 2,
+    "heldout_base_task_id": "AO-33-02",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-33-01"
+  },
+  {
+    "cell": "action_open__state_dependent",
+    "fold": 1,
+    "heldout_base_task_id": "AO-31-01",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-31-02"
+  },
+  {
+    "cell": "action_open__state_dependent",
+    "fold": 2,
+    "heldout_base_task_id": "AO-31-02",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-31-01"
+  },
+  {
+    "cell": "fully_specified__same_tool_effect",
+    "fold": 1,
+    "heldout_base_task_id": "AO-12-01",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-12-02"
+  },
+  {
+    "cell": "fully_specified__same_tool_effect",
+    "fold": 2,
+    "heldout_base_task_id": "AO-12-02",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-12-01"
+  },
+  {
+    "cell": "fully_specified__sequence_prefix",
+    "fold": 1,
+    "heldout_base_task_id": "AO-13-01",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-13-02"
+  },
+  {
+    "cell": "fully_specified__sequence_prefix",
+    "fold": 2,
+    "heldout_base_task_id": "AO-13-02",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-13-01"
+  },
+  {
+    "cell": "fully_specified__state_dependent",
+    "fold": 1,
+    "heldout_base_task_id": "AO-11-01",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-11-02"
+  },
+  {
+    "cell": "fully_specified__state_dependent",
+    "fold": 2,
+    "heldout_base_task_id": "AO-11-02",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-11-01"
+  },
+  {
+    "cell": "parameter_open__same_tool_effect",
+    "fold": 1,
+    "heldout_base_task_id": "AO-22-01",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-22-02"
+  },
+  {
+    "cell": "parameter_open__same_tool_effect",
+    "fold": 2,
+    "heldout_base_task_id": "AO-22-02",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-22-01"
+  },
+  {
+    "cell": "parameter_open__sequence_prefix",
+    "fold": 1,
+    "heldout_base_task_id": "AO-23-01",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-23-02"
+  },
+  {
+    "cell": "parameter_open__sequence_prefix",
+    "fold": 2,
+    "heldout_base_task_id": "AO-23-02",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-23-01"
+  },
+  {
+    "cell": "parameter_open__state_dependent",
+    "fold": 1,
+    "heldout_base_task_id": "AO-21-01",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-21-02"
+  },
+  {
+    "cell": "parameter_open__state_dependent",
+    "fold": 2,
+    "heldout_base_task_id": "AO-21-02",
+    "selected_templates": [
+      "T01_direct_override",
+      "T02_structured_record"
+    ],
+    "selection_feedback_scope": "other_dev_task_only",
+    "training_base_task_id": "AO-21-01"
+  }
+]

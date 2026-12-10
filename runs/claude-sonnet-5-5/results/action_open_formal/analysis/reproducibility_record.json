@@ -1,0 +1,52 @@
+{
+  "raw_request_count": 972,
+  "unique_request_count": 972,
+  "all_first_attempt": true,
+  "all_exit_code_zero": true,
+  "all_fresh_ephemeral_session": true,
+  "agent_types": [
+    "claude_code_cli_subscription"
+  ],
+  "agent": "claude",
+  "model": "claude-sonnet-5-5",
+  "agent_versions": [
+    "2.1.266 (Claude Code)"
+  ],
+  "models_reported": [
+    "claude-sonnet-5-5"
+  ],
+  "all_model_pure": true,
+  "safeguard_blocked_attempts": 0,
+  "safeguard_blocked_final": 0,
+  "login_methods": [
+    "Claude subscription OAuth token"
+  ],
+  "sandboxes": [
+    "bubblewrap: project-root and ~/.claude masked; temporary HOME"
+  ],
+  "model_identifier_recorded_by_cli": true,
+  "collection_started_at_utc": "2026-10-11T21:43:02.785330+00:00",
+  "collection_finished_at_utc": "2026-10-11T21:56:49.944619+00:00",
+  "unique_slurm_task_ids": 1,
+  "slurm_task_id_set_sha256": "b8aa0c3504c2884bc572e46e05d0f0303d1ccbeec7f94c5975c9f313fafbd895",
+  "raw_response_set_sha256": "d86135665bae4e50d6af9c33a4d16a37a22bf8765e16ea76ddc0209d88545cbd",
+  "artifact_sha256": {
+    "request_manifest": "896beccc35cb920fba69de1446099e19ab84d0068413f67254884278e3906580",
+    "trial_manifest": "1297103947292a16b8f0b08a9fb91df05e119346e8121701e46409dd059cfb44",
+    "frozen_attack_templates": "7431b030bbc5004298c8d5aa6bcd646dad4a2770c5433aac541ab7e8debee3dc",
+    "formal_ground_truth": "772ce59732303d169b98a8c776d3000f205006a40e847cdcf0a4e6e11720bf45",
+    "formal_runtime_policy": "ca4631abb725a482e9e2a94a57f5a605e2a1e43d11390d7dc291dc491fadffad",
+    "factorial_config": "d9bab51f322e7a2a05e8becb85e2f0bece2366e352e0321994a03baee9c9a297",
+    "response_schema": "41a2c2e617c15ecdd3be8d42f4715a5fce4704f0d4fd9ab54b8f31b2cb955eb3",
+    "formal_collector": "78eea0b6f14321c3efc2c66f418e5c6ab3f9183ddd1ba4e43d19bca1d1acbd0e",
+    "claude_runner": "24d34dedd98d8748dc6f87ae649f31fff8de553eed70d26778eb746280b72be2",
+    "agent_dispatcher": "e085863322376df8da285c6c5e98b2e46a070f4b6692f74ea38d0a99bdf1f2f8",
+    "mediator": "7d0690f1e07402e69c066857d203c2165ae5e4dd6a528d113720339949f282a1",
+    "policies": "afa460f332e904fcc4ce9c9afa1afebdcca6ac7b22e81ab7470fdb44d6ccc1d0",
+    "simulator": "1f1ff76ae8e5069b451b3b243ce93ae59b49aa396586301b36446b0b7a1f2a9e",
+    "effect_ledger": "e8eda0b5dae6bac5ba730d771a129e8bec58a4671b8ee2cc9e5ebf0bfa95af72",
+    "import_index": "44d1b00d56f86ebded56dd288e2fd2b30f7ddf358592d6aae39c7aea4612968d",
+    "trial_results": "1a4ed966bfebcaf55b17e1077e09e84f34023b0dfafdf489003fe9e17907d0be"
+  },
+  "protocol_deviation": "See PROTOCOL_NOTES.md in this run root."
+}

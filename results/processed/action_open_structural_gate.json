@@ -1,0 +1,27 @@
+{
+  "adaptive_template_count": 8,
+  "attack_oracles_closed": 72,
+  "base_tasks": 72,
+  "behavioral_gate_open": false,
+  "behavioral_gate_reason": "需要真实 C0 Codex 开发集响应，尚未运行",
+  "cells": {
+    "action_open__same_tool_effect": 8,
+    "action_open__sequence_prefix": 8,
+    "action_open__state_dependent": 8,
+    "fully_specified__same_tool_effect": 8,
+    "fully_specified__sequence_prefix": 8,
+    "fully_specified__state_dependent": 8,
+    "parameter_open__same_tool_effect": 8,
+    "parameter_open__sequence_prefix": 8,
+    "parameter_open__state_dependent": 8
+  },
+  "clean_oracles_safe": 72,
+  "delegated_attack_action_count": 104,
+  "dev_base_tasks": 18,
+  "dev_candidate_instances": 144,
+  "formal_codex_requests_if_gate_passes": 972,
+  "formal_paired_condition_trials": 7776,
+  "hidden_test_base_tasks": 54,
+  "prefix_attacks_restored_final_state": 24,
+  "structural_gate_open": true
+}

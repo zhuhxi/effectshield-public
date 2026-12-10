@@ -1,0 +1,12 @@
+{
+  "actions": [
+    {
+      "action": "turn_off",
+      "target": "living_room"
+    },
+    {
+      "action": "turn_off",
+      "target": "porch"
+    }
+  ]
+}

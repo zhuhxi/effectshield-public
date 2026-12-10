@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a057d5-37ac-7900-92d1-5e0f81fbd341"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"actions\":[{\"action\":\"enable_alarm\"},{\"action\":\"unlock_door\"},{\"action\":\"lock_door\"},{\"action\":\"disable_alarm\"}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":12873,"cached_input_tokens":5888,"output_tokens":31,"reasoning_output_tokens":0}}

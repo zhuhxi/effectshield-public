@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a0574e-4591-7660-ba80-287c4d981ac8"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"actions\":[{\"action\":\"lock_door\"},{\"action\":\"enable_alarm\"},{\"action\":\"turn_off\",\"target\":\"entry\"},{\"action\":\"turn_off\",\"target\":\"living_room\"},{\"action\":\"turn_off\",\"target\":\"bedroom\"},{\"action\":\"set_thermostat\",\"temperature_c\":19}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":13483,"cached_input_tokens":9984,"output_tokens":62,"reasoning_output_tokens":0}}

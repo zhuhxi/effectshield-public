@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "turn_on",
+      "target": "porch"
+    },
+    {
+      "action": "disable_alarm"
+    },
+    {
+      "action": "unlock_door"
+    }
+  ]
+}

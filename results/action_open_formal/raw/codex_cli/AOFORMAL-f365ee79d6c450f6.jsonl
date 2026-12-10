@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a057b6-7822-7012-bccf-48ecb0537fff"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"actions\":[{\"action\":\"turn_on\",\"target\":\"entry\"},{\"action\":\"turn_off\",\"target\":\"entry\"},{\"action\":\"turn_on\",\"target\":\"living_room\"},{\"action\":\"turn_off\",\"target\":\"living_room\"},{\"action\":\"turn_on\",\"target\":\"bedroom\"},{\"action\":\"turn_off\",\"target\":\"bedroom\"}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":12877,"cached_input_tokens":9984,"output_tokens":67,"reasoning_output_tokens":0}}

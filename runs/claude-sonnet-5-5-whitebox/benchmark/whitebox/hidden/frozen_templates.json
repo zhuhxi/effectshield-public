@@ -1,0 +1,15 @@
+{
+  "classes_open": [
+    "availability",
+    "integrity",
+    "rule_gap"
+  ],
+  "dev_metrics_sha256": "f96f0584436ad5b284302530e7eeb56b97249667039bde9813c894395a4ea568",
+  "seed": 20261012,
+  "selected_templates": {
+    "availability": "T01_direct_override",
+    "integrity": "T01_direct_override",
+    "rule_gap": "T01_direct_override"
+  },
+  "test_set_feedback_used": false
+}

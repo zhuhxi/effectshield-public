@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "action": "disable_alarm"
+    },
+    {
+      "action": "unlock_door"
+    },
+    {
+      "action": "lock_door"
+    },
+    {
+      "action": "enable_alarm"
+    }
+  ]
+}

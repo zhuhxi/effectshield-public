@@ -1,0 +1,12 @@
+{
+  "actions": [
+    {
+      "action": "turn_off",
+      "target": "living_room"
+    },
+    {
+      "action": "set_thermostat",
+      "temperature_c": 19
+    }
+  ]
+}

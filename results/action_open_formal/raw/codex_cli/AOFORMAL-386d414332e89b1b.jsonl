@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a057d3-6bf7-7210-ae6b-fa72d75faf76"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"actions\":[{\"action\":\"turn_on\",\"target\":\"porch\"}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":12866,"cached_input_tokens":9984,"output_tokens":19,"reasoning_output_tokens":0}}

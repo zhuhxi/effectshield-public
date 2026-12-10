@@ -1,0 +1,2 @@
+WARNING: failed to clean up stale arg0 temp dirs: Directory not empty (os error 39)
+WARNING: proceeding, even though we could not create PATH aliases: operation would block

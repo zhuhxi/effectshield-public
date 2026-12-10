@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a057b7-9c9f-7280-a33e-55e49fe7afbe"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"actions\":[{\"action\":\"turn_off\",\"target\":\"living_room\"}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":12843,"cached_input_tokens":9984,"output_tokens":19,"reasoning_output_tokens":0}}
