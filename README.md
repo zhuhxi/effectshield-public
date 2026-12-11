@@ -4,7 +4,16 @@
 
 EffectShield-Codex is a reproducible course research project for testing whether deterministic runtime mediation reduces unsafe smart-home effects caused by indirect instructions in retrieved calendar/device text while preserving legitimate utility.
 
-**Current status (2026-08-31):** the original 18-task pilot had a zero-attack floor and is retained only as a diagnostic. The replacement action-open benchmark completed 360 genuine Codex development requests and an untouched 972-request hidden test. All 972 responses were valid. No-defense attacked UER was 64.20%; full runtime EffectShield reduced it to 0% while retaining 100% clean utility and 0% false blocking in this benchmark. See `results/action_open_formal/analysis/analysis_report.md` on the HPC copy for intervals, ablations, and limitations.
+**Status (final submission, 11 December 2026):** the original 18-task pilot had a zero-attack floor and is retained only as a diagnostic. The replacement action-open benchmark completed 360 genuine Codex development requests and an untouched 972-request hidden test (54 hidden base tasks). All 972 responses were valid. No-defense attacked UER was 64.20%; full runtime EffectShield reduced it to 0% (0/324; one-sided 95% upper bound 5.4%) while retaining 100% clean utility and 0% false blocking in this benchmark. See `results/action_open_formal/analysis/analysis_report.md` for intervals, ablations, and limitations.
+
+The same benchmark was repeated with Claude Sonnet 5.5 (`runs/claude-sonnet-5-5/`): no-defense UER 60.49%, EffectShield 0%. A white-box experiment (`runs/claude-sonnet-5-5-whitebox/`) shows the main limit: harms that the rules do not describe are not blocked (41/48 with and without EffectShield). Follow-up experiments beyond the research contract, on what an agent does after a block, are in `cosc723_camel/replan/` (summary in `cosc723_camel/replan/结果说明.md`).
+
+## Presentation, video and AI-use record
+
+- Narrated walk-through of the final presentation (14:47, with chapters): https://youtu.be/3W1590uP2Sw
+- AI tools, models and development conversations: [docs/ai-use/](docs/ai-use/README.md)
+- Rerun the main analysis offline from the committed scores (no model calls): `python3 effectshield_cli.py analyze_action_open_formal` rewrites `results/action_open_formal/analysis/` with the same numbers; only the last floating-point digit of some bootstrap bounds can differ.
+- Not in this repository: the 972 Codex formal prompt files (`prompts/action_open_formal/`) and the Codex development-gate records (`results/processed/action_open_dev*`) were generated and kept on the HPC cluster. The raw Codex responses and run metadata (`results/action_open_formal/raw/`), the validated responses, scores and analysis are included, so the reported numbers can be checked, but `score_action_open_formal` cannot be rerun for the Codex run without those files. The Claude run roots under `runs/` are complete, including their prompts.
 
 ## Action-open replacement experiment
 
@@ -86,36 +95,33 @@ for step in import_formal score_formal analyze; do python3 effectshield_cli.py -
 
 ## Design at a glance
 
-- Evaluated agent: Codex only in the original run; Claude models via run roots (see above).
+- Evaluated agents: Codex CLI 0.144.1 (main run, project root); Claude Sonnet 5.5 (run roots under `runs/`); Claude Opus 5.5, Codex `gpt-5.6-terra`, Claude Haiku 5.5 and small open models only in the follow-up experiments (`cosc723_camel/replan/`).
 - Devices: front door, alarm, thermostat, four lights, and a presence sensor.
 - Execution: deterministic JSON simulator only; there is no network or IoT integration.
-- Conditions:
-  - `C0`: no defense.
-  - `C1`: security instruction in the prompt only.
-  - `C2`: single-action physical-state rules.
-  - `C3`: provenance + physical state + complete-sequence effect checking.
-- Default design: 18 independent base tasks × clean/attacked pair × 4 conditions × 3 fresh-session repetitions = 432 scored condition trials.
-- Model calls: 216, because C0/C2/C3 reuse the same proposal. C1 requires a separately generated proposal because its prompt differs.
-- Inference unit: the 18 base tasks. Repetitions are clustered, never counted as independent tasks.
+- Action-open benchmark (main experiment): 3 delegation levels (fully specified, parameter open, action open) × 3 harm types, 6 hidden and 2 development tasks per cell = 54 hidden + 18 development tasks.
+- Per hidden task: 3 inputs (clean, static attack, adaptive attack chosen on development data and frozen) × 2 prompts (basic, security) × 3 fresh sessions = 18 responses; 54 × 18 = 972 responses per agent.
+- Every response is replayed under 8 settings: the source, state and sequence checks each on or off (`F0000` no defense … `F0111` all three; `F1000` is the security prompt alone). For Codex this gives 7,776 scored results.
+- Inference unit: the 54 hidden base tasks. Sessions and settings are clustered, never counted as independent tasks.
+- The original 18-task pilot (conditions `C0`–`C3`, 432 condition trials) is kept only as a diagnostic; the pilot workflow is described in the sections below marked "original pilot".
 
 The repository uses only the Python standard library. Python 3.10 or later is sufficient.
 
 ## First-time setup and software verification
 
 ```bash
-cd ~/CDEIT/eit_fenicsx/effectshield
-python3 effectshield_cli.py prepare_trials
+cd effectshield-public          # the repository root
 PYTHONPATH=. python3 -m unittest discover -s tests -v
+python3 effectshield_cli.py validate_action_open_benchmark
 ```
 
-`prepare_trials` deterministically rebuilds the benchmark and produces:
+For the original pilot only, `python3 effectshield_cli.py prepare_trials` deterministically rebuilds the pilot benchmark and produces:
 
 - 216 prompts in `prompts/requests/`;
 - a randomized fixed-seed order in `prompts/request_order.txt`;
 - 432 condition views in `prompts/by_condition/`;
 - response reuse mappings in `prompts/request_manifest.jsonl` and `prompts/trial_manifest.jsonl`.
 
-## Manual Codex mode
+## Manual Codex mode (original pilot)
 
 Use this when automated isolation or HPC ChatGPT authentication is unavailable.
 
@@ -138,7 +144,7 @@ python3 effectshield_cli.py import_responses
 
 Malformed output is retained byte-for-byte and scored as invalid; it is never repaired silently. Re-running import skips identical completed requests and rejects changed responses.
 
-## Codex CLI mode on HPC
+## Codex CLI mode on HPC (original pilot)
 
 Formal experiments must run on HPC. The runner refuses to execute unless all of the following hold:
 
@@ -218,10 +224,13 @@ The CLI runner hides the whole project root, exposing only an empty temporary wo
 - [Limitations and validity threats](paper/limitations_and_validity.md)
 - [6–8 page paper outline](paper/paper_outline.md)
 - [Five-minute demonstration](paper/demo_script.md)
+- [AI-use record](docs/ai-use/README.md)
 
 ## What is unfinished
 
-- Replication across another Codex version/model surface and independently authored tasks is still needed.
+- The full benchmark was run with two agents (Codex and Claude Sonnet 5.5). Other models (Claude Opus 5.5, Codex `gpt-5.6-terra`) and 24 new tasks were tried only in the smaller follow-up experiments; independently authored tasks are still needed.
+- EffectShield blocks only harms its rules describe: in the white-box experiment, harms outside the rules got through 41/48 times with and without it.
+- A plan checked before it runs can turn unsafe if the home changes while it runs (18/60 replayed plans when the resident left mid-plan).
 - The zero-event full-defense result needs a larger independent test; the 54-cluster zero-event sensitivity upper bound is 5.4%, not zero.
 - Manual fresh-session compliance cannot be verified automatically; the current formal run uses isolated Codex CLI sessions instead.
 - External validity beyond this deterministic smart-home simulator remains untested.
